@@ -19,7 +19,7 @@ for t in "Package layout" "domain/" "application/" "adapter/in/web" "-api" "Nami
 # AC2: story template and PR template with checklist
 f=conventions/story-template.md
 need_file "$f"
-for t in "Goal" "Acceptance criteria" "Depends on" "Definition of done" "lane:" "status:"; do need_text "$f" "$t"; done
+for t in "Goal" "Acceptance criteria" "Depends on" "Definition of done" "squad:" "approval:pramod" "status:"; do need_text "$f" "$t"; done
 for f in conventions/pull-request-template.md .github/pull_request_template.md; do
   need_file "$f"
   for t in "Closes #" "Checklist" "- [ ]" "Demo steps"; do need_text "$f" "$t"; done

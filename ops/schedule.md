@@ -1,14 +1,16 @@
-# Agent schedule (IST) - edit times here, then update the scheduled tasks
+# Session schedule (IST) - edit times here, then update the scheduled tasks
 
-| Time | Who | Job | Uses |
+| Time | Who | Job | Prompt |
 |---|---|---|---|
-| 19:45 | Claude (scheduled) | PLANNER: unblock issues whose dependencies closed, order the night queue, tag up to 2 codex issues with "@codex" | Claude window A |
-| 20:00 | Claude (scheduled) | BUILDER 1: top ready claude-lane issue | Claude window A |
-| 20:05 | Codex (via @codex) | builds the tagged codex-lane issues | Codex quota |
-| 01:00 | Claude (scheduled) | BUILDER 2: next claude-lane issue, then fix review comments | Claude window B |
-| 01:10 | Codex (auto review) | reviews Claude PRs | Codex quota |
-| 05:30 | Claude (scheduled) | REVIEWER: review Codex PRs, merge green auto-merge-ok PRs, fix red CI | Claude window C |
-| 07:30 | Claude (scheduled) | REPORTER: summary issue "Daily report YYYY-MM-DD" with done / blocked / questions for you | Claude window C |
-| 08:00-19:30 | You | Your own work. 10-minute check: answer needs-human questions, approve needs-human PRs | - |
+| 19:45 | Scheduled session | PLANNER: promote issues whose dependencies closed, list tonight's queue per squad | [planner](prompts/planner.md) |
+| 20:00 | Scheduled session | BUILDER, workstream beta: top ready squad:beta issue | [builder](prompts/builder.md) |
+| 20:05 | Scheduled session | BUILDER, workstream alpha: top ready squad:alpha issue | [builder](prompts/builder.md) |
+| 01:00 | Scheduled session | BUILDER 2 (each workstream): fix review comments, then next ready issue | [builder](prompts/builder.md) |
+| 01:10 | Reviewer from the other workstream | Reviews PRs it did not open | [reviewer](prompts/reviewer.md) |
+| 05:30 | Scheduled session | REVIEWER: review open PRs, merge green auto-merge-ok PRs, fix red CI | [reviewer](prompts/reviewer.md) |
+| 07:30 | Scheduled session | REPORTER: issue "Daily report YYYY-MM-DD" with done / blocked / questions for Pramod | [reporter](prompts/reporter.md) |
+| 08:00-19:30 | Pramod | 10-minute check: answer needs-human questions, approve approval:pramod items | - |
 
 Rules: every job is idempotent (safe to re-run), so a job cut off by a usage limit simply continues next run.
+
+Scheduled tasks use `CRON_TZ=Asia/Kolkata` so the times above stay in IST (e.g. the 20:00 builder: `CRON_TZ=Asia/Kolkata 0 20 * * *`). Each task's prompt is the matching file in [prompts/](prompts/); change the file here first, then paste it into the scheduled task. Status labels and merge rules: [board.md](board.md).
