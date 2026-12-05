@@ -6,8 +6,8 @@ Every story is a markdown file in `backlog/<phase>/<ID>.md` and a GitHub issue i
 ---
 id: CORE-000
 repo: arkaa-platform
-lane: claude
-labels: phase-0,lane:claude,type:build,size:M,status:blocked
+squad: beta
+labels: phase-0,squad:beta,type:build,size:M,status:blocked
 depends_on: CORE-000, DOC-000
 title: CORE-000 Short imperative title
 ---
@@ -32,11 +32,12 @@ title: CORE-000 Short imperative title
 | Field | Values |
 |---|---|
 | `id` | `<AREA>-<NNN>`: DOC, OPS, CORE, WEB, DEP, TPL, or a module code |
-| `lane:` | `lane:claude` or `lane:codex`; one lane per story |
+| `squad:` | `squad:alpha` (web, docs, operations) or `squad:beta` (Java platform); one squad per story |
 | `type:` | `type:build`, `type:docs`, `type:ops`, `type:test` |
 | `size:` | `size:S` (< 150 lines), `size:M` (< 400), `size:L` (must be split before build) |
 | `status:` | `status:blocked` → `status:ready` → `status:in-progress` → `status:review` → closed |
-| `needs-human` | Added when a clinical, financial or security question is open, or Pramod must approve; blocks auto-merge |
+| `needs-human` | A clinical, financial or security question is open in the issue; blocks promotion and merge |
+| `approval:pramod` | Pramod must approve the result; blocks promotion and merge |
 | `Depends on` | Story IDs; the story is promoted to `status:ready` only when all are closed |
 
 ## Writing good criteria

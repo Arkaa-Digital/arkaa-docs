@@ -1,6 +1,6 @@
 # Board automation rules
 
-Status lives in **GitHub issue labels**. The labels are the board. Claude cloud sessions can use only the GitHub REST API (`gh api repos/Arkaa-Digital/<repo>/...`); GraphQL and the Projects board are not available to them. Humans or Codex may mirror labels onto a Projects board, but the labels win when the two disagree.
+Status lives in **GitHub issue labels**. The labels are the board. Scheduled sessions can use only the GitHub REST API (`gh api repos/Arkaa-Digital/<repo>/...`); GraphQL and the Projects board are not available to them. A person may mirror labels onto a Projects board, but the labels win when the two disagree.
 
 ## Where issues live
 
@@ -12,47 +12,50 @@ Status lives in **GitHub issue labels**. The labels are the board. Claude cloud 
 
 | Label | Meaning |
 |---|---|
-| `lane:claude` / `lane:codex` | Which agent builds it. Exactly one per issue |
+| `squad:alpha` | Workstream alpha: web, docs and operations (arkaa-web, arkaa-docs) |
+| `squad:beta` | Workstream beta: Java platform (arkaa-platform, arkaa-deploy, arkaa-module-template) |
 | `status:blocked` | Waiting on dependencies, a human answer, or a repeated CI failure |
 | `status:ready` | All dependencies closed, no open question. Can be taken |
-| `status:in-progress` | An agent has taken it (comment "taken by <agent> <date>") |
+| `status:in-progress` | A session has taken it |
 | `status:review` | PR open, waiting for review or merge |
-| `needs-human` | Pramod must answer a question or approve. Blocks promotion and auto-merge |
-| `auto-merge-ok` (PR label) | Builder says the PR may be merged once green and reviewed. Never on a PR whose issue has `needs-human` |
+| `needs-human` | A clinical, financial or security question is open in the issue. Blocks promotion and merge |
+| `approval:pramod` | Pramod must approve the result. Blocks promotion and merge, the same as `needs-human` |
+| `auto-merge-ok` (PR label) | Builder says the PR may be merged once green and reviewed. Never on a PR whose issue has `needs-human` or `approval:pramod` |
 | `type:*`, `size:*`, `phase-*` | Classification only; no automation reads them except `size:L` (split before build) |
 
-Exactly one `status:*` label at a time. A closed issue has no `status:*` label.
+Exactly one `squad:*` and one `status:*` label per open issue. A closed issue has no `status:*` label.
 
 ## Transitions
 
+Work is claimed and moved with labels only. Issue comments are used only to ask a `needs-human` question or to record a blocker's error.
+
 | From → to | When | Who |
 |---|---|---|
-| blocked → ready | Every ID in "Depends on" is a closed issue, and the issue has no `needs-human` | Planner (any agent run may do it) |
-| ready → in-progress | Agent takes the lowest-ID ready issue in its lane | Builder (Claude) or Codex |
+| blocked → ready | Every ID in "Depends on" is a closed issue, and the issue has neither `needs-human` nor `approval:pramod` | Planner (any scheduled session may do it) |
+| ready → in-progress | Session takes the lowest-ID ready issue for its squad | Builder |
 | in-progress → review | PR opened with `Closes #n` | Builder |
 | in-progress → blocked + needs-human | Clinical, financial or security question; question written in the issue | Builder |
 | in-progress → blocked | Two red CI runs with the same cause; error pasted in the issue | Builder |
-| review → closed | PR merged (GitHub closes the issue via `Closes #n`); remove `status:review` | Reviewer or human |
-| any → `needs-human` removed | Pramod answers in the issue and removes the label | Pramod only |
+| review → closed | PR merged (GitHub closes the issue via `Closes #n`); remove `status:review` | Reviewer or Pramod |
+| `needs-human` / `approval:pramod` removed | Pramod answers or approves and removes the label | Pramod only |
 
 ## Merge rules
 
-- A PR is merged with squash only when: CI is green (or the repo has no CI yet), its issue has no `needs-human`, and it was reviewed by the agent that did **not** build it (Codex reviews Claude, Claude reviews Codex). Codex P0/P1 findings block merge.
-- An agent never merges its own PR, even docs-only.
-- `needs-human` PRs are merged by Pramod.
+- A PR is merged with squash only when: CI is green (or the repo has no CI yet), it was reviewed by a session or person other than the one that opened the PR, and P0/P1 review findings are resolved.
+- `approval:pramod` or `needs-human` on the issue blocks merge; those PRs are merged by Pramod.
+- A session never merges a PR it opened, even docs-only.
 
 ## REST recipes (owner `Arkaa-Digital`)
 
 ```bash
 R=repos/Arkaa-Digital/arkaa-docs
-gh api "$R/issues?state=open&labels=status:ready,lane:claude&per_page=100"   # ready queue
-gh api -X DELETE $R/issues/3/labels/status:blocked                           # remove a status
-gh api $R/issues/3/labels -f 'labels[]=status:ready'                         # add a status
-gh api $R/issues/3/comments -f body='taken by Claude 2026-12-05'
+gh api "$R/issues?state=open&labels=status:ready,squad:alpha&per_page=100"   # ready queue for a squad
+gh api -X DELETE $R/issues/3/labels/status:ready                             # remove a status
+gh api $R/issues/3/labels -f 'labels[]=status:in-progress'                   # claim (labels only)
 gh api $R/pulls -f title='OPS-001 ...' -f head=story/OPS-001-x -f base=main -F body=@body.md
 gh api -X PUT $R/pulls/7/merge -f merge_method=squash
 ```
 
-When testing a label with `gh api --jq`, use `[.labels[].name] | any(. == "needs-human")` (prints `true`/`false`). Do not use `index("needs-human")`: under gh's built-in jq it prints an empty string, not `null`, when the label is missing, so a `= null` test treats every issue as needs-human.
+When testing a label with `gh api --jq`, use `[.labels[].name] | any(. == "needs-human" or . == "approval:pramod")` (prints `true`/`false`). Do not use `index(...)`: under gh's built-in jq it prints an empty string, not `null`, when the label is missing, so a `= null` test treats every issue as blocked.
 
-Every job is idempotent: re-running it after a cut-off must not double-label, double-comment or open a second PR for the same story. Check before you write.
+Every job is idempotent: re-running it after a cut-off must not double-label or open a second PR for the same story. Check before you write.

@@ -18,6 +18,9 @@ for p in planner builder reviewer reporter; do
   need_text "$f" "ops/board.md"
   lack_text "$f" "commit to main"
   lack_text "$f" "{org}"
+  lack_text "$f" "lane:"
+  lack_text "$f" "taken by"
+  need_text "$f" "approval:pramod"
 done
 need_text ops/prompts/builder.md "status:review"
 need_text ops/prompts/builder.md "auto-merge-ok"
@@ -25,7 +28,8 @@ need_text ops/prompts/builder.md "Demo steps"
 need_text ops/prompts/reviewer.md "squash"
 need_text ops/prompts/reviewer.md "own PR"
 need_text ops/prompts/planner.md "Depends on"
-need_text ops/prompts/planner.md "@codex"
+need_text ops/prompts/planner.md "squad:alpha"
+need_text ops/prompts/builder.md "arkaa-web"
 need_text ops/prompts/reporter.md "Daily report"
 
 # AC2: schedule in IST, one row per prompt
@@ -38,14 +42,22 @@ for p in PLANNER BUILDER REVIEWER REPORTER; do need_text "$f" "$p"; done
 # AC3: board automation rules documented
 f=ops/board.md
 need_file "$f"
-for t in status:blocked status:ready status:in-progress status:review needs-human auto-merge-ok \
-         "Depends on" "REST" "GraphQL" "lane:claude" "lane:codex" "title prefix"; do need_text "$f" "$t"; done
+for t in status:blocked status:ready status:in-progress status:review needs-human approval:pramod auto-merge-ok \
+         "Depends on" "REST" "GraphQL" "squad:alpha" "squad:beta" "title prefix" "labels only" \
+         "other than the one that opened"; do need_text "$f" "$t"; done
+lack_text "$f" "lane:"
+lack_text "$f" "taken by"
 
 # AC4: agent log started, newest first, with the 5-line entry format
 f=ops/agent-log.md
 need_file "$f"
 need_text "$f" "newest first"
 grep -qE '^## [0-9]{4}-[0-9]{2}-[0-9]{2}' "$f" && ok "$f has a dated entry" || bad "$f has no dated entry"
+
+# Neutral wording: ops docs and context name no development tools or vendors, and no @-mentions
+for f in ops/*.md ops/prompts/*.md docs/context.md; do
+  if grep -qiE 'claude|codex|(^|[^=])@[a-z]' "$f"; then bad "$f names a tool or @-mentions"; else ok "$f wording is neutral"; fi
+done
 
 # Prompts and board are linked from ops/README.md
 need_file ops/README.md

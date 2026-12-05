@@ -1,6 +1,6 @@
 # Conventions
 
-The shared rulebook for humans, Claude and Codex. Every Arkaa repo follows these files.
+The shared rulebook for every person and scheduled session working on Arkaa. Every Arkaa repo follows these files.
 
 | File | Use it for |
 |---|---|
