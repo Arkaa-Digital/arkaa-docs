@@ -1,0 +1,14 @@
+Applies when,Column,Data type,Required,Key / Reference,Rule
+All tables,id,UUID,Y,PK,"UUID v7, time-ordered, generated in application. Never reused."
+T,tenant_id,UUID,Y,-> organisationservice.tenant_master,PostgreSQL row-level security: policy tenant_id = current_setting('app.tenant_id'). Set per transaction from the token.
+F,facility_id,UUID,Y,-> organisationservice.facility_master,Facility scope for data-scope rules (FACILITY) and reports.
+A,created_at,TIMESTAMPTZ,Y,,DEFAULT now(); UTC; immutable.
+A,created_by,UUID,Y,-> authservice.user_master,From security context; system jobs use the SYSTEM user.
+A,updated_at,TIMESTAMPTZ,Y,,Set on each update (JPA auditing).
+A,updated_by,UUID,Y,-> authservice.user_master,
+A,version,INT,Y,,Optimistic locking; exposed as ETag; update needs If-Match.
+S,deleted_at,TIMESTAMPTZ,N,,Masters only. Clinical and financial rows are never deleted: they are cancelled or superseded.
+S,deleted_by,UUID,N,-> authservice.user_master,
+X,ext,JSONB,Y,,Tenant custom fields; GIN index where searched; validated against configurationservice.custom_field_master.
+Every write,(audit_log row),-,-,-> auditservice.audit_log,"Before/after of changed fields, actor, IP, trace id; hash-chained."
+Every event,(outbox row),-,-,<service schema>.outbox_event,Each schema has an outbox table written in the same transaction; relay publishes the event.

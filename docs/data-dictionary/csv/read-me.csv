@@ -1,0 +1,37 @@
+"Arkaa HMS - Module, Screen and Field Catalogue",
+"Companion to 'Arkaa HMS - Master Architecture & Product Guide v2'. Built from the two v1 master documents and corrected to the v2 decisions (Java 25 + Spring Boot 4, one PostgreSQL database, one schema per service, tenant_id + row-level security, UUID v7 keys).",
+How to read this workbook,
+"1. Modules: the 50 building blocks (Kernel, Core, licensed Modules) with live counts of their screens, tables and fields.",
+"2. Screens: every screen, its menu path, why it exists, who uses it, the actions on it and the tables it touches.",
+"3. Tables: every table, its purpose, tenancy scope, lifecycle and which standard columns it carries.",
+"4. Fields: field-level detail for every table in Kernel, Core and the main modules, including key, audit and tenancy columns (grey rows).",
+"5. Standard Columns: the columns every table gets, defined once.",
+"6. Global Indicators: dropdown lists (v1 GI-0001 to GI-0028 kept, GI-0029 onwards new).",
+7. Events: the event catalogue that connects modules.,
+8. Status Lifecycles: allowed state changes for regulated records.,
+9. v1 Corrections: field-level changes from the v1 documents and why.,
+"10. Registration Screen: the finalised patient registration form, field by field, mapped to the DB columns.",
+"11. Competitor Gap Review: what Mednet HIMS offers, where we stood, and what was added.",
+Filter any sheet by the Module column to see one module end to end. Codes match the v2 guide.,
+Naming convention,
+"One PostgreSQL database per deployment. Inside it, one schema per service, named <name>service: authservice, configurationservice, patientservice, billingservice, pharmacyservice ...",
+"Tables have meaningful snake_case names; master tables end in _master, link tables in _map. Full name reads as service.table, e.g. authservice.user_master, authservice.role_master, configurationservice.global_indicator.",
+"Configuration, Masters and Number Series share configurationservice (all settings in one service). Other modules keep their own schema.",
+"A service's schema and tables are created by its own Flyway migrations only when that module is licensed, so a customer's database contains only what they bought.",
+"Why a schema per service rather than one shared schema with prefixed table names: each service gets its own database role with access only to its schema (the 'no cross-module reads' rule is enforced by PostgreSQL, not by code review); each service keeps its own Flyway history and version; a service can later move to its own database by moving one schema; and table names stay short under PostgreSQL's 63-character limit. Cost: none, since all schemas live in the same database.",
+Legend,
+"Required: Y = NOT NULL, N = nullable.  Key / Reference: PK, UK(...) unique constraint, CHECK = allowed values listed in Rule, '-> schema.table' = logical reference (no foreign key across module schemas).",
+"Category: Key, Tenancy, Business, Reference, Status, Snapshot (copied at transaction time), Derived (computed), Extension (ext JSONB), Audit.",
+"Sensitivity: Personal (identifies a person), Health (clinical content), Encrypted (field-level encryption, lookup by blind index). Drives masking in logs, exports and AI prompts.",
+"Standard columns code on Tables sheet: T = tenant_id, F = facility_id, A = audit columns + version, S = soft delete, X = ext JSONB. Every table also has id (UUID v7 PK).",
+"Grey italic rows in Fields = standard audit and tenancy columns, shown per table so nothing is missed.",
+Coverage,
+"Field-level detail: Kernel and Core (all), APT, OPD, IPD, ER, EMR, NUR, LAB, PHR, INV, BILL, INS, HR, ABDM, QLT, ONC, GRT. Patient master follows the finalised registration screen.",
+"Table-level only (fields written in each module's spec/ folder when the module is built): OT, ICU, DCU, MRD, RAD, BBK, CSSD, DIET, BME, FIN, CRM, PRT, TEL, RPT, AMB.",
+Counts (live),
+Modules,50
+Screens,216
+Tables,215
+Fields (incl. standard columns),3113
+Global Indicators,41
+Events,37

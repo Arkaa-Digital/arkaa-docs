@@ -1,0 +1,23 @@
+Module,Table,v1 had,v2 has,Why
+PAT,patient,first_name + last_name mandatory,full_name mandatory; parts optional,Many patients have a single name.
+PAT,patient,"date_of_birth mandatory, no estimate",dob + dob_is_estimated,Many patients know only approximate age.
+PAT,patient,phone_primary hashed UNIQUE,"mobile_primary indexed, not unique",Families share one mobile number.
+PAT,patient,"Names, DOB, address encrypted per column",Storage encryption; field encryption only for ID numbers,Column encryption broke search and sorting.
+PAT,patient,No ABHA fields,"abha_number, abha_address, abha_verified_at",ABDM M1.
+PAT,patient,No unknown-patient support,is_unknown flag,ER unidentified patients.
+TEN,bed,daily_rate on bed,Tariff in billingservice.tariff_rate by bed class,Different payers pay different room rates.
+TEN,bed,status incl. OCCUPIED + current_admission_id,operational_state only; occupancy in ipdservice.bed_occupancy,One owner for occupancy; full bed history.
+PRC,practitioner,Doctor = HRMS employee,Practitioner registry in Core,HR is optional; visiting consultants.
+LAB,lab_result,UNIQUE one result per order,"Result per parameter, versioned",Panels have many parameters.
+BILL,invoice_line_item,Separate line table,billingservice.charge_line linked to invoice,Charges exist before a bill (running IP bill).
+BILL,invoice,Auto-draft on VISIT_COMPLETED only,Billing mode per facility (pay-first default),Indian OPD collects before consultation.
+BILL,charge_master,One rate per service,"price_list + price_list_item by payer, bed class, doctor, visit type","TPA, CGHS, ECHS, PM-JAY tariffs."
+BILL,-,"No packages, deposits, refunds, day-end","package, deposit_account, refund, cash_session",Core to Indian IPD billing.
+PHR,drug,Drug master owned by pharmacy,configurationservice.drug_master shared by EMR and PHR,Prescribing must work without the Pharmacy module.
+PHR,-,No H1/NDPS registers or returns,"statutory_register, pharmacy_return",Drugs and Cosmetics Rules; discharge returns.
+IPD,admission,"Discharge type: Regular, AMA, Transfer, Death, Absconded","Normal, LAMA, DAMA, Absconded, Referred, Death",Indian terminology.
+IPD,-,Discharge summary 'auto-generated' without design,ipdservice.discharge_summary living record + discharge_plan timestamps,30-minute discharge.
+INS,-,Insurance in Phase 3,"Coverage, pre-auth, final auth, claim in Phase 1",Cashless is core cash flow; IRDAI clocks.
+ALL,all tables,Schema per tenant + tenant_id,"Schema per module, tenant_id + row-level security","One migration per module, enforced isolation."
+ALL,all tables,Port numbers per service,Removed,Irrelevant to the data model; services addressed by name.
+ALL,events,Mixed names (PATIENT_REGISTERED / hims.patient.registered),<module>.<entity>.<verb>.v<n>,One convention.

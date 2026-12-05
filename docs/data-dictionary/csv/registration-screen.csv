@@ -1,0 +1,71 @@
+Section,Field label,Form key (current app),Control,Required,Validation / behaviour,Default,DB column (v2)
+Patient Photo,Patient Photo,photoUrl,Camera / upload,If MLC,"JPEG only, max 200 KB, cropped square",,patient_master.photo_file_id
+Basic Identity,Title,titleCode,Dropdown,N,Selecting a title auto-sets gender,,patient_master.title_code
+Basic Identity,First Name,firstName,Text,Y,Focused on open,,patient_master.first_name
+Basic Identity,Middle Name,middleName,Text,N,,,patient_master.middle_name
+Basic Identity,Last Name,lastName,Text,N,,,patient_master.last_name
+Basic Identity,Date of Birth,dateOfBirth,Date,N,Max today; auto-fills age Y/M/D,,patient_master.date_of_birth
+Basic Identity,Age - Years,ageYears,Number,DOB or age,0-150,,patient_master.age_years
+Basic Identity,Age - Months,ageMonths,Number,N,0-11,,patient_master.age_months
+Basic Identity,Age - Days,ageDays,Number,N,0-30,,patient_master.age_days
+Basic Identity,Gender,gender,Dropdown,Y,MALE / FEMALE / OTHER,MALE (recommend no default),patient_master.gender
+Basic Identity,Marital Status,maritalStatus,Dropdown,N,Single / Married / Divorced / Widowed / Separated,,patient_master.marital_status
+Basic Identity,Relation Type,relationType,Dropdown,N,"S/O, D/O, W/O, C/O",,patient_master.relation_type + patient_relation
+Basic Identity,Relation Name,relationName,Text,N,Father's / mother's / spouse's name,,patient_master.relation_name + patient_relation
+Contact & Address,Primary Mobile,primaryMobile,Text,Y,10 digits; triggers duplicate check,,patient_master.primary_mobile
+Contact & Address,Secondary Mobile,secondaryMobile,Text,N,10 digits,,patient_master.secondary_mobile
+Contact & Address,Email,email,Email,N,Valid email,,patient_master.email
+Contact & Address,Guardian Name,guardianName,Text,N,,,patient_master.guardian_name
+Contact & Address,Guardian Relation,guardianRelation,Text,N,,,patient_master.guardian_relation
+Contact & Address,Guardian Mobile,guardianMobile,Text,N,10 digits,,patient_master.guardian_mobile
+Contact & Address,Present: House No.,presentHouseNo,Text,N,,,patient_master.present_house_no
+Contact & Address,Present: Street,presentStreet,Text,N,,,patient_master.present_street
+Contact & Address,Present: Area,presentArea,Text,N,,,patient_master.present_area
+Contact & Address,Present: Village/Town,presentVillage,Text,N,,,patient_master.present_village
+Contact & Address,Present: Taluk,presentTaluk,Text,N,,,patient_master.present_taluk
+Contact & Address,Present: District,presentDistrict,Text,N,,,patient_master.present_district
+Contact & Address,Present: State,presentState,Dropdown,N,Indian states and UTs,,patient_master.present_state
+Contact & Address,Present: Pincode,presentPincode,Text,N,6 digits,,patient_master.present_pincode
+Contact & Address,Present: Country,presentCountry,Hidden / text,N,,India,patient_master.present_country
+Contact & Address,Permanent same as present,permanentSameAsPresent,Checkbox,N,Unticking shows permanent address fields,true,patient_master.permanent_same_as_present
+Contact & Address,Permanent: House No. ... Pincode,permanentHouseNo ... permanentPincode,Text / Dropdown,N,Same rules as present address,,patient_master.permanent_*
+Identity Documents,Aadhaar Number,aadhaarNumber,Text,N,"12 digits; stored encrypted, shown masked",,patient_master.aadhaar_number
+Identity Documents,Passport Number,passportNumber,Text,N,"Encrypted, masked",,patient_master.passport_number
+Identity Documents,PAN Number,panNumber,Text,N,"ABCDE1234F, uppercase; encrypted, masked",,patient_master.pan_number
+Identity Documents,ABHA Number / Address,(v2 addition),Text + Verify,N,Create / verify via ABDM (M1),,"patient_master.abha_number, patient_master.abha_address"
+Demographics,Blood Group,bloodGroup,Dropdown,N,A+ ... O-,,patient_master.blood_group
+Demographics,Mother Tongue,motherTongue,Text,N,,,patient_master.mother_tongue
+Demographics,Nationality,nationality,Text,N,,Indian,patient_master.nationality
+Demographics,Religion,religion,Text,N,,,patient_master.religion
+Demographics,Caste Category,casteCategory,Dropdown,N,"Optional, sensitive",,patient_master.caste_category
+Professional / Employment,Occupation,occupation,Text,N,,,patient_master.occupation
+Professional / Employment,Employer Name,employerName,Text,N,,,patient_master.employer_name
+Professional / Employment,Corporate Tie-up,corporateId,Text / lookup,N,Selects corporate tariff,,patient_master.corporate_id
+Professional / Employment,Employee ID,employeeId,Text,N,,,patient_master.employee_id
+Special Flags,VIP Patient,isVip,Checkbox,N,Visible to doctor only,false,patient_master.is_vip + patient_flag
+Special Flags,MLC Case,isMlc,Checkbox,N,Makes photo and MLC document mandatory,false,patient_master.is_mlc + patient_flag
+Special Flags,Emergency,isEmergency,Checkbox,N,,false,patient_master.is_emergency + patient_flag
+Special Flags,Allergies,allergies,Textarea,N,Seeds EMR allergy list and allergy flag,,patient_master.allergies
+Special Flags,Medical History,medicalHistory,Textarea,N,Seeds EMR history,,patient_master.medical_history
+Supporting Documents,Document Name,documents[].documentName,Text,Y (per row),,,patient_document.document_name
+Supporting Documents,Document Type,documents[].documentType,Dropdown,N,"Aadhaar ... MLC Document, Other",OTHER,patient_document.document_type
+Supporting Documents,Document Number,documents[].documentNumber,Text,N,,,patient_document.document_number
+Supporting Documents,File,documents[].file,Upload,Y (per row),"PDF, JPG, PNG; max 2 MB; preview",,"patient_document.file_id, file_name, file_size, mime_type"
+Registration Billing (new only),Registration Fee,registrationFee,Number,N,>= 0; default from configuration,Configured fee,patient_registration.registration_fee
+Registration Billing (new only),Discount %,discountPercent,Number,N,0-100,,patient_registration.discount_percent
+Registration Billing (new only),Discount Amount,discountAmount,Number,N,Overrides % if entered,,patient_registration.discount_amount
+Registration Billing (new only),Discount Reason,discountReason,Text,If discount,Mandatory when any discount,,patient_registration.discount_reason
+Registration Billing (new only),Payment Mode,paymentMode,Dropdown,N,"Cash, Card, UPI ...",CASH,patient_registration.payment_mode
+Registration Billing (new only),Approved By,approvedBy / approvedById,Read-only,Auto,Logged-in user,Current user,patient_registration.approved_by_id
+Registration Billing (new only),Net Amount Payable,(computed),Display,-,"max(0, fee - discount)",,patient_registration.net_amount
+Initial Consultation (new only),Create OPD Visit Now,createVisit,Checkbox,N,Generates token and adds to queue,false,patient_registration.create_visit
+Initial Consultation (new only),Consultation Type,consultationType,Dropdown,N,,NORMAL,patient_registration.consultation_type
+Initial Consultation (new only),Department,departmentId,Dropdown,If create visit,Active departments,,patient_registration.department_id
+Initial Consultation (new only),Doctor,doctorId,Dropdown,N,Filtered by department,,patient_registration.doctor_id
+Initial Consultation (new only),Priority,priority,Dropdown,N,,NORMAL,patient_registration.priority
+Patient List,Search by,searchType,Dropdown,-,All fields / UHID / Mobile / Aadhaar,All,(query)
+Patient List,Search,searchQuery,Text,-,Debounced 300 ms; Ctrl+K focus; Esc clears,,(query)
+Patient List,Status filter,statusFilter,Dropdown,-,All / Active / Inactive,All,patient_master.status
+Patient List,Registered from / to,dateFrom / dateTo,Date,-,,,patient_master.created_at
+Patient List,Columns,-,Table,-,"UHID, Name (+email), Age/Sex, Mobile, Blood Group, Reg. Date, Status, Flags, Actions",,(list)
+Patient List,Import / Export,-,Buttons,-,Import CSV/XLS/XLSX max 5 MB with template; export selected or filtered to CSV/Excel,,(Hub pipeline)

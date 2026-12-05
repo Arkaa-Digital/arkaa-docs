@@ -1,0 +1,42 @@
+Code,Indicator,Category,Owner module,Sample values,Change from v1
+GI-0001,Blood Group,CLINICAL,PAT,"A+, A-, B+, B-, AB+, AB-, O+, O-, Unknown",Kept; Unknown added
+GI-0002,Gender,ADMINISTRATIVE,PAT,"Male, Female, Other, Unknown",Aligned to ABDM gender codes; 'Prefer not to say' mapped to Unknown
+GI-0003,Marital Status,ADMINISTRATIVE,PAT,"Single, Married, Divorced, Widowed, Separated",Kept
+GI-0004,Admission Type,CLINICAL,IPD,"Elective, Emergency, Day Care, Transfer In, Referral",Kept
+GI-0005,Discharge Type,CLINICAL,IPD,"Normal, LAMA, DAMA, Absconded, Referred, Death",LAMA/DAMA/Referred added
+GI-0006,Patient Category,ADMINISTRATIVE,PAT,"General, VIP, Staff, Staff Dependant, BPL, Senior Citizen, International",Payer moved to Payer Category
+GI-0007,ID Proof Type,ADMINISTRATIVE,PAT,"Aadhaar, PAN, Passport, Voter ID, Driving Licence, Ration Card, Employee ID",Kept
+GI-0008,Specialisation,CLINICAL,PRC,"General Medicine, Cardiology, Orthopaedics, Obstetrics & Gynaecology, Paediatrics, ...",Kept
+GI-0009,Visit Type,ADMINISTRATIVE,APT,"New, Follow-up, Review, Emergency, Teleconsult, Procedure",Renamed from Appointment Type
+GI-0010,Payment Mode,FINANCIAL,BILL,"Cash, Card, UPI, NEFT/RTGS, Cheque, DD, Wallet",Insurance removed (not a tender)
+GI-0011,Discount Reason,FINANCIAL,BILL,"Staff, Staff Relative, Poor Patient, Doctor Request, Parent Consultant, Management, Hospital, Compassionate, Patient Request, TPA Discount, TPA Deduction, Package Adjustment",Kept; extended after competitor review
+GI-0012,Relation,ADMINISTRATIVE,PAT,"Self, Spouse, Father, Mother, Son, Daughter, Sibling, Guardian, Friend, Other","Self added (mobile owner, policy holder)"
+GI-0013,Nationality,ADMINISTRATIVE,PAT,ISO 3166 list,Kept
+GI-0014,Religion,ADMINISTRATIVE,PAT,"Hindu, Muslim, Christian, Sikh, Buddhist, Jain, Other, Not stated",Optional field only
+GI-0015,Occupation,ADMINISTRATIVE,PAT,"Government, Private, Self-employed, Farmer, Labourer, Student, Homemaker, Retired, Unemployed",Kept
+GI-0016,Bed Class,CLINICAL,TEN,"General, Semi-private, Private, Deluxe, Suite, ICU, NICU, PICU, HDU, Day Care",Renamed from Bed Type; drives tariffs
+GI-0017,Diet Type,CLINICAL,DIET,"Regular, Diabetic, Low Salt, Renal, Soft, Liquid, NPO, Jain, Vegetarian",Jain and Vegetarian added
+GI-0018,Allergy Type,CLINICAL,EMR,"Drug, Food, Environmental, Contrast, Latex, Other",Kept
+GI-0019,Allergy Severity,CLINICAL,EMR,"Mild, Moderate, Severe, Life-threatening",Kept
+GI-0020,Sample Type,CLINICAL,LAB,"Blood, Serum, Plasma, Urine, Stool, Sputum, Swab, Tissue, CSF, Fluid",Kept
+GI-0021,Triage Category,CLINICAL,ER,"Red, Orange, Yellow, Green, Black",Kept
+GI-0022,MLC Type,CLINICAL,ER,"RTA, Assault, Poisoning, Burns, Sexual Assault, Dog Bite, Fall, Other","Kept, extended"
+GI-0023,Leave Type,HR,HR,"Casual, Sick, Earned, Maternity, Paternity, Compensatory, Loss of Pay",Kept
+GI-0024,Employment Type,HR,HR,"Permanent, Contract, Visiting, Intern, Probation, Outsourced",Kept
+GI-0025,Sterilisation Method,CLINICAL,CSSD,"Autoclave, ETO, Plasma, Dry Heat, Chemical",Kept
+GI-0026,Credit Note Reason,FINANCIAL,BILL,"Billing Error, Service Not Rendered, Duplicate, Package Adjustment",Kept
+GI-0027,Claim Reject / Deduction Reason,FINANCIAL,INS,"Non-payable item, Room rent proportionate, Exclusion, Pre-existing, Missing document, Tariff difference, Co-pay",Extended for deduction analytics
+GI-0028,Designation,HR,HR,"Doctor, Nurse, Pharmacist, Lab Technician, Admin, Accountant, ...",Kept
+GI-0029,Title,ADMINISTRATIVE,PAT,"Mr, Mrs, Ms, Master, Baby, Baby of, Dr",New
+GI-0030,Preferred Language,ADMINISTRATIVE,PAT,"English, Hindi, Tamil, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Odia, Punjabi, ...",New; drives WhatsApp and advice language
+GI-0031,Payer Category,FINANCIAL,ENC,"Cash, Corporate, TPA/Insurance, CGHS, ECHS, PM-JAY, State Scheme, Staff",New
+GI-0032,Route of Administration,CLINICAL,MDM,"Oral, IV, IM, SC, Topical, Inhalation, Sublingual, PR, PV, Nasal, Ophthalmic, Otic",New
+GI-0033,Dosage Form,CLINICAL,MDM,"Tablet, Capsule, Syrup, Suspension, Injection, Infusion, Cream, Ointment, Drops, Inhaler, Patch",New
+GI-0034,Frequency,CLINICAL,EMR,"OD, BD, TDS, QID, HS, SOS, STAT, 1-0-1, 1-1-1, 0-0-1, Q4H, Q6H, Q8H, Weekly",New
+GI-0035,Discharge Delay Reason,ADMINISTRATIVE,IPD,"Summary pending, Bill pending, Insurer approval, Pharmacy returns, Patient payment, Transport, Family request",New; feeds TAT analytics
+GI-0036,Sample Rejection Reason,CLINICAL,LAB,"Haemolysed, Clotted, Insufficient, Unlabelled, Wrong container, Delayed",New
+GI-0037,Incident Type,ADMINISTRATIVE,QLT,"Medication error, Fall, Needle-stick, Wrong site, Equipment, Infection, Pressure injury, Other",New
+GI-0038,Relation Type (name prefix),ADMINISTRATIVE,PAT,"S/O, D/O, W/O, C/O, H/O","New, from finalised registration screen"
+GI-0039,Caste Category,ADMINISTRATIVE,PAT,"General, OBC, SC, ST, Other","New, from finalised registration screen; optional and sensitive"
+GI-0040,Consultation Type,ADMINISTRATIVE,OPD,"Normal, Follow-up, Emergency, Review","New, from finalised registration screen"
+GI-0041,Patient Document Type,ADMINISTRATIVE,PAT,"Aadhaar, Passport, PAN, Driving License, Voter ID, Insurance Card, Employee ID, MLC Document, Other","New, from finalised registration screen"
