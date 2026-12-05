@@ -10,4 +10,4 @@ Decisions since the guide: Node.js 24 LTS (ADR-025). GitHub GraphQL is not avail
 
 Known gap: three guide sections reference media/imageN.png files that were not exported; images render broken.
 
-Next: CORE-001 (arkaa-platform, Claude), WEB-001 and DEP-001 (Codex) are ready. OPS-002 waits on DEP-004 and CORE-018. Copy the prompts in ops/prompts into the scheduled tasks after this merges.
+Next: WEB-001 and DEP-001 (Codex) are ready. CORE-001 (Claude) is blocked + needs-human: Claude cloud sessions cannot reach Maven Central or a JDK 25 source (see arkaa-platform#1). OPS-002 waits on DEP-004 and CORE-018. Copy the prompts in ops/prompts into the scheduled tasks after this merges.
