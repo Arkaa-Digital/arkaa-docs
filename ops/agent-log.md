@@ -4,9 +4,9 @@ One entry per agent run, 5 lines: date + role as the heading, then Stories, PRs,
 
 ## 2026-12-06 03:53 IST session, squad:alpha
 - Stories: WEB-004 review fixes (file repeater row identity, fields follow touched state, data table tab stop); WEB-003 built (Native Federation host, licence manifest mock, template remote) plus review follow-up.
-- PRs: arkaa-web#13-#15 fixes pushed; arkaa-web#16 WEB-003; arkaa-web#17 WEB-003 follow-up (route permission guard, manifest retry; green, in review).
-- Merged: arkaa-docs#10 and arkaa-web#13 by this session; #14, #15 and #16 by review. WEB-003 and WEB-004 closed. No squad:alpha story is ready: WEB-005..008 wait on CORE-006/007/010/011/016/017/019.
-- Open questions: beta PRs #26-#29, deploy#6, template#3 unchanged since their reviews; remote routes do not re-check permissions after a facility switch (note for the facility-switch work); share the UI library (libs/ui) and PrimeNG before the first PrimeNG module remote.
+- PRs: arkaa-web#13-#15 fixes pushed; arkaa-web#16 WEB-003; arkaa-web#17 WEB-003 follow-up (route permission guard, manifest retry); re-reviewed arkaa-module-template#3 (pin fixes done, still red on the missing PLATFORM_READ_TOKEN secret).
+- Merged: arkaa-docs#10 and arkaa-web#13 by this session; #14-#17 by review. WEB-003 and WEB-004 closed. No squad:alpha story is ready: WEB-005..008 wait on CORE-006/007/010/011/016/017/019.
+- Open questions: platform PRs #26-#29 and deploy#6 unchanged since their reviews; template#3 needs the PLATFORM_READ_TOKEN secret; remote routes do not re-check permissions after a facility switch (note for the facility-switch work); share the UI library (libs/ui) and PrimeNG before the first PrimeNG module remote.
 
 ## 2026-12-06 Builder session, squad:alpha
 - Stories: reviewed and merged WEB-001 (#9), DEP-001 (#5), CORE-001 (#23), CORE-002 (#24), OPS-001 (#7); built WEB-002 (#10, #11, since merged) and WEB-004 in four stacked PRs (#12-#15); promoted WEB-002, WEB-004, CORE-012, CORE-013.
