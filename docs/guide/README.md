@@ -1,0 +1,25 @@
+# Master Architecture & Product Guide v2
+
+Exported from the Claude doc on 2026-12-05. One file per section. Agents read only the section their issue links.
+
+- [1. How to use this guide](01-how-to-use-this-guide.md)
+- [2. Review of v1: what stays, what changes](02-review-of-v1-what-stays-what-changes.md)
+- [3. Product vision and what we sell](03-product-vision-and-what-we-sell.md)
+- [4. India context and what it requires of the product](04-india-context-and-what-it-requires-of-the-product.md)
+- [5. Engineering fundamentals and where we apply them](05-engineering-fundamentals-and-where-we-apply-them.md)
+- [6. Technology decisions (ADRs)](06-technology-decisions-adrs.md)
+- [7. High-level design](07-high-level-design.md)
+- [8. Module model: build independent, deploy only what is bought](08-module-model-build-independent-deploy-only-what-is.md)
+- [9. Platform Core: what every customer gets](09-platform-core-what-every-customer-gets.md)
+- [10. Workflow & Integration Hub](10-workflow-integration-hub.md)
+- [11. AI layer and the 30-minute discharge summary](11-ai-layer-and-the-30-minute-discharge-summary.md)
+- [12. Low-level design standards](12-low-level-design-standards.md)
+- [13. Module catalogue](13-module-catalogue.md)
+- [14. Key end-to-end flows](14-key-end-to-end-flows.md)
+- [15. Data, reporting and analytics](15-data-reporting-and-analytics.md)
+- [16. Security, privacy and audit](16-security-privacy-and-audit.md)
+- [17. Deployment, DevOps, observability, offline](17-deployment-devops-observability-offline.md)
+- [18. Repository strategy and the AI-agent engineering system](18-repository-strategy-and-the-ai-agent-engineering-s.md)
+- [19. Backlog and daily autonomous execution](19-backlog-and-daily-autonomous-execution.md)
+- [20. Roadmap, phases and open decisions](20-roadmap-phases-and-open-decisions.md)
+- [Sources](99-sources.md)

@@ -1,0 +1,26 @@
+Module,Entity,From,To,Who / what,Rule
+BILL,invoice,DRAFT,FINALISED,Billing staff,Lines locked; invoice number allocated (gap-free).
+BILL,invoice,FINALISED,APPROVED,Billing manager,IP final bills only.
+BILL,invoice,FINALISED / APPROVED,SUBMITTED,Billing staff / manager,Permanently locked; only a credit note reverses.
+BILL,invoice,DRAFT / FINALISED,CANCELLED,Billing manager,Reason mandatory; number voided in allocation log.
+IPD,admission,ADMITTED,DISCHARGE_PLANNED,Doctor,Starts clearance workflow early.
+IPD,admission,DISCHARGE_PLANNED,DISCHARGE_ORDERED,Doctor,TAT clock starts.
+IPD,admission,DISCHARGE_ORDERED,DISCHARGED,System,All five lanes closed; bed released.
+IPD,discharge_summary,LIVING_DRAFT,READY_FOR_REVIEW,System (AI refresh),"At discharge order, all sections refreshed."
+IPD,discharge_summary,READY_FOR_REVIEW,SIGNED,Doctor,"Locked; PDF, WhatsApp, ABDM push."
+IPD,discharge_summary,SIGNED,AMENDED,Doctor,New version created; old kept.
+APT,appointment,BOOKED,CHECKED_IN,Front office / Scan & Share,Creates encounter.
+APT,appointment,BOOKED,NO_SHOW,System at day end,
+LAB,lab_order_item,ORDERED,COLLECTED,Phlebotomist,
+LAB,lab_order_item,COLLECTED,RECEIVED,Lab technician,Or REJECTED with reason.
+LAB,lab_order_item,RESULTED,VERIFIED,Pathologist,
+LAB,lab_order_item,VERIFIED,RELEASED,Pathologist / system,Report PDF generated and delivered.
+EMR,prescription,DRAFT,SIGNED,Doctor,Safety checks must pass or be overridden with reason.
+EMR,prescription,SIGNED,DISPENSED,Pharmacy (event),PARTIALLY_DISPENSED in between.
+INS,preauth,DRAFT,SUBMITTED,Insurance desk,1-hour clock starts.
+INS,preauth,SUBMITTED,APPROVED / PARTIAL / REJECTED / QUERY,Payer response,Recorded with payer reference.
+INS,final_authorisation,REQUESTED,APPROVED,Payer response,3-hour clock; breach flagged.
+HUB,workflow_version,DRAFT,TESTED,Process owner,Dry run must pass.
+HUB,workflow_version,TESTED,PUBLISHED,Approver,New runs use it; running ones keep their version.
+EMR,clinical_note,DRAFT,SIGNED,Author,Immutable after signing.
+EMR,clinical_note,SIGNED,AMENDED,Author,New version linked to old.

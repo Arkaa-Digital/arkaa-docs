@@ -1,0 +1,38 @@
+Event type,Producer,Trigger,Key payload,Consumers
+pat.patient.registered.v1,PAT,New UHID created,"patientId, uhid, facilityId, abhaLinked","ABDM, CRM, NTF"
+pat.patient.merged.v1,PAT,Two records merged,"survivorId, mergedId",All modules (remap references)
+apt.appointment.booked.v1,APT,Booking confirmed,"appointmentId, patientId, practitionerId, at","NTF, CRM"
+apt.appointment.checked-in.v1,APT,Patient arrived,"appointmentId, encounterId",OPD
+apt.token.called.v1,APT,Token called,"tokenId, queueCode, counter","Display board, NTF"
+opd.visit.started.v1,OPD,Visit created,"visitId, encounterId, billingMode",BILL
+opd.visit.completed.v1,OPD,Doctor closes consult,"visitId, encounterId, nextVisitDate","BILL, CRM, ABDM"
+emr.prescription.signed.v1,EMR,Rx signed,"prescriptionId, encounterId, items[]","PHR, NUR, ABDM"
+emr.order.placed.v1,ORD/EMR,Order placed via CPOE,"orderId, items[{itemId, fulfillingModule}]","LAB, RAD, OT, DIET, BILL"
+emr.allergy.recorded.v1,EMR,Allergy added/changed,"patientId, allergen, severity","PAT (banner), PHR"
+emr.diagnosis.recorded.v1,EMR,Diagnosis saved,"patientId, encounterId, code, type","IPD (summary), INS, MRD"
+emr.note.signed.v1,EMR,Note signed,"noteId, encounterId, noteType",IPD (living summary)
+ipd.admission.created.v1,IPD,Patient admitted,"admissionId, encounterId, bedId, payerCategory, coverageId","BILL, INS, NUR, DIET, HUB"
+ipd.bed.assigned.v1,IPD,Bed allotted / transferred,"admissionId, bedId, bedClass, from","BILL (bed-day), DIET"
+ipd.bed.released.v1,IPD,Bed vacated,"bedId, admissionId, at","BILL, housekeeping workflow"
+ipd.discharge.planned.v1,IPD,Doctor marks likely discharge,"admissionId, expectedAt","HUB (clearance), PHR, BILL, INS, AIG"
+ipd.discharge.ordered.v1,IPD,Discharge ordered on rounds,"admissionId, orderedBy, at","HUB, NUR, PHR, BILL, INS"
+ipd.discharge.completed.v1,IPD,Patient leaves,"admissionId, tatMinutes, dischargeType","BILL, CRM, ABDM, NTF, RPT"
+nur.medication.administered.v1,NUR,Dose given,"marId, prescriptionItemId, at","PHR (consumption), RPT"
+nur.ews.triggered.v1,NUR,Early warning threshold crossed,"patientId, score","NTF (rapid response), HUB"
+lab.sample.collected.v1,LAB,Sample collected,"sampleId, orderItemIds[]","BILL (pay-after), NTF"
+lab.result.verified.v1,LAB,Result verified,"labOrderItemId, patientId, abnormal","EMR, IPD (summary)"
+lab.result.critical.v1,LAB,Critical value,"resultId, patientId, parameter, value","HUB (critical alert), NTF"
+lab.report.released.v1,LAB,Report released,"labOrderItemId, documentId","NTF, ABDM, BILL (walk-in)"
+phr.dispensation.completed.v1,PHR,Dispense/issue completed,"dispensationId, encounterId, lines[], billMode","BILL, NUR, INV"
+phr.return.accepted.v1,PHR,Return accepted,"returnId, creditAmount","BILL, IPD (discharge lane)"
+phr.stock.below-reorder.v1,PHR,Stock at reorder level,"drugId, outletId, qty","HUB (reorder), INV"
+bill.invoice.finalised.v1,BILL,Bill finalised,"invoiceId, type, netAmount","INS (final auth), IPD"
+bill.payment.received.v1,BILL,Receipt posted,"receiptId, invoiceId, amount, modes","OPD (pay-first unlock), NTF, FIN"
+bill.final-bill.settled.v1,BILL,Final bill fully settled,"invoiceId, admissionId",IPD (discharge lane)
+bill.discount.requested.v1,BILL,Discount above limit,"requestId, amount",HUB (approval)
+ins.preauth.submitted.v1,INS,Pre-auth sent,"preauthId, slaDueAt",HUB (1h timer)
+ins.preauth.approved.v1,INS,Payer approved,"preauthId, amount","BILL, IPD, NTF"
+ins.final-auth.requested.v1,INS,Final auth sent,"finalAuthId, slaDueAt","HUB (3h timer), IPD"
+ins.final-auth.approved.v1,INS,Final approval,"finalAuthId, approved, nonPayable","BILL, IPD (discharge lane)"
+ins.claim.settled.v1,INS,Settlement received,"claimId, settled, deductions","FIN, RPT"
+hr.employee.created.v1,HR,New employee,"employeeId, practitionerId","IAM (user), HUB (onboarding)"

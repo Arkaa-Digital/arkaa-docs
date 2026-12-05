@@ -1,0 +1,51 @@
+Module,Name,Layer,Group,DB schema,Requires (besides Core),Phase,Purpose,Screens,Tables,Fields
+SA,Super Admin (Arkaa internal),Kernel,Platform,organisationservice,-,0,"Arkaa's own console for tenants, licences, flags, support access and usage.",6,0,0
+SHL,Angular Shell,Kernel,Platform,-,-,0,"Login, layout, menus, patient banner, worklists; loads licensed module UIs.",3,0,0
+TEN,Tenant & Organisation,Kernel,Platform,organisationservice,-,0,"Tenant, facility, department, ward, room, bed, cost centre, holidays.",5,8,140
+IAM,Identity & Access,Kernel,Platform,authservice,Keycloak,0,"Users, roles, permissions, data scope, break-glass, support access.",5,7,102
+ENT,Entitlements & Flags,Kernel,Platform,licenceservice,-,0,"Module licences, limits, feature flags, usage counters.",1,4,48
+CFG,Configuration,Kernel,Platform,configurationservice,-,0,Typed settings with inheritance; custom fields without code.,2,3,44
+MDM,Masters,Kernel,Platform,configurationservice,-,0,"Global Indicators, code sets, drug master, units.",4,6,102
+NUM,Number Series,Kernel,Platform,configurationservice,-,0,All human-readable numbers; gap-free where law requires.,1,2,28
+AUD,Audit,Kernel,Platform,auditservice,-,0,"Append-only, hash-chained audit of writes and sensitive reads.",2,1,18
+CON,Consent & Privacy,Kernel,Platform,consentservice,-,1,"DPDP notices and consents, ABDM consent artefacts, data principal requests.",3,4,61
+DOC,Documents & Print,Kernel,Platform,documentservice,FIL,0,Print templates and generated PDFs with QR verification.,2,2,38
+NTF,Notifications,Kernel,Platform,notificationservice,-,1,"SMS, WhatsApp, email, in-app with templates, rules and delivery log.",4,4,65
+FIL,Files,Kernel,Platform,fileservice,-,0,"Object storage metadata, scanning, retention.",0,1,19
+HUB,Workflow & Integration Hub,Kernel,Platform,workflowservice,-,0,"No-deploy workflows and pipelines, human tasks, connectors.",6,8,132
+AIG,AI Gateway,Kernel,Platform,aiservice,-,1,"Prompts, model routes, AI audit and metering.",2,3,46
+PRC,Practitioner Registry,Core,Clinical core,practitionerservice,-,1,Doctors and clinical staff with council numbers and privileges.,2,2,43
+PAT,Patient Master (MPI),Core,Clinical core,patientservice,-,1,"UHID, ABHA M1, identifiers, contacts, alerts, duplicates, merge.",10,7,167
+ENC,Encounter,Core,Clinical core,encounterservice,PAT,1,Every patient contact; the shared key across modules.,0,2,39
+ORD,Orders contract,Core,Clinical core,orderservice,ENC,1,Orderable catalogue and order envelope used by all fulfilling modules.,1,3,54
+APT,Appointments & Queue,Module,Front office,appointmentservice,-,1,"Schedules, booking, tokens, Scan & Share, display boards.",5,6,114
+OPD,Outpatient,Module,Front office,opdservice,-,1,"OP visits, vitals station, doctor worklist, referrals.",4,3,65
+IPD,Inpatient / ADT & Bed,Module,Front office,ipdservice,-,1,"Admission, bed board, transfers, discharge planning, living discharge summary.",10,8,199
+ER,Emergency & MLC,Module,Front office,emergencyservice,-,2,"Triage, unknown patients, ER board, MLC register.",3,2,46
+EMR,Clinical Records & CPOE,Module,Clinical,emrservice,-,1,"Notes, problems, allergies, history, e-prescription, order entry screens.",9,9,165
+NUR,Nursing & eMAR,Module,Clinical,nursingservice,IPD,2,"Assessments, vitals, I/O, eMAR, care plans, handover, discharge checklist.",8,7,121
+OT,Operation Theatre,Module,Clinical,otservice,IPD,3,"Scheduling, safety checklist, anaesthesia, operation notes, implants.",10,10,0
+ICU,Critical Care,Module,Clinical,icuservice,"IPD, NUR",3,"Flowsheets, device settings, scores.",2,2,0
+DCU,Day Care & Dialysis,Module,Clinical,daycareservice,-,3,Day-care and dialysis sessions and machine scheduling.,1,2,0
+MRD,Medical Records & Coding,Module,Clinical,medicalrecordservice,-,2,"Coding, record release, statutory registers.",3,3,0
+LAB,Laboratory (LIS),Module,Diagnostics,labservice,-,2,"Samples, results, verification, reports, critical values, QC, analysers.",11,10,204
+RAD,Radiology (RIS + PACS bridge),Module,Diagnostics,radiologyservice,-,3,"Imaging worklist, reporting, PACS links, Form F.",3,4,0
+BBK,Blood Bank,Module,Diagnostics,bloodbankservice,-,3,"Donors, components, cross-match, issue, reactions.",3,4,0
+PHR,Pharmacy (OP + IP),Module,Supply,pharmacyservice,-,1,"Dispensing, OTC, IP indents, returns, stock, statutory registers.",9,9,166
+INV,Inventory & Procurement,Module,Supply,inventoryservice,-,2,"Stores, items, vendors, indents, PO, GRN.",11,11,172
+CSSD,Sterile Supply,Module,Supply,cssdservice,-,3,"Instrument sets, sterilisation cycles, recall.",1,2,0
+DIET,Diet & Kitchen,Module,Supply,dietservice,IPD,3,Diet orders and kitchen production.,1,2,0
+BME,Assets & Biomedical,Module,Supply,assetservice,-,4,"Asset register, maintenance, calibration.",1,2,0
+BILL,Billing & Revenue Cycle,Module,Revenue,billingservice,-,1,"Services, tariffs, packages, charges, bills, receipts, deposits, refunds, day-end.",16,15,295
+INS,"Insurance, TPA & Schemes",Module,Revenue,insuranceservice,BILL,1,"Coverage, pre-auth (1h), final auth (3h), claims, settlements, deductions.",8,7,145
+FIN,Finance & Accounts,Module,Revenue,financeservice,BILL,3,"Ledgers, journals, receivables, bank reconciliation, Tally export.",8,5,0
+HR,"HR, Payroll & Roster",Module,People,hrservice,-,2,"Employees, roster, attendance, leave, payroll.",5,5,90
+CRM,Patient Engagement,Module,Engagement,crmservice,-,3,"Campaigns, follow-ups, feedback, complaints.",2,2,0
+PRT,Patient Portal & App,Module,Engagement,portalservice,-,3,Patient self-service on Next.js PWA.,1,1,0
+TEL,Telemedicine,Module,Engagement,teleservice,APT,3,Video consults with e-prescription.,1,1,0
+ABDM,ABDM HIP/HIU & DHIS,Module,Interop,abdmservice,-,2,"M2 linking and sharing, M3 fetching, incentive reporting.",4,3,44
+QLT,Quality & NABH,Module,Intelligence,qualityservice,-,2,"Incidents, RCA/CAPA, quality indicators.",3,2,35
+RPT,Reports & Dashboards,Module,Intelligence,reportservice,-,1,"Report library, dashboards, builder.",6,1,0
+AMB,Ambulance & Transport,Module,Operations,ambulanceservice,ER,4,"Fleet, dispatch, pre-alerts.",1,2,0
+ONC,Oncology Specialty Pack,Module,Clinical,oncologyservice,"EMR, IPD",3,"AJCC/TNM staging, ICD-O coding, chemo regimens and cycles, tumor board, radiotherapy plans.",4,5,71
+GRT,Grants & Funds,Module,Revenue,grantservice,BILL,3,"Charitable funds, government and CSR grants applied to patient bills, utilisation reporting.",3,3,35

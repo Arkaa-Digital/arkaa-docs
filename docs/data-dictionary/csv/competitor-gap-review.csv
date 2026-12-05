@@ -1,0 +1,19 @@
+Area,Mednet HIMS offers,Our status before,Action taken in this workbook
+Modules,Grants,Missing,"New module GRT (Grants & Funds): grant_fund, grant_allocation, 3 screens"
+Modules,"Comprehensive Oncology (AJCC staging, NCCN chemo protocols, radiation, tumor boards)",Missing,"New module ONC (Oncology Specialty Pack): staging, regimen, cycle, tumor board, RT plan, 4 screens"
+Modules,"Kiosk: self registration, online payments",Missing,PAT-S10 Self-registration Kiosk
+Modules,"Doctors & Staff app (notes, EMR review, discharge summary review, attendance, duty exchange, leave, approvals)",Only PWA patient app,SHL-S03 Doctor and Staff Mobile App
+Modules,"Patient app (reports, prescriptions, discharge cards, video/chat consult, appointments)",Covered,PRT + TEL (no change)
+Modules,"Procurement: tender, quotation (online/manual), comparison, approved quotation, annual contract, emergency cash purchase, sub-store transfer",PO and GRN only,"INV: tender, quotation, rate_contract, emergency_purchase, store_transfer, department_indent + 5 screens"
+Modules,"OT workflow: pre-book/confirmed/booked, team, consents, indents (pharmacy, blood, investigation), pre-anaesthesia and wheel-in checklists, room prep, ward-to-OT handover, WHO checklist, anaesthesia record, adverse anaesthesia form, recovery, post-op checklist, OT billing",4 screens,OT: 6 more screens and 5 tables
+Modules,"Integrated finance: day book, cash flow, GST reports, trial balance, P&L, balance sheet, depreciation, doctor payout as expense","Journals, receivables, bank reco","FIN: 5 more screens, fixed_asset, depreciation_run; Tally/SAP export"
+Modules,"Pathology workflow with collection, acceptance, loading and finalising times; redo / reprocess; external (walk-in) patients","Partly (no loading time, no redo)","lab_order_item: accepted_at, loaded_at, redo_count, redo_reason; LAB-S11 TAT dashboard; registration_source LAB_WALKIN"
+Integrations,"ICU monitor, IoT device, POS machine",Not modelled,"hub.device, hub.device_reading, HUB-S06; BILL-S16 POS and gateway"
+Integrations,"Pathology device, PACS, Tally/SAP, WhatsApp, Website",Covered,"LAB instrument, RAD bridge, FIN export, NTF, PRT (no change)"
+Insights,"ARPOB, ward vs ICU occupancy, OP-to-IP conversion, area-wise patients, doctor performance, diagnosis trend",Generic KPI list,RPT-S04 Administrative KPI Dashboard
+Insights,"Collection by mode, receivables by TPA, payables ageing, emergency purchase %, ABC-XYZ, discount analysis",Partly,RPT-S05 Financial Dashboard
+Insights,"Department, ward, consultant, manufacturer and company-wise profitability",Missing,RPT-S06 Profitability Analysis
+Discharge summary,"Examination on arrival, history of present illness, treatment plan, other instructions, consult in case of, two consultant signatures, patient acknowledgement",Partly,11 fields added to ipd.discharge_summary
+Masters,"Discount types: hospital, management, parent consultant, patient request, staff, staff relative, TPA deduction, TPA discount",Partly,GI-0011 extended
+Standards,"ICD-O, CPT, LOINC, SNOMED, HL7 FHIR, ABDM M1-M3, NHCX, NABH",ICD-O and CPT missing,Added ICD-O (ONC staging) and CPT to code systems
+Where we are ahead,"Living AI discharge summary, no-deploy workflow hub, pay-per-module deployment, IRDAI clock tracking, DPDP consent, edge-offline",-,Keep as differentiators in sales material
