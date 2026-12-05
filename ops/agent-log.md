@@ -2,6 +2,12 @@
 
 One entry per agent run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-06 Builder session, squad:alpha
+- Stories: reviewed and merged WEB-001 (#9), DEP-001 (#5), CORE-001 (#23), CORE-002 (#24), OPS-001 (#7); built WEB-002 (#10, #11, since merged) and WEB-004 in four stacked PRs (#12-#15); promoted WEB-002, WEB-004, CORE-012, CORE-013.
+- PRs: changes requested on CORE-004 (#26: tenant-wide advisory lock held during Kafka send; RLS tests run as superuser), CORE-012 (#28), CORE-013 (#29), DEP-002 (#6: platform/web cutover criterion not met), TPL-001 (#3: needs PLATFORM_READ_TOKEN secret, platform ref not on main); technical notes on CORE-003 (#25) and CORE-005 (#27) for the owner.
+- Result: arkaa-web has Keycloak PKCE sign-in, facility picker, permission/licence menus and banner slot; WEB-004 field, drawer-form and data-table components are green in CI awaiting review (merge #12, #13, #14, #15 in order). WEB-003 is ready for the next session.
+- Open questions: arkaa-dev realm needs a public `arkaa-web` client (standard flow, PKCE S256) in arkaa-deploy; CORE-005 single `facility_id` claim vs client-side facility switching (WEB-002); TPL-001 secret; whether adapters may import domain (CORE-001 ArchUnit rule vs coding.md).
+
 ## 2026-12-05 Builder session
 - Stories: DOC-001 reviewed and merged (#5); DOC-002 built (#6, merged by Pramod); OPS-001 built and revised after review (squad labels, approval:pramod, label-only claiming); promoted OPS-001, CORE-001, WEB-001, DEP-001 to ready.
 - PRs: arkaa-docs#5 (merged), arkaa-docs#6 (merged), OPS-001 PR (in review).

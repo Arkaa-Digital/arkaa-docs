@@ -10,4 +10,4 @@ Decisions since the guide: Node.js 24 LTS (ADR-025). GitHub GraphQL is not avail
 
 Known gap: three guide sections reference media/imageN.png files that were not exported; images render broken.
 
-Next: WEB-001 and DEP-001 are merged. CORE-001 (squad:beta) is blocked + needs-human: the scheduled-session environment cannot reach Maven Central or a JDK 25 source (see arkaa-platform#1). OPS-002 waits on DEP-004 and CORE-018. Copy the prompts in ops/prompts into the scheduled tasks after this merges.
+Next: Merged so far: DOC-001/002, OPS-001, WEB-001, WEB-002, DEP-001, CORE-001/002/003. In review: WEB-004 (arkaa-web #12-#15), CORE-004/005/012/013, DEP-002, TPL-001. Ready: WEB-003. OPS-002 waits on DEP-004 and CORE-018.
