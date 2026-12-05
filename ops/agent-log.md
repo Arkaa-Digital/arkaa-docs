@@ -1,7 +1,9 @@
 # Agent log (newest first)
 
+One entry per agent run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
+
 ## 2026-12-05 Claude builder
-- Stories: DOC-001 reviewed and merged (#5); DOC-002 built.
-- PRs: arkaa-docs#5 (merged), DOC-002 PR (see below, in review).
-- Result: DOC-002 conventions published; local check scripts/check-conventions.sh green. No other story ready (all depend on DOC-002).
-- Open questions: none new. Follow-up: guide images (media/*.png) missing from DOC-001 export.
+- Stories: DOC-001 reviewed and merged (#5); DOC-002 built (#6, merged by Pramod); OPS-001 built; promoted OPS-001, CORE-001, WEB-001, DEP-001 to ready.
+- PRs: arkaa-docs#5 (merged), arkaa-docs#6 (merged), OPS-001 PR (in review).
+- Result: conventions/ and ops/ rulebooks published; scripts/check-conventions.sh and scripts/check-ops.sh green. CORE-001 is next for Claude.
+- Open questions: none new. Follow-ups: guide images (media/*.png) missing from DOC-001 export; PR template not yet synced to the other four repos.

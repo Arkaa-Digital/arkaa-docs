@@ -12,3 +12,5 @@
 | 08:00-19:30 | You | Your own work. 10-minute check: answer needs-human questions, approve needs-human PRs | - |
 
 Rules: every job is idempotent (safe to re-run), so a job cut off by a usage limit simply continues next run.
+
+Scheduled tasks use `CRON_TZ=Asia/Kolkata` so the times above stay in IST (e.g. BUILDER 1: `CRON_TZ=Asia/Kolkata 0 20 * * *`). Each task's prompt is the matching file in [prompts/](prompts/); change the file here first, then paste it into the scheduled task. Status labels and merge rules: [board.md](board.md).
