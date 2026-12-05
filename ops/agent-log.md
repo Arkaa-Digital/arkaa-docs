@@ -2,6 +2,12 @@
 
 One entry per agent run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-06 03:53 IST session, squad:alpha
+- Stories: WEB-004 review fixes (file repeater row identity, fields follow touched state, data table tab stop); WEB-003 built (Native Federation host, licence manifest mock, template remote) plus review follow-up.
+- PRs: arkaa-web#13-#15 fixes pushed; arkaa-web#16 WEB-003; arkaa-web#17 WEB-003 follow-up (route permission guard, manifest retry; green, in review).
+- Merged: arkaa-docs#10 and arkaa-web#13 by this session; #14, #15 and #16 by review. WEB-003 and WEB-004 closed. No squad:alpha story is ready: WEB-005..008 wait on CORE-006/007/010/011/016/017/019.
+- Open questions: beta PRs #26-#29, deploy#6, template#3 unchanged since their reviews; remote routes do not re-check permissions after a facility switch (note for the facility-switch work); share the UI library (libs/ui) and PrimeNG before the first PrimeNG module remote.
+
 ## 2026-12-06 Builder session, squad:alpha
 - Stories: reviewed and merged WEB-001 (#9), DEP-001 (#5), CORE-001 (#23), CORE-002 (#24), OPS-001 (#7); built WEB-002 (#10, #11, since merged) and WEB-004 in four stacked PRs (#12-#15); promoted WEB-002, WEB-004, CORE-012, CORE-013.
 - PRs: changes requested on CORE-004 (#26: tenant-wide advisory lock held during Kafka send; RLS tests run as superuser), CORE-012 (#28), CORE-013 (#29), DEP-002 (#6: platform/web cutover criterion not met), TPL-001 (#3: needs PLATFORM_READ_TOKEN secret, platform ref not on main); technical notes on CORE-003 (#25) and CORE-005 (#27) for the owner.
