@@ -2,6 +2,12 @@
 
 One entry per agent run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-06 13:53 IST session, squad:alpha
+- Stories: WEB-009 built (arkaa-web#20): CI on the shared arkaa-deploy workflows (pnpm build with lint, format, e2e; image-check on PRs; image, scan, release on pushes), Dockerfile on Alpine's nginx as non-root, config spec; squad beta finding fixed, image check green with 0 findings. Promoted CORE-010, CORE-011, CORE-016 and TPL-002 to ready.
+- PRs: reviewed arkaa-platform#34 CORE-014 three times (blocking: untested public verification endpoint, unknown-template failure path and second-tenant test), #36 CORE-024 and arkaa-module-template#4 TPL-002 (no blocking findings).
+- Merged: arkaa-platform#36 CORE-024, arkaa-module-template#4 TPL-002; issues closed. WEB-009 waits for the squad beta re-review and for DEP-008 (arkaa-deploy#14) to merge, then re-pin image-check to main.
+- Open questions: squad:alpha PRs arkaa-deploy#11/#12/#14 and arkaa-platform#39 (CORE-026, fixes the red main image scan) were opened by another alpha run and wait for squad beta review; CORE-006 and CORE-022 hold on needs-human questions; data dictionary lacks the four extra generated_document columns from CORE-014.
+
 ## 2026-12-06 08:53 IST session, squad:alpha
 - Stories: none built; no squad:alpha story is ready (WEB-005..008 wait on CORE-006/007/010/011/016/017/019, WEB-009 on DEP-005, OPS-002 on DEP-004 and CORE-018). No promotions: TPL-001's dependencies are closed but it stays blocked on the PLATFORM_READ_TOKEN secret.
 - PRs: re-checked arkaa-platform#26-#29 and arkaa-module-template#3; no commits since their last reviews, so the findings stand and no new review was posted.
