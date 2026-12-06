@@ -2,6 +2,12 @@
 
 One entry per agent run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-06 18:53 IST session, squad:alpha
+- Stories: WEB-014 Configuration Centre (arkaa-web#28, #49, #29, #51), WEB-016 Workflow library and editor (#35, #52, #39, #53), WEB-017 Roles and permissions (#40, #41, both merged). Review findings fixed: settings scope check at the write boundary (own facility and department ids only), workflow test run DRAFT -> TESTED, Publish disabled on unsaved edits; WEB-014 and WEB-016 re-split into four parts each to stay near 400 lines; screens moved to libs/admin with unit tests for the coverage gate.
+- PRs reviewed: arkaa-platform#51 CORE-022 (2 blocking), #52 CORE-032 (3), #53 CORE-006 (6), #54 CORE-011 (2), #55 CORE-016 (5); common themes: realm-role checks instead of @RequiresPermission, controllers owning use cases, PR size.
+- Merged: arkaa-web#32 WEB-013 part 1 (beta review clean, green). No promotions due.
+- Open questions: beta repeatedly blocks on size including tests; a size rule that counts production lines only would save split churn. A second alpha session worked the same PRs in parallel (it pushed to story/WEB-016-workflow-port), so sessions should not overlap. AGENTS.md now asks for feature/ branches and Conventional Commit titles; the open WEB-014/016 PRs still use the story/ names.
+
 ## 2026-12-06 08:53 IST session, squad:alpha
 - Stories: none built; no squad:alpha story is ready (WEB-005..008 wait on CORE-006/007/010/011/016/017/019, WEB-009 on DEP-005, OPS-002 on DEP-004 and CORE-018). No promotions: TPL-001's dependencies are closed but it stays blocked on the PLATFORM_READ_TOKEN secret.
 - PRs: re-checked arkaa-platform#26-#29 and arkaa-module-template#3; no commits since their last reviews, so the findings stand and no new review was posted.
