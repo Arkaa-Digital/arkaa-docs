@@ -8,6 +8,8 @@ State (2026-12-05):
 
 Decisions since the guide: Node.js 24 LTS (ADR-025). GitHub GraphQL is not available to scheduled sessions, so status lives in issue labels via the REST API (ops/board.md). Work is split by squad: squad:alpha (web, docs, operations), squad:beta (Java platform); approval:pramod blocks merge like needs-human.
 
+- DOC-003: data dictionary (xlsx and CSV) records what CORE-010 shipped: table `global_indicator_label` (tenant display-text override, RLS by tenant, audit columns), column `global_indicator_detail.demo_only`, and Phase 0 shared-only indicator rows (owner answer on arkaa-platform#10). Tables 216, Fields 3123.
+
 Known gap: three guide sections reference media/imageN.png files that were not exported; images render broken.
 
 Next: Merged so far: DOC-001/002, OPS-001, WEB-001, WEB-002, DEP-001, CORE-001/002/003. In review: WEB-004 (arkaa-web #12-#15), CORE-004/005/012/013, DEP-002, TPL-001. Ready: WEB-003. OPS-002 waits on DEP-004 and CORE-018.
