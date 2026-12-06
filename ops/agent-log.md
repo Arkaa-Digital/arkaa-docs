@@ -2,6 +2,12 @@
 
 One entry per agent run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-06 08:53 IST session, squad:alpha
+- Stories: none built; no squad:alpha story is ready (WEB-005..008 wait on CORE-006/007/010/011/016/017/019, WEB-009 on DEP-005, OPS-002 on DEP-004 and CORE-018). No promotions: TPL-001's dependencies are closed but it stays blocked on the PLATFORM_READ_TOKEN secret.
+- PRs: re-checked arkaa-platform#26-#29 and arkaa-module-template#3; no commits since their last reviews, so the findings stand and no new review was posted.
+- Merged: none (#26 has conflicts and blocking findings, #27 approval:pramod, #28 blocking findings, #29 needs-human, template#3 red check).
+- Open questions: unchanged from the 03:53 run and arkaa-docs#8 (CORE-013 URL lifetimes, PLATFORM_READ_TOKEN, squad:beta fixes on #26/#28/#29, start DEP-005 and CORE-023).
+
 ## 2026-12-06 03:53 IST session, squad:alpha
 - Stories: WEB-004 review fixes (file repeater row identity, fields follow touched state, data table tab stop); WEB-003 built (Native Federation host, licence manifest mock, template remote) plus review follow-up; WEB-009 (arkaa-web#18) taken then blocked: the reusable angular-build workflow is npm-only and runs no lint/e2e, so it now waits on DEP-005 (arkaa-deploy#7).
 - PRs: arkaa-web#13-#15 fixes pushed; arkaa-web#16 WEB-003; arkaa-web#17 WEB-003 follow-up (route permission guard, manifest retry); re-reviewed arkaa-module-template#3 (pin fixes done, still red on the missing PLATFORM_READ_TOKEN secret).
