@@ -27,4 +27,3 @@ Seven external frameworks shape the data model and the sales pitch; each is desi
 - Statutory registers and returns: birth and death reporting, notifiable disease reporting, biomedical waste logs.
 
 - Power and network cuts outside metros; thermal and A4 printing both common; WhatsApp is the default patient channel.
-

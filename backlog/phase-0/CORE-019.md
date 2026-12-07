@@ -1,8 +1,8 @@
 ---
 id: CORE-019
 repo: arkaa-platform
-lane: claude
-labels: phase-0,lane:claude,type:build,size:L,status:blocked,needs-human
+squad: alpha
+labels: phase-0,squad:alpha,type:build,size:L,status:blocked,needs-human
 depends_on: CORE-010,CORE-011,CORE-013
 title: CORE-019 Patient master per finalised registration screen
 ---

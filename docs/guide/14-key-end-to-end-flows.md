@@ -53,4 +53,3 @@ The dashed line is the discharge order: most of the work in each lane is already
 5.  Physical or electronic claim file dispatched → settlement received → deductions recorded by reason → FIN posts receivable and write-off.
 
 PM-JAY and state scheme cases follow the same states with the scheme's package codes and portal adapter in place of the TPA.
-

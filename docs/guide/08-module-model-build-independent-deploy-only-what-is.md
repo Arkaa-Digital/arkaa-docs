@@ -32,7 +32,7 @@ A module is accepted into the product only if it provides all of the following. 
 
 9.  FHIR mapping (clinical modules): which resources it produces for ABDM.
 
-10. AGENTS.md and spec/ for agent work (section 18).
+10. CONTRIBUTING.md and spec/ for contributor work (section 18).
 
 ### 8.3 Optional dependencies, without breaking independence
 
@@ -70,4 +70,3 @@ Moving a module from packed to its own service is a change to the manifest, not 
 5.  Shell starts showing its menus to roles that hold its permissions.
 
 6.  Disabling reverses steps 5 to 3; data is kept read-only for the retention period.
-

@@ -21,4 +21,3 @@ The gate between Phase 3 and 4 comes from NABH: software certification needs at 
 - [ ] Whether the Hub's visual editor ships in Phase 1 or Phase 2 (text editing works from Phase 0).
 
 - [ ] Which hospital is the Phase 1 pilot, and which of its workflows become the first shipped Hub templates.
-

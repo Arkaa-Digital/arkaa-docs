@@ -12,7 +12,7 @@ These five documents are the short, build-facing companions to the Master Archit
 | 4\. Frontend Specification | Design system and integrations                 | Registration Screen sheet; ADR 011–014  |
 | 5\. Feature Ticket List    | Build order, acceptance, priority              | Phase 0 Backlog workbook; GitHub issues |
 
-When these are approved they are copied into arkaa-docs/docs/ as markdown (ticket DOC-001), so Claude and Codex read them from the repo.
+When these are approved they are copied into arkaa-docs/docs/ as markdown (ticket DOC-001), so both squads read them from the repo.
 
 ### Detailed documents
 
@@ -213,7 +213,7 @@ domain/ application/ adapter/in/web/ adapter/in/event/ adapter/out/persistence/ 
 \<x\>-boot/ \# runnable service  
 contracts/openapi.yaml contracts/asyncapi.yaml  
 spec/ \# screens, fields, rules, acceptance  
-AGENTS.md CLAUDE.md docs/context.md  
+CONTRIBUTING.md docs/context.md  
   
 arkaa-web/  
 apps/shell/ \# login, layout, menus, patient banner, remote loader  
@@ -287,7 +287,7 @@ Access has three parts. Keycloak decides who you are. Roles decide what you can 
 | Staff (web)                                          | Keycloak OIDC, Authorization Code + PKCE; username/password or hospital SSO (Azure AD / Google Workspace via identity brokering) | Access token 5 min, refresh 8 h (one shift); idle logout 15 min on shared terminals (configurable per facility) |
 | Admin, billing manager, privacy officer, super admin | As above, plus mandatory MFA (TOTP authenticator)                                                                                | Re-authentication for sensitive actions: refunds, bill cancellation, role changes, break-glass                  |
 | Patients (portal / app)                              | Mobile number + OTP; optional ABHA login once linked                                                                             | OTP 6 digits, valid 5 min, 3 tries, 5 sends per hour per number; refresh 30 days on a trusted device            |
-| Services and devices                                 | OAuth client credentials, one client per service or integration; analysers via the Hub device agent with its own credentials     | Short-lived tokens; secrets rotated every 90 days                                                               |
+| Services and devices                                 | OAuth client credentials, one client per service or integration; analysers via the Hub device contributor with its own credentials     | Short-lived tokens; secrets rotated every 90 days                                                               |
 | Support staff (Arkaa)                                | Separate realm, MFA, just-in-time access approved by the tenant admin, time-boxed                                                | Every action audited and visible to the hospital                                                                |
 
 Passwords: minimum 10 characters, breached-password check, lockout after 5 failures for 15 minutes. Tokens carry tenant_id, facility_ids, roles and data_scope; services validate them locally against the issuer's keys.
@@ -481,12 +481,12 @@ Exact endpoint paths and payloads come from each provider's current documentatio
 | Payment gateway / POS | Online and counter payments                                         | Hosted checkout + webhook; POS terminal integration; UPI QR                   | Verify webhook signatures; reconcile daily                              |
 | Files (S3 / MinIO)    | Documents, images, reports                                          | Upload via presigned URL issued by file-service; download via short-lived URL | Virus scan before use                                                   |
 | AI Gateway            | Discharge summary drafts, coding hints                              | Internal API only; models hosted in an Indian region                          | Grounded on record data; doctor signs                                   |
-| Lab analysers, PACS   | Results, images                                                     | HL7 v2 / ASTM via Hub device agent; DICOM/PACS links                          | Results go to verification, never auto-final                            |
+| Lab analysers, PACS   | Results, images                                                     | HL7 v2 / ASTM via Hub device contributor; DICOM/PACS links                          | Results go to verification, never auto-final                            |
 | E-invoice / GST       | Tax invoices where applicable                                       | GSP / IRP APIs                                                                | Tenant configurable                                                     |
 
 ## 5. Feature Ticket List
 
-The tickets are ordered so that each one builds on the last. Phase 0 is the full 40-story backlog in **Arkaa Phase 0 Backlog.xlsx**; it becomes GitHub issues when bootstrap.sh runs. Phase 1 is grouped below as epics. Each epic is split into stories of size S or M when Phase 0 is about 80% done, so the agents never work from a stale breakdown.
+The tickets are ordered so that each one builds on the last. Phase 0 is the full 40-story backlog in **Arkaa Phase 0 Backlog.xlsx**; it becomes GitHub issues when bootstrap.sh runs. Phase 1 is grouped below as epics. Each epic is split into stories of size S or M when Phase 0 is about 80% done, so the contributors never work from a stale breakdown.
 
 Priority: **P0** = MVP cannot go live without it, **P1** = needed for the first paying hospital, **P2** = soon after go-live.
 
@@ -494,7 +494,7 @@ Priority: **P0** = MVP cannot go live without it, **P1** = needed for the first 
 
 | Epic                           | Stories            | Description                                                                                                           | Acceptance (epic level)                                       | Depends on | Priority |
 |--------------------------------|--------------------|-----------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------|------------|----------|
-| E0.1 Docs & conventions        | DOC-001, DOC-002   | Guide, ADRs, conventions, data dictionary in arkaa-docs                                                               | Agents can find every rule in one repo                        | —          | P0       |
+| E0.1 Docs & conventions        | DOC-001, DOC-002   | Guide, ADRs, conventions, data dictionary in arkaa-docs                                                               | Contributors can find every rule in one repo                        | —          | P0       |
 | E0.2 Build & shared kernel     | CORE-001–006       | Parent POM, BOM, shared kernel, platform starter, ArchUnit rules, CI                                                  | mvn verify green; a rule breach fails the build               | E0.1       | P0       |
 | E0.3 Tenancy, security, audit  | CORE-007–012       | Tenant context, RLS, Keycloak resource server, permissions, audit store, outbox                                       | Cross-tenant read test fails closed; every write audited      | E0.2       | P0       |
 | E0.4 Core services             | CORE-013–020       | Organisation, auth/users/roles, configuration (settings, global indicators, numbering), licence, files, notifications | Admin can set up a hospital, users and dropdowns through APIs | E0.3       | P0       |
@@ -502,7 +502,7 @@ Priority: **P0** = MVP cannot go live without it, **P1** = needed for the first 
 | E0.6 Staff web shell           | WEB-001–008        | Angular workspace, design tokens, UI library, login, shell, menus from permissions, admin screens, remote loader      | Sign in, see only permitted menus, manage masters             | E0.4       | P0       |
 | E0.7 Delivery                  | DEP-001–004        | Dev compose, reusable CI, Helm charts, Argo CD environments                                                           | Push to main deploys to dev automatically                     | E0.2       | P0       |
 | E0.8 Module template           | TPL-001, TPL-002   | Template repo that creates a new module with api/core/boot/ui and contracts                                           | New module builds and registers in under 10 minutes           | E0.5, E0.6 | P0       |
-| E0.9 Agent operations          | OPS-001, OPS-002   | Scheduled planner/builder/reviewer/reporter and the daily report                                                      | One unattended night produces reviewed PRs and a report       | E0.1       | P0       |
+| E0.9 Squad operations          | OPS-001, OPS-002   | Scheduled planner/builder/reviewer/reporter and the daily report                                                      | One unattended night produces reviewed PRs and a report       | E0.1       | P0       |
 
 ### 5.2 Phase 1: Clinical and billing MVP
 
@@ -535,4 +535,4 @@ Priority: **P0** = MVP cannot go live without it, **P1** = needed for the first 
 
 - Screen follows section 4 tokens; keyboard path works.
 
-- Reviewed by the other agent (or by Pramod for needs-human tickets) and merged with a green pipeline; deployed to dev.
+- Reviewed by the other squad (or by Pramod for needs-human tickets) and merged with a green pipeline; deployed to dev.

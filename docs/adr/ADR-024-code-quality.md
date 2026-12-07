@@ -13,7 +13,7 @@ Spotless, Checkstyle, SpotBugs, ArchUnit, JaCoCo, OWASP dependency check, Trivy 
 Ad hoc
 
 ## Why
-Same gates for humans and agents
+Same gates for every contributor
 
 ## Consequences
 Changing this decision needs a new ADR that supersedes this one, raised as a pull request.

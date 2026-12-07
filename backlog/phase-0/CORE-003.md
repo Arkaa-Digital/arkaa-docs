@@ -1,8 +1,8 @@
 ---
 id: CORE-003
 repo: arkaa-platform
-lane: claude
-labels: phase-0,lane:claude,type:build,size:M,status:blocked,needs-human
+squad: alpha
+labels: phase-0,squad:alpha,type:build,size:M,status:blocked,needs-human
 depends_on: CORE-002,DEP-001
 title: CORE-003 Persistence base, auditing and row-level security
 ---

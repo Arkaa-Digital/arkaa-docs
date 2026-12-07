@@ -31,13 +31,13 @@ cmp -s conventions/pull-request-template.md .github/pull_request_template.md \
 # AC3: definition of done
 f=conventions/definition-of-done.md
 need_file "$f"
-for t in "CI" "Tests" "context.md" "agent-log.md" "needs-human" "Demo steps" "review"; do need_text "$f" "$t"; done
+for t in "CI" "Tests" "context.md" "run-log.md" "needs-human" "Demo steps" "review"; do need_text "$f" "$t"; done
 
-# AC4: AGENTS.md template kept in sync with the copy in this repo
-need_file conventions/AGENTS.template.md
-cmp -s conventions/AGENTS.template.md AGENTS.md \
-  && ok "AGENTS.md matches conventions/AGENTS.template.md" \
-  || bad "AGENTS.md differs from conventions/AGENTS.template.md"
+# AC4: CONTRIBUTING.md template kept in sync with the copy in this repo
+need_file conventions/CONTRIBUTING.template.md
+cmp -s conventions/CONTRIBUTING.template.md CONTRIBUTING.md \
+  && ok "CONTRIBUTING.md matches conventions/CONTRIBUTING.template.md" \
+  || bad "CONTRIBUTING.md differs from conventions/CONTRIBUTING.template.md"
 
 # Every relative markdown link under conventions/ resolves
 for md in conventions/*.md; do

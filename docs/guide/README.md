@@ -1,6 +1,6 @@
 # Master Architecture & Product Guide v2
 
-Exported from the Claude doc on 2026-12-05. One file per section. Agents read only the section their issue links.
+Exported from the editable doc on 2026-12-05. One file per section. Contributors read only the section their issue links.
 
 - [1. How to use this guide](01-how-to-use-this-guide.md)
 - [2. Review of v1: what stays, what changes](02-review-of-v1-what-stays-what-changes.md)
@@ -19,7 +19,7 @@ Exported from the Claude doc on 2026-12-05. One file per section. Agents read on
 - [15. Data, reporting and analytics](15-data-reporting-and-analytics.md)
 - [16. Security, privacy and audit](16-security-privacy-and-audit.md)
 - [17. Deployment, DevOps, observability, offline](17-deployment-devops-observability-offline.md)
-- [18. Repository strategy and the AI-agent engineering system](18-repository-strategy-and-the-ai-agent-engineering-s.md)
+- [18. Repository strategy and the AI-agent engineering system](18-repository-strategy-and-engineering-system.md)
 - [19. Backlog and daily autonomous execution](19-backlog-and-daily-autonomous-execution.md)
 - [20. Roadmap, phases and open decisions](20-roadmap-phases-and-open-decisions.md)
 - [Sources](99-sources.md)

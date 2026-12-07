@@ -42,4 +42,3 @@ The Hub turns hospital-specific processes and integrations into versioned defini
 | Bulk master import  | Manual upload                           | Template download, validation report, load, rollback on error                                                                                  |
 
 The Hub is a strong selling point only if admins trust it; therefore every published change shows a diff, a test result and who approved it, and Super Admin can lock system workflows that carry clinical-safety logic.
-

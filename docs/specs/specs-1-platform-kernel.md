@@ -6,7 +6,7 @@ These 15 modules ship to every customer. Each spec says what the module does, it
 
 ## How to read a module spec
 
-Every module in Specs 1–7 uses the same template, so developers, testers and agents find things in the same place.
+Every module in Specs 1–7 uses the same template, so developers, testers and contributors find things in the same place.
 
 | Part               | What it contains                                                 | Used by              |
 |--------------------|------------------------------------------------------------------|----------------------|
@@ -953,7 +953,7 @@ Lets a hospital change its processes without a deployment: edit a workflow or ru
 | HUB-S03 | Run Monitor                | Tenant admin, support         | Running/failed runs, step history, retry or cancel, payload view (masked)                                               |
 | HUB-S04 | My Tasks Inbox             | All staff                     | Approvals and tasks assigned to me or my role, due time, approve/reject/complete with comment                           |
 | HUB-S05 | Connectors                 | Integration admin             | Configure external systems: base URL, auth (vault ref), mapping, rate limit, test call                                  |
-| HUB-S06 | Device and IoT Integration | Biomedical, integration admin | Register devices (analysers, monitors, kiosks), agent status, last reading, mapping to parameters                       |
+| HUB-S06 | Device and IoT Integration | Biomedical, integration admin | Register devices (analysers, monitors, kiosks), contributor status, last reading, mapping to parameters                       |
 
 ### Workflows
 

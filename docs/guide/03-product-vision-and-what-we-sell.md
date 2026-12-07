@@ -26,4 +26,3 @@ Arkaa HMS is a hospital platform that a customer buys module by module, runs on 
 | Teaching or multi-hospital group | All modules, multi-facility, Finance, CRM, Telemedicine                 | Dedicated cloud or on-premise cluster |
 
 Markets: India first. Africa and South-East Asia later through country packs (section 9) that swap identity, insurance and tax adapters without touching module code.
-

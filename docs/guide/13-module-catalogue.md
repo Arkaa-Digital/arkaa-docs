@@ -215,4 +215,3 @@ Housekeeping, laundry, linen and facility tasks run as Hub workflows over Core m
 - **Extended existing modules:** procurement tenders, quotations, comparison, rate contracts and emergency purchase (INV); full OT workflow checklists and handovers (OT); day book, statements, GST reports, fixed assets, Tally/SAP export (FIN); device and IoT integration incl. ICU monitors and POS (Hub); self-registration kiosk and doctor/staff mobile app; administrative, financial and profitability dashboards (RPT).
 
 - **Patient registration** now follows the finalised screen from the existing app; field-by-field mapping is in the Data Dictionary workbook (Registration Screen sheet).
-

@@ -1,4 +1,4 @@
-# Agent operations
+# Squad operations
 
 How the nightly loop of scheduled sessions runs without people. Change a rule here first (in a PR), then update the scheduled tasks to match.
 
@@ -6,10 +6,10 @@ How the nightly loop of scheduled sessions runs without people. Change a rule he
 |---|---|
 | [schedule.md](schedule.md) | Who runs when (IST) |
 | [board.md](board.md) | Status labels, transitions, merge rules, REST recipes |
-| [prompts/planner.md](prompts/planner.md) | Promote unblocked issues, list the queue per squad |
-| [prompts/builder.md](prompts/builder.md) | Build the next ready story for one squad |
-| [prompts/reviewer.md](prompts/reviewer.md) | Review and merge PRs from other sessions, fix red CI |
-| [prompts/reporter.md](prompts/reporter.md) | Daily report issue for Pramod |
-| [agent-log.md](agent-log.md) | One 5-line entry per agent run |
+| [runbooks/planner.md](runbooks/planner.md) | Promote unblocked issues, list the queue per squad |
+| [runbooks/builder.md](runbooks/builder.md) | Build the next ready story for one squad |
+| [runbooks/reviewer.md](runbooks/reviewer.md) | Review and merge PRs from other sessions, fix red CI |
+| [runbooks/reporter.md](runbooks/reporter.md) | Daily report issue for Pramod |
+| [run-log.md](run-log.md) | One 5-line entry per contributor run |
 
-`scripts/check-ops.sh` checks that these files exist and agree with AGENTS.md and the REST-only setup.
+`scripts/check-ops.sh` checks that these files exist and agree with CONTRIBUTING.md and the REST-only setup.

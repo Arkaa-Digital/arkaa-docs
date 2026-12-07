@@ -1,6 +1,6 @@
 # Coding conventions
 
-Source: [guide section 12](../docs/guide/12-low-level-design-standards.md) (and 18.3 for agent rules). If this file and the guide disagree, the guide wins; fix this file in a PR. Changing a rule needs an ADR.
+Source: [guide section 12](../docs/guide/12-low-level-design-standards.md) (and 18.3 for contributor rules). If this file and the guide disagree, the guide wins; fix this file in a PR. Changing a rule needs an ADR.
 
 ## Package layout (hexagonal)
 
@@ -9,7 +9,7 @@ Every module repo (and every Core service in arkaa-platform) has the same shape:
 ```
 arkaa-module-<name>/
   module.yaml                  manifest (guide 8.2)
-  AGENTS.md, CLAUDE.md         agent rules; CLAUDE.md only imports AGENTS.md
+  CONTRIBUTING.md   contributor rules
   spec/                        one file per feature: screens, fields, rules, acceptance criteria
   contracts/openapi.yaml       HTTP API, versioned
   contracts/asyncapi.yaml      events produced and consumed
@@ -95,5 +95,5 @@ The only shared code, in arkaa-platform: tenant context, Money, Quantity, Patien
 ## Data and secrets
 
 - No secrets in code or config committed to git.
-- No real personal data in logs, fixtures, tests or prompts; use synthetic data.
+- No real personal data in logs, fixtures or tests; use synthetic data.
 - Never guess clinical, financial or security rules: ask in the issue and label it `status:blocked` + `needs-human`.

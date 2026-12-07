@@ -13,7 +13,7 @@ title: CORE-000 Short imperative title
 ---
 **Goal:** One sentence: who gets what, and why it matters.
 
-**Spec:** links to the spec, data-dictionary rows and ADRs the agent must read (and nothing else).
+**Spec:** links to the spec, data-dictionary rows and ADRs the contributor must read (and nothing else).
 
 **Acceptance criteria**
 - [ ] Observable behaviour 1, testable (Given / When / Then is fine)
@@ -24,7 +24,7 @@ title: CORE-000 Short imperative title
 
 **Definition of done:** see conventions/definition-of-done.md
 
-**Merge rule:** auto-merge after green CI + review by the other agent
+**Merge rule:** auto-merge after green CI + review by the other squad
 ```
 
 ## Field rules

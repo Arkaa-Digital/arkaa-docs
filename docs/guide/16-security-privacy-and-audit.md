@@ -14,4 +14,3 @@ Security is enforced at four layers (edge, identity, database, record), so a bug
 | Testing       | VAPT before each major release and before ABDM certification (WASA testing is part of NABH's HIS/EMR route)                                                                   |
 
 **DPDP readiness (obligations mostly from 13 May 2027):** privacy notice per purpose in the patient's language; consent records with withdrawal; data-principal request workflow (access, correction, grievance, nomination); breach response runbook with Board and patient notification; processor agreements with every sub-processor (cloud, SMS, WhatsApp, AI); data inventory generated from module manifests.
-
