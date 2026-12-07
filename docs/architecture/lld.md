@@ -9,7 +9,7 @@ Layout per guide 12.1 (binding; the platform repository follows ADR-026):
 <service>-core/src/main/java/com/arkaa/<service>/<feature>/
   domain/                         aggregates, value objects, events, policies (no Spring/JPA)
   application/                    use cases, ports (in/out), @Transactional services
-  adapter/in/web/                 REST controllers, request/response records, mappers (ProblemDetail, /api/<service>/v1)
+  adapter/in/web/                 REST controllers, request/response records, mappers (ProblemDetail, `/api/v1/<resource>` per backend standard §7)
   adapter/in/event/               event listeners
   adapter/out/persistence/        repositories, SQL, entity mappers
   adapter/out/client/             calls to other modules through their -api artifact
@@ -36,7 +36,7 @@ Every business table: `id uuid (v7)`, `tenant_id`, `facility_id` (clinical/finan
 
 ## 4. Session and sign-in flow (first demo slice)
 1. Browser → Keycloak (code + PKCE, realm `arkaa-dev`, client `arkaa-web`).
-2. Shell keeps tokens in memory; PKCE values in `sessionStorage` only until the code exchange.
+2. Shell keeps the access token in memory only. Target per frontend standard §9: refresh through a Secure, HttpOnly, SameSite=Strict cookie. Phase 0 (owner decision on Arkaa-Digital/arkaa-web#47, option A): access, ID and refresh tokens in memory only, PKCE verifier, state and nonce in `sessionStorage` until the code exchange, and a reload signs in again silently.
 3. Shell → `GET /api/v1/me` (CORE-034): tenant and user from the token; account status, facility grants and licensed modules from tenant-scoped lookups; missing data = deny.
 4. Shell builds the menu from permissions + licences, loads only permitted plug-ins, shows the facility switcher.
 
