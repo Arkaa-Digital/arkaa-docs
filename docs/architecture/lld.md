@@ -3,13 +3,18 @@
 Status: baseline, 7 Dec 2026. Follows `docs/standards/01–03`. Per-service details grow in each story's PR; this file holds the shared shapes every service follows.
 
 ## 1. Service template (every backend service)
+Layout per guide 12.1 (binding; the platform repository follows ADR-026):
 ```
-com.arkaa.<service>/<feature>/
-  api/            controller + request/response records + mapper   (ProblemDetail errors, /api/v1)
-  application/    use-case interface + @Transactional service + ports (port/out)
-  domain/         aggregates, value objects, events, policies     (no Spring/JPA)
-  infrastructure/ persistence (entity, JPA repo, adapter), messaging, clients, config
+<service>-api/                    released interfaces + DTOs other modules may use (versioned, never broken)
+<service>-core/src/main/java/com/arkaa/<service>/<feature>/
+  domain/                         aggregates, value objects, events, policies (no Spring/JPA)
+  application/                    use cases, ports (in/out), @Transactional services
+  adapter/in/web/                 REST controllers, request/response records, mappers (ProblemDetail, /api/<service>/v1)
+  adapter/in/event/               event listeners
+  adapter/out/persistence/        repositories, SQL, entity mappers
+  adapter/out/client/             calls to other modules through their -api artifact
 ```
+Released interfaces live only in `-api` and change through the contract rules; everything under `adapter/` is internal and may change freely.
 Request path: Gateway → JWT filter → TenantContext (`SET LOCAL app.tenant_id`) → controller → use case → domain → port → adapter → PostgreSQL (RLS) → outbox row in the same transaction → relay publishes after commit.
 
 ## 2. Core services (Phase 0)
