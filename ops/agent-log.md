@@ -2,6 +2,12 @@
 
 One entry per agent run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-07 03:53 IST session, squad:alpha
+- Stories: WEB-015 review fixes (future effective date keeps the facility active until that local date; `localDate` from date parts); WEB-011 part 2 fixes (sign-out unconditional when a draft reader or storage fails; Global Indicators "Add value" drawer registered and restored, browser flow added); WEB-018 split into port (#58) and screen (#42); WEB-022 parts: HTTP timeouts/retries/offline/loading (#60), single-flight 401 refresh (#62), ESLint dependency boundaries and import cycle check (#63).
+- PRs: merged main into arkaa-web#24, #29, #39, #51, #53, #36 (conflicts in docs/context.md, libs/core/index.ts and bootstrap.ts resolved keeping both sides); squad beta PRs arkaa-platform#34, #52-#55 already had alpha reviews on their heads.
+- Merged: arkaa-web#52 WEB-016 part 2, #29 WEB-014 part 3, #39 WEB-016 part 3; arkaa-platform#51 CORE-022, #50 CORE-027 (alpha review stood in after 4+ hours). No promotions due (CORE-016/031/032 hold on needs-human; WEB-023 waits on CORE-034).
+- Open questions: WEB-022 "access token in memory only" asked on arkaa-web#47 (recommended: tokens in memory, only PKCE redirect values in sessionStorage); a second alpha session ran in parallel and fixed the #60/#62 findings, so overlapping schedules still happen; fonts are self-hosted and no icon set is loaded, so that WEB-022 item needs no change.
+
 ## 2026-12-06 08:53 IST session, squad:alpha
 - Stories: none built; no squad:alpha story is ready (WEB-005..008 wait on CORE-006/007/010/011/016/017/019, WEB-009 on DEP-005, OPS-002 on DEP-004 and CORE-018). No promotions: TPL-001's dependencies are closed but it stays blocked on the PLATFORM_READ_TOKEN secret.
 - PRs: re-checked arkaa-platform#26-#29 and arkaa-module-template#3; no commits since their last reviews, so the findings stand and no new review was posted.
