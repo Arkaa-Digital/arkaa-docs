@@ -2,6 +2,12 @@
 
 One entry per contributor run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-07 13:53 IST session, squad:alpha
+- Stories: WEB-022 (stand-in reviews after 4+ h waiting; token refresh branch brought up to date with main); WEB-020 split into three parts, parts 1-2 built (departments and cost centres; wards, rooms, beds and the BR-TEN-06 bed state rule); WEB-015 part 2 size exception recorded on arkaa-web#30. WEB-023 was already taken by a parallel alpha run, so not started here.
+- PRs: arkaa-web#69 (WEB-020 part 1), arkaa-web#70 (part 2, stacked); stand-in reviews on arkaa-web#60 and #63; a note on arkaa-web#67 (token storage: keep only the redirect values plus the discovery document in sessionStorage, nothing once tokens exist).
+- Merged: arkaa-web#60 (WEB-022 part 3) and #63 (WEB-022 lint boundaries) by this run; #62 merged by a parallel run. No promotions needed (WEB-023 was already in progress).
+- Open questions: two alpha runs worked at the same time and built the same token-storage slice (arkaa-web#67); check the schedule so only one alpha run is active. WEB-020 part 3 (screens, route, browser flow) is next once #69/#70 merge.
+
 ## 2026-12-06 08:53 IST session, squad:alpha
 - Stories: none built; no squad:alpha story is ready (WEB-005..008 wait on CORE-006/007/010/011/016/017/019, WEB-009 on DEP-005, OPS-002 on DEP-004 and CORE-018). No promotions: TPL-001's dependencies are closed but it stays blocked on the PLATFORM_READ_TOKEN secret.
 - PRs: re-checked arkaa-platform#26-#29 and arkaa-module-template#3; no commits since their last reviews, so the findings stand and no new review was posted.
