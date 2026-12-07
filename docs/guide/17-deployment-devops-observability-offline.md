@@ -35,4 +35,3 @@ Every environment is declared in Git and applied by Argo CD; a release is a vers
 - No two-way merge of clinical records, so no conflicts to resolve. If the edge server fails, a standby image restores from the cloud replica.
 
 - Hardware baseline: 8-core server, 32 GB RAM, mirrored SSDs, UPS, wired broadband plus 4G failover.
-

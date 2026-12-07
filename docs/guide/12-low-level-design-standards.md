@@ -1,12 +1,12 @@
 # 12. Low-level design standards
 
-Every module repo looks the same inside, so a developer or an agent who knows one module can work in any other. The module template enforces this layout; ArchUnit tests fail the build if a layer rule is broken.
+Every module repo looks the same inside, so a developer or an contributor who knows one module can work in any other. The module template enforces this layout; ArchUnit tests fail the build if a layer rule is broken.
 
 ### 12.1 Repository and package layout
 
 arkaa-module-pharmacy/  
 module.yaml \# manifest (section 8.2)  
-AGENTS.md CLAUDE.md \# agent rules (section 18)  
+CONTRIBUTING.md \# contributor rules (section 18)  
 spec/ \# screens, fields, rules, acceptance criteria  
 contracts/  
 openapi.yaml \# HTTP API, versioned  
@@ -75,4 +75,3 @@ Layer rules: domain imports nothing outside the JDK and our shared kernel types;
 ### 12.5 Shared kernel (the only shared code)
 
 A small library in arkaa-platform that every module uses: tenant context, Money, Quantity, PatientRef, EncounterRef, PractitionerRef, error model, event envelope, outbox, audit hooks, security annotations, test fixtures. It contains no business logic of any module. Changes to it are rare and go through an ADR.
-

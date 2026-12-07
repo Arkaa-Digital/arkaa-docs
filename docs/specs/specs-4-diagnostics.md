@@ -21,7 +21,7 @@ The full lab cycle: order worklist, sample collection with barcode labels, recei
 | LAB-S07 | Critical Value Alerts            | Pathologists, technicians        | Critical results needing communication; call log (who informed, read-back, time)                                    |
 | LAB-S08 | Test, Parameter and Range Master | Lab head                         | Tests, panels, parameters, units, methods, specimen, container, reference ranges by age/sex, critical limits, TAT   |
 | LAB-S09 | QC Dashboard                     | Lab quality officer              | Daily QC runs, Levey-Jennings charts, Westgard rule violations, EQAS results                                        |
-| LAB-S10 | Instrument Interfaces            | Lab head, integration admin      | Analysers, connection (HL7/ASTM via HUB agent), test code mapping, bidirectional host query                         |
+| LAB-S10 | Instrument Interfaces            | Lab head, integration admin      | Analysers, connection (HL7/ASTM via HUB contributor), test code mapping, bidirectional host query                         |
 | LAB-S11 | Lab TAT Dashboard                | Lab head, management             | TAT per stage and test, delayed samples, workload by section                                                        |
 
 ### Workflows

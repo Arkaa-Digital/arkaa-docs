@@ -9,11 +9,11 @@ A story is done when every line below is true. "It compiles" is not done. Source
 3. One issue, one branch `story/<ID>-<slug>`, one PR titled `<ID> <title>` using the [PR template](pull-request-template.md), with `Closes #n`.
 4. Demo steps for Pramod in the PR (2-5 steps a human can follow).
 5. Diff under ~400 changed lines, generated files excluded; otherwise split and say so in the issue.
-6. No change outside this repo, and no change to CI config, AGENTS.md, released migrations or published contracts unless the issue says so.
+6. No change outside this repo, and no change to CI config, CONTRIBUTING.md, released migrations or published contracts unless the issue says so.
 7. Code follows [coding conventions](coding.md); spec and data dictionary updated in arkaa-docs if anything changed.
 8. docs/context.md updated (max one page: what exists now, what is next).
-9. 5-line entry in arkaa-docs/ops/agent-log.md: date, story, PR, result, open questions.
-10. Reviewed by the other agent, and by Pramod when the issue carries `needs-human`.
+9. 5-line entry in arkaa-docs/ops/run-log.md: date, story, PR, result, open questions.
+10. Reviewed by the other squad, and by Pramod when the issue carries `needs-human`.
 11. Merged to main and deployed to dev automatically (once deploy exists).
 
 ## Quality gates (automated, from the delivery plan)
@@ -34,4 +34,4 @@ A story is done when every line below is true. "It compiles" is not done. Source
 
 - Clinical, financial or security rule unclear: write the question in the issue, label `status:blocked` + `needs-human`, stop.
 - Two red CI runs with the same cause: paste the error in the issue, label `status:blocked`, stop.
-- Documentation-only PRs may be approved by the authoring agent (guide 18.3 rule 7); all others need the other agent.
+- Documentation-only PRs may be approved by the authoring squad (guide 18.3 rule 7); all others need the other squad.

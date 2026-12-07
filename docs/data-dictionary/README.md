@@ -1,6 +1,6 @@
 # Data dictionary v2
 
-Source of truth: `arkaa-hms-data-dictionary-v2.xlsx`. CSV per sheet in `csv/` for agents and diffs.
+Source of truth: `arkaa-hms-data-dictionary-v2.xlsx`. CSV per sheet in `csv/` for tooling and diffs.
 
 | Sheet | CSV | Rows |
 |---|---|---|

@@ -276,7 +276,7 @@ Hourly ICU flowsheets (vitals, ventilator and infusion settings, lines, drains, 
 
 **Device-fed flowsheet**
 
-1.  Bedside monitors and ventilators send readings via the HUB device agent (HL7 v2 / vendor gateway) every minute.
+1.  Bedside monitors and ventilators send readings via the HUB device contributor (HL7 v2 / vendor gateway) every minute.
 
 2.  ICU flowsheet shows readings at the hourly mark as "unvalidated".
 

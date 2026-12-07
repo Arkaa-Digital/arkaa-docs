@@ -13,7 +13,7 @@ Angular 20+ with standalone components and signals; Native Federation micro-fron
 React/Vite
 
 ## Why
-Opinionated structure gives consistent code across 30 modules and agents; strong forms; module UI loads only if licensed
+Opinionated structure gives consistent code across 30 modules and teams; strong forms; module UI loads only if licensed
 
 ## Consequences
 Changing this decision needs a new ADR that supersedes this one, raised as a pull request.

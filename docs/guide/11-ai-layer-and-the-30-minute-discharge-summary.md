@@ -46,4 +46,3 @@ The discharge summary is built continuously during the stay, so at the discharge
 | Shift handover summary for nurses                                          | Nursing      | 2     |
 | Natural-language questions over reports ("admissions by payer last month") | Reports      | 3     |
 | Early warning scores (NEWS2) and sepsis screening alerts                   | Nursing, ICU | 3     |
-

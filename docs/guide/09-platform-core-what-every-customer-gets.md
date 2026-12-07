@@ -28,4 +28,3 @@ Core is the fixed structure the user asked to keep identical everywhere: system 
 **Country packs** bundle what differs by country: identity provider (ABHA in India), payer adapters (TPA, PM-JAY, NHCX), tax engine (GST), statutory registers and code sets. Modules call the interface; the pack supplies the implementation. This is how Africa is added later without forks.
 
 **Custom fields without code.** Each main entity (patient, encounter, admission, order, invoice and others listed per module) has an ext JSONB column. Tenant admins define extra fields with type, validation, mandatory rule and screen placement; the shell renders them; reports and Hub rules can read them.
-

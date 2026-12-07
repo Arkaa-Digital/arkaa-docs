@@ -11,4 +11,3 @@ The dashed container is what varies per customer: a clinic runs three of those m
 **Request path (example: dispensing a prescription).** Browser → gateway (token checked, tenant and facility fixed) → PHR module API → PHR checks the prescription through EMR's -api (in-process when packed, HTTP when distributed) → PHR writes the dispensation and its outbox event in one transaction → BILL consumes phr.dispensation.completed.v1 and adds the charge line → NUR sees the issued drug on the ward → audit records each write.
 
 **What runs where.** In Compact, everything above the data row is one JVM plus one Angular shell. In Standard SaaS, gateway, Keycloak, Hub and AI Gateway run as their own services and modules are grouped into a few runtimes. In Distributed, each module box is its own service.
-

@@ -2,23 +2,23 @@
 
 Dec 4, 2026 · @Pramod
 
-Two agents build every night: Claude on platform and docs, Codex on web, deploy and the module template. Pramod validates for about 30 minutes each morning. Phase 0 starts on Dec 7, 2026 if bootstrap is done by then, and takes 22 build nights plus a buffer. The plan assumes builds run Monday to Saturday, with Sunday kept for buffer and the weekly review.
+Two contributors build every night: squad alpha on platform and docs, squad beta on web, deploy and the module template. Pramod validates for about 30 minutes each morning. Phase 0 starts on Dec 7, 2026 if bootstrap is done by then, and takes 22 build nights plus a buffer. The plan assumes builds run Monday to Saturday, with Sunday kept for buffer and the weekly review.
 
 ## 1. How every day runs
 
-Agents work while Pramod is offline; he spends about 30 minutes each morning validating. Nothing merges without green checks and a review by the other agent, and the 5 needs-human stories also need Pramod's approval.
+Contributors work while Pramod is offline; he spends about 30 minutes each morning validating. Nothing merges without green checks and a review by the other squad, and the 5 needs-human stories also need Pramod's approval.
 
 ### Daily timeline (IST)
 
 | Time        | Who                                      | What happens                                                                                                  | Output                                                                              |
 |-------------|------------------------------------------|---------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| 19:45       | Planner (Claude)                         | Reads the board, picks the next ready stories per lane (dependencies met, approved), writes tonight's plan    | ops/agent-log.md entry, issues moved to "Tonight"                                   |
-| 20:00       | Builder run 1 (Claude lane + Codex lane) | Each builds one story or the first half of an M/L story: branch, code, tests, docs                            | Draft PR per story                                                                  |
+| 19:45       | Planner (squad alpha)                         | Reads the board, picks the next ready stories per lane (dependencies met, approved), writes tonight's plan    | ops/run-log.md entry, issues moved to "Tonight"                                   |
+| 20:00       | Builder run 1 (Squad alpha + Squad beta) | Each builds one story or the first half of an M/L story: branch, code, tests, docs                            | Draft PR per story                                                                  |
 | 01:00       | Builder run 2                            | Continues or starts the next story; fixes failing checks from run 1                                           | PR ready for review                                                                 |
-| 05:30       | Reviewer                                 | Claude reviews Codex PRs and Codex reviews Claude PRs against the story's acceptance criteria and conventions | Review comments or approval; auto-merge when green and approved (non-human stories) |
-| 07:30       | Reporter (Claude)                        | Summarises the night: merged, blocked, failed checks, what needs Pramod                                       | Daily report issue + notification                                                   |
+| 05:30       | Reviewer                                 | each squad reviews the other squad's PRs against the story's acceptance criteria and conventions | Review comments or approval; auto-merge when green and approved (non-human stories) |
+| 07:30       | Reporter (squad alpha)                        | Summarises the night: merged, blocked, failed checks, what needs Pramod                                       | Daily report issue + notification                                                   |
 | 09:00–09:30 | Pramod                                   | Reads report, approves needs-human PRs, runs the morning validation checklist on dev                          | Approvals, comments, new issues                                                     |
-| Daytime     | Pramod (own AI use)                      | Free; agents idle so the 5-hour windows are not shared                                                        | —                                                                                   |
+| Daytime     | Pramod (own AI use)                      | Free; contributors idle so the 5-hour windows are not shared                                                        | —                                                                                   |
 | Sunday      | Pramod                                   | Weekly demo on the integration environment, backlog review, next week's priorities                            | Board updated                                                                       |
 
 ### Pramod's morning validation checklist (≤ 30 minutes)
@@ -50,7 +50,7 @@ Agents work while Pramod is offline; he spends about 30 minutes each morning val
 
 ### Definition of done (per story)
 
-Acceptance criteria demonstrated by tests · all gates green · reviewed by the other agent (and Pramod for needs-human) · merged to main · deployed to dev automatically · demo steps written in the PR · spec and data dictionary updated if anything changed.
+Acceptance criteria demonstrated by tests · all gates green · reviewed by the other squad (and Pramod for needs-human) · merged to main · deployed to dev automatically · demo steps written in the PR · spec and data dictionary updated if anything changed.
 
 ## 2. Roadmap by phase
 
@@ -67,12 +67,12 @@ Phase 0 ends around 9 January 2027, the MVP is ready for a pilot hospital by end
 
 ## 3. Phase 0 night-by-night schedule
 
-Each lane gets two build runs a night: S = 1 run, M = 2 runs (one night), L = 4 runs (two nights). A story that follows a needs-human story waits one day for Pramod's approval. Six small services moved from Claude's lane to Codex to balance the work: CORE-008, 012, 013, 014, 015 and 018. OPS-002 (exit review) moves to the end and now depends on DEP-004. Both changes will go into the backlog file.
+Each lane gets two build runs a night: S = 1 run, M = 2 runs (one night), L = 4 runs (two nights). A story that follows a needs-human story waits one day for Pramod's approval. Six small services moved from squad alpha's lane to squad beta to balance the work: CORE-008, 012, 013, 014, 015 and 018. OPS-002 (exit review) moves to the end and now depends on DEP-004. Both changes will go into the backlog file.
 
-| Night | Date       | Claude lane (arkaa-platform, arkaa-docs)                                | Codex lane (arkaa-web, arkaa-deploy, template, small services) | Pramod validates next morning                                                  |
+| Night | Date       | Squad alpha (arkaa-platform, arkaa-docs)                                | Squad beta (arkaa-web, arkaa-deploy, template, small services) | Pramod validates next morning                                                  |
 |-------|------------|-------------------------------------------------------------------------|----------------------------------------------------------------|--------------------------------------------------------------------------------|
 | 1     | Mon 7 Dec  | DOC-001 guide, ADRs, data dictionary into repo · DOC-002 conventions    | — (bootstrap check)                                            | Docs render on GitHub; conventions readable                                    |
-| 2     | Tue 8 Dec  | OPS-001 board, prompts, schedule · CORE-001 Maven skeleton (start)      | DEP-001 Docker Compose dev stack                               | docker compose up brings up Postgres, Keycloak, Valkey, MinIO                  |
+| 2     | Tue 8 Dec  | OPS-001 board, runbooks, schedule · CORE-001 Maven skeleton (start)      | DEP-001 Docker Compose dev stack                               | docker compose up brings up Postgres, Keycloak, Valkey, MinIO                  |
 | 3     | Wed 9 Dec  | CORE-001 finish · CORE-002 shared kernel (start)                        | WEB-001 Angular workspace and design tokens                    | CI green on both repos; Storybook shows tokens                                 |
 | 4     | Thu 10 Dec | CORE-002 finish · CORE-003 persistence, audit columns, RLS (start)      | WEB-004 component library (start)                              | Kernel types documented                                                        |
 | 5     | Fri 11 Dec | CORE-003 finish **(needs Pramod)** · CORE-005 Keycloak security (start) | WEB-004 continue                                               | **Approve CORE-003**: cross-tenant test fails closed                           |
@@ -96,19 +96,19 @@ Each lane gets two build runs a night: S = 1 run, M = 2 runs (one night), L = 4 
 | 23    | Fri 1 Jan  | OPS-002 Phase 0 exit review **(needs Pramod)**                          | Buffer / fixes                                                 | **Phase 0 exit**: run the exit demo script                                     |
 | —     | 4–9 Jan    | Buffer week: hardening, performance baseline, docs                      | Buffer week                                                    | Sunday 10 Jan: Phase 1 kickoff review                                          |
 
-Holidays: 25 Dec and 1 Jan are agent nights as normal. Pramod's approvals for those days can move to the next morning without affecting the schedule beyond one night.
+Holidays: 25 Dec and 1 Jan are contributor nights as normal. Pramod's approvals for those days can move to the next morning without affecting the schedule beyond one night.
 
 ## 4. Phase 0 story-level tasks
 
-Each story breaks into the tasks the agent works through, the tests that prove it, and the check Pramod runs. Acceptance criteria are on each GitHub issue and in the Phase 0 Backlog workbook; the tasks below say how to get there.
+Each story breaks into the tasks the contributor works through, the tests that prove it, and the check Pramod runs. Acceptance criteria are on each GitHub issue and in the Phase 0 Backlog workbook; the tasks below say how to get there.
 
 ### Docs and operations (arkaa-docs)
 
 | ID      | Story                                  | Tasks                                                                                                                                                                                                         | Tests / evidence                                           | Pramod validates                 |
 |---------|----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------|----------------------------------|
 | DOC-001 | Guide, ADRs, data dictionary into repo | Export Master Guide to docs/guide/\*.md per section; one ADR file per decision (001–024) from template; copy workbook + CSV per sheet to docs/data-dictionary/; export Specs 1–7 and this plan to docs/specs/ | Markdown lint; link checker; CSV row counts match workbook | Open README, follow 3 links      |
-| DOC-002 | Conventions and story template         | conventions/coding.md (packages, naming, API, events, DB), story-template.md, definition-of-done.md, PR template; sync AGENTS.md template                                                                     | Lint; template used by next issue                          | Read coding.md once              |
-| OPS-001 | Agent operations                       | Prompts (planner, builder, reviewer, reporter), ops/schedule.md, board automation doc, agent-log; labels verified                                                                                             | Dry run of planner on the board produces a correct plan    | Daily report arrives at 07:30    |
+| DOC-002 | Conventions and story template         | conventions/coding.md (packages, naming, API, events, DB), story-template.md, definition-of-done.md, PR template; sync CONTRIBUTING.md template                                                                     | Lint; template used by next issue                          | Read coding.md once              |
+| OPS-001 | Squad operations                       | Runbooks (planner, builder, reviewer, reporter), ops/schedule.md, board automation doc, contributor-log; labels verified                                                                                             | Dry run of planner on the board produces a correct plan    | Daily report arrives at 07:30    |
 | OPS-002 | Phase 0 exit review                    | Checklist run, risks list, Phase 1 issues generated from Section 5 of this plan                                                                                                                               | All Phase 0 issues closed; E2E green                       | Run exit demo script; go / no-go |
 
 ### Platform (arkaa-platform)
@@ -159,14 +159,14 @@ Each story breaks into the tasks the agent works through, the tests that prove i
 | DEP-002 | Reusable workflows      | java-build, angular-build, image-build (GHCR), trivy, release                                            | Used by platform and web repos            | Workflow runs visible    |
 | DEP-003 | Helm and manifest       | Chart per runtime, values from customer manifest schema, Argo CD app-of-apps                             | Helm lint; kind install                   | Read customers/demo.yaml |
 | DEP-004 | Integration env and E2E | k3d in CI; deploy compact + web; Playwright login → facility → patient                                   | E2E on every merge                        | Open integration env     |
-| TPL-001 | Module template         | module.yaml, AGENTS.md, spec/, contracts, -api/-core/-boot/-ui, ArchUnit, Flyway baseline                | Template builds against BOM snapshot      | —                        |
+| TPL-001 | Module template         | module.yaml, CONTRIBUTING.md, spec/, contracts, -api/-core/-boot/-ui, ArchUnit, Flyway baseline                | Template builds against BOM snapshot      | —                        |
 | TPL-002 | Generator               | new-module.sh CODE NAME SCHEMA, dry run, creates repo via gh                                             | CI generates a sample module              | Run dry-run once         |
 
 ## 5. Phase 1 MVP stories by week
 
-The MVP has 54 stories over 16 weeks. The Claude lane builds backend services and the Codex lane builds the matching screens one step behind. Each story is done when the acceptance tests named in its module spec pass (e.g. TC-APT-01..05), so specs, stories and tests share one set of IDs. OPS-002 generates these as GitHub issues at the Phase 0 exit. **Bold** = needs Pramod's approval.
+The MVP has 54 stories over 16 weeks. The Squad alpha builds backend services and the Squad beta builds the matching screens one step behind. Each story is done when the acceptance tests named in its module spec pass (e.g. TC-APT-01..05), so specs, stories and tests share one set of IDs. OPS-002 generates these as GitHub issues at the Phase 0 exit. **Bold** = needs Pramod's approval.
 
-| Week | Starts | Claude lane (services)                                                                                               | Codex lane (screens and tests)                                                                               | Sunday demo / validation                                                          |
+| Week | Starts | Squad alpha (services)                                                                                               | Squad beta (screens and tests)                                                                               | Sunday demo / validation                                                          |
 |------|--------|----------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
 | 1    | 11 Jan | P1-CON-01 notices and consents · P1-NTF-01 SMS (DLT) and WhatsApp providers                                          | P1-PRC-01 practitioner screens · P1-NTF-02 notification screens                                              | Consent at registration; test SMS delivered (TC-CON-01, TC-NTF-01..04)            |
 | 2    | 18 Jan | P1-APT-01 schedules and slots · P1-APT-02 booking, reschedule, no-show                                               | P1-APT-03 schedule and booking screens                                                                       | Book, reschedule, follow-up free (TC-APT-01, 02, 04, 05)                          |
@@ -217,13 +217,13 @@ Testing is layered so most defects are caught in seconds by unit tests and only 
 
 | Layer          | Scope                                                                                                     | Tool                                                  | When it runs                        | Owner             |
 |----------------|-----------------------------------------------------------------------------------------------------------|-------------------------------------------------------|-------------------------------------|-------------------|
-| Unit           | Domain rules (BR-\*), calculations, validators                                                            | JUnit 5, Vitest                                       | Every commit                        | Builder agent     |
-| Integration    | Repositories, APIs, RLS, outbox, Keycloak                                                                 | Testcontainers, Spring Boot test                      | Every PR                            | Builder agent     |
+| Unit           | Domain rules (BR-\*), calculations, validators                                                            | JUnit 5, Vitest                                       | Every commit                        | Builder contributor     |
+| Integration    | Repositories, APIs, RLS, outbox, Keycloak                                                                 | Testcontainers, Spring Boot test                      | Every PR                            | Builder contributor     |
 | Architecture   | Layers, module boundaries, schema isolation                                                               | ArchUnit, Spring Modulith                             | Every PR                            | Automatic         |
-| Contract       | API and event schemas between modules                                                                     | OpenAPI/AsyncAPI diff, consumer-driven contract tests | Every PR                            | Builder agent     |
-| UI component   | Components, accessibility                                                                                 | Storybook tests, axe                                  | Every PR (web)                      | Codex             |
-| End to end     | Patient journeys across modules                                                                           | Playwright on integration env                         | Every merge (smoke), nightly (full) | Codex             |
-| Performance    | Registration \< 1 s p95, search \< 300 ms p95, 200 concurrent users per facility, day-end on 10,000 bills | k6                                                    | Weekly and before release           | Claude            |
+| Contract       | API and event schemas between modules                                                                     | OpenAPI/AsyncAPI diff, consumer-driven contract tests | Every PR                            | Builder contributor     |
+| UI component   | Components, accessibility                                                                                 | Storybook tests, axe                                  | Every PR (web)                      | squad beta             |
+| End to end     | Patient journeys across modules                                                                           | Playwright on integration env                         | Every merge (smoke), nightly (full) | squad beta             |
+| Performance    | Registration \< 1 s p95, search \< 300 ms p95, 200 concurrent users per facility, day-end on 10,000 bills | k6                                                    | Weekly and before release           | squad alpha            |
 | Security       | SAST, dependencies, secrets, DAST (OWASP ZAP), external pen test before pilot                             | CodeQL, Trivy, gitleaks, ZAP                          | Every PR / weekly / pre-release     | Both + vendor     |
 | Data migration | Legacy import validation (patients, masters, balances)                                                    | Hub pipelines with reconciliation reports             | Per customer onboarding             | Implementation    |
 | UAT            | Real users run TC scripts on UAT env                                                                      | Test scripts from specs                               | Before each go-live                 | Hospital + Pramod |
@@ -232,7 +232,7 @@ Testing is layered so most defects are caught in seconds by unit tests and only 
 
 | Env         | Purpose                  | Data                                 | Deploys                                              |
 |-------------|--------------------------|--------------------------------------|------------------------------------------------------|
-| Local       | Agent and developer work | Synthetic seed                       | make up                                              |
+| Local       | Contributor and developer work | Synthetic seed                       | make up                                              |
 | Dev         | Latest main              | Synthetic seed, reset weekly         | Auto on merge                                        |
 | Integration | E2E and demos            | Synthetic, realistic volume          | Auto on merge after smoke                            |
 | UAT         | Customer acceptance      | Customer masters, anonymised samples | Release candidate tag, manual approval               |
@@ -258,8 +258,8 @@ Testing is layered so most defects are caught in seconds by unit tests and only 
 
 | Risk                                                                           | Likelihood | Impact                               | Early sign                                  | Fallback                                                                                                 |
 |--------------------------------------------------------------------------------|------------|--------------------------------------|---------------------------------------------|----------------------------------------------------------------------------------------------------------|
-| Codex scheduled runs via @codex comments don't fit the plan's timing or limits | Medium     | Codex lane stalls                    | Codex PRs missing in the 07:30 report       | Run Codex lane stories in Claude's lane (slower) or trigger Codex from GitHub Actions on schedule        |
-| Agents produce code that passes tests but misses intent                        | Medium     | Rework                               | Pramod's spot checks fail                   | Tighter acceptance criteria; reviewer prompt checks spec TC IDs; more needs-human stories in risky areas |
+| squad beta scheduled runs via squad beta comments don't fit the plan's timing or limits | Medium     | Squad beta stalls                    | squad beta PRs missing in the 07:30 report       | Run Squad beta stories in squad alpha's lane (slower) or trigger squad beta from GitHub Actions on schedule        |
+| Contributors produce code that passes tests but misses intent                        | Medium     | Rework                               | Pramod's spot checks fail                   | Tighter acceptance criteria; reviewer prompt checks spec TC IDs; more needs-human stories in risky areas |
 | Pramod unavailable for approvals                                               | Medium     | Needs-human stories block dependants | Approvals older than 24 h                   | Planner reorders to non-blocked stories; buffer nights absorb up to 3 days                               |
 | ABDM sandbox/production approval takes long                                    | High       | M1/M2 dates slip                     | No sandbox credentials by week 2 of Phase 1 | Keep ABHA behind a feature flag; ship MVP without it; finish when approved                               |
 | Payer/TPA integrations vary                                                    | High       | Manual effort at insurance desk      | Pilot payers not on NHCX                    | Manual upload workflow with clocks still tracked                                                         |

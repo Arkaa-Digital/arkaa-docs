@@ -1,6 +1,6 @@
 # arkaa-docs
 
-Single source of truth for Arkaa HMS: what we build, why, and how agents and humans work. Agents read decisions from here, never from chat.
+Single source of truth for Arkaa HMS: what we build, why, and how the team works. Contributors read decisions from here, never from chat.
 
 | Area | Where | Use it for |
 |---|---|---|
@@ -12,6 +12,6 @@ Single source of truth for Arkaa HMS: what we build, why, and how agents and hum
 | Delivery plan | [docs/plan/delivery-plan.md](docs/plan/delivery-plan.md) | Daily operating model, quality gates, Phase 0/1 schedule |
 | Operations runbook | [docs/plan/operations-runbook.md](docs/plan/operations-runbook.md) | Deploy, onboarding, go-live, incidents, backup, security |
 | Backlog | [backlog](backlog/) | Phase 0 stories (also GitHub issues) and the backlog workbook |
-| Agent operations | [ops](ops/) | Schedule, prompts, agent log |
+| Squad operations | [ops](ops/) | Schedule, runbooks, run log |
 
-The editable originals are Claude docs owned by Pramod; this repo holds the exported snapshot. Re-export after major edits.
+The editable originals are editable docs owned by Pramod; this repo holds the exported snapshot. Re-export after major edits.

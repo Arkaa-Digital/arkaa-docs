@@ -2,9 +2,9 @@
 
 State (2026-12-05):
 - DOC-001 (merged #5): Master Guide v2 (20 sections), ADR-001..025, build documents, 7 module spec files covering all 50 modules, delivery plan, operations runbook, data dictionary (xlsx + 12 CSVs), Phase 0 backlog workbook.
-- DOC-002 (merged #6): conventions/ holds the shared rulebook: coding.md (layout, naming, API, events, DB from guide 12), story-template.md, pull-request-template.md (also .github/), definition-of-done.md, AGENTS.template.md (master copy of AGENTS.md). `scripts/check-conventions.sh` verifies these and fails on AGENTS.md / PR template drift.
+- DOC-002 (merged #6): conventions/ holds the shared rulebook: coding.md (layout, naming, API, events, DB from guide 12), story-template.md, pull-request-template.md (also .github/), definition-of-done.md, CONTRIBUTING.template.md (master copy of CONTRIBUTING.md). `scripts/check-conventions.sh` verifies these and fails on CONTRIBUTING.md / PR template drift.
 
-- OPS-001: ops/ documents the nightly loop: README, schedule.md (IST, CRON_TZ=Asia/Kolkata), board.md (label state machine, transitions, merge rules, REST recipes), standalone prompts for planner/builder/reviewer/reporter (squad labels, label-only claiming), agent-log format. `scripts/check-ops.sh` verifies them.
+- OPS-001: ops/ documents the nightly loop: README, schedule.md (IST, CRON_TZ=Asia/Kolkata), board.md (label state machine, transitions, merge rules, REST recipes), standalone runbooks for planner/builder/reviewer/reporter (squad labels, label-only claiming), run-log format. `scripts/check-ops.sh` verifies them.
 
 Decisions since the guide: Node.js 24 LTS (ADR-025). GitHub GraphQL is not available to scheduled sessions, so status lives in issue labels via the REST API (ops/board.md). Work is split by squad: squad:alpha (web, docs, operations), squad:beta (Java platform); approval:pramod blocks merge like needs-human.
 

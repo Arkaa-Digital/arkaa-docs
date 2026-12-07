@@ -12,4 +12,3 @@ Reports read from a reporting layer, never from another module's live tables, an
 **Standard KPIs shipped:** OPD footfall and wait time, bed occupancy, ALOS, discharge turnaround by stage, admission-to-pre-auth time, revenue per occupied bed, payer mix, claim deductions by payer, unbilled services, lab TAT by stage, stock-out days, near-expiry value, NABH indicators (for example medication errors, falls, re-admissions within 72 hours, return to OT).
 
 **Data lifecycle:** retention classes per record type (clinical records kept per the law and hospital policy; logs and drafts shorter), archive to object storage, legal hold, DPDP erasure workflow that removes or anonymises what the law allows and keeps what clinical-record rules require.
-

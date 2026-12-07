@@ -13,7 +13,7 @@ Spring Data JPA for aggregates; plain SQL (JdbcClient) for lists and reports
 Prisma; jOOQ everywhere
 
 ## Why
-Fewer libraries; SQL stays readable for reviewers and agents
+Fewer libraries; SQL stays readable for reviewers
 
 ## Consequences
 Changing this decision needs a new ADR that supersedes this one, raised as a pull request.

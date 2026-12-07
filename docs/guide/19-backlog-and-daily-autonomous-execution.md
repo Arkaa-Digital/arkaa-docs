@@ -1,6 +1,6 @@
 # 19. Backlog and daily autonomous execution
 
-The backlog lives as files in arkaa-docs/backlog/, small enough that one agent session finishes one story; scheduled sessions pick ready stories by themselves, and a human spends about 20 minutes a day merging and answering questions. Nothing depends on one AI vendor: the same files drive Claude and Codex.
+The backlog lives as files in arkaa-docs/backlog/, small enough that one contributor session finishes one story; scheduled sessions pick ready stories by themselves, and a human spends about 20 minutes a day merging and answering questions. Nothing depends on one AI vendor: the same files drive both squads.
 
 ### 19.1 Backlog structure
 
@@ -27,13 +27,13 @@ Below the header: user story, acceptance criteria as Given/When/Then, out-of-sco
 
 ### 19.2 How a module goes from idea to code
 
-1.  **Research brief** (type research, 1 session): agent studies Indian practice, regulations and two or three competitor products for that module, within a fixed search budget, and writes research/\<module\>-research-brief.md: must-haves, India-specific rules, risks, open questions.
+1.  **Research brief** (type research, 1 session): contributor studies Indian practice, regulations and two or three competitor products for that module, within a fixed search budget, and writes research/\<module\>-research-brief.md: must-haves, India-specific rules, risks, open questions.
 
 2.  **Human review** (15 minutes): approve, trim scope, answer questions.
 
-3.  **Spec and contracts** (type spec, 1–3 sessions): agent writes spec/ files and draft OpenAPI and AsyncAPI; human approves contracts, because they bind other modules.
+3.  **Spec and contracts** (type spec, 1–3 sessions): contributor writes spec/ files and draft OpenAPI and AsyncAPI; human approves contracts, because they bind other modules.
 
-4.  **Story split** (1 session): agent generates the epic's stories with dependencies and sizes.
+4.  **Story split** (1 session): contributor generates the epic's stories with dependencies and sizes.
 
 5.  **Build, test, fix** (many sessions): one story per session, in dependency order.
 
@@ -45,19 +45,19 @@ Subscription plans meter usage in rolling windows; the schedule below spreads se
 
 | Slot (IST) | Session                                                                                             | Tool                                   | Output                  |
 |------------|-----------------------------------------------------------------------------------------------------|----------------------------------------|-------------------------|
-| 06:00      | Planner: refresh board.md, pick the day's ready stories respecting dependencies, write the day plan | Claude (scheduled)                     | ops/day-plan.md         |
-| 07:00      | Builder 1: first story                                                                              | Claude (scheduled)                     | PR + log entry          |
+| 06:00      | Planner: refresh board.md, pick the day's ready stories respecting dependencies, write the day plan | squad alpha (scheduled)                     | ops/day-plan.md         |
+| 07:00      | Builder 1: first story                                                                              | squad alpha (scheduled)                     | PR + log entry          |
 | 09:00      | Human: merge or reject PRs, answer questions.md                                                     | Founder / lead                         | 20 minutes              |
-| 12:00      | Builder 2: next story, or research brief                                                            | Claude or Codex                        | PR or brief             |
-| 17:00      | Reviewer: review open PRs against the checklist; second-opinion tool from the builder               | Codex if Claude built, and the reverse | Review comments         |
-| 21:00      | Builder 3: fixes from review, then next story                                                       | Claude or Codex                        | PR updates              |
-| 23:30      | Reporter: daily summary of done, blocked, questions                                                 | Claude (scheduled)                     | Message to the founders |
+| 12:00      | Builder 2: next story, or research brief                                                            | either squad                        | PR or brief             |
+| 17:00      | Reviewer: review open PRs against the checklist; second-opinion tool from the builder               | the other squad | Review comments         |
+| 21:00      | Builder 3: fixes from review, then next story                                                       | either squad                        | PR updates              |
+| 23:30      | Reporter: daily summary of done, blocked, questions                                                 | squad alpha (scheduled)                     | Message to the founders |
 
 Tune the number of builder slots to the plan's limits; the planner never schedules more stories than slots.
 
 ### 19.4 Token discipline
 
-- Agents never load this guide whole; they load AGENTS.md, docs/context.md, the story file, its spec, and the listed files.
+- Contributors never load this guide whole; they load CONTRIBUTING.md, docs/context.md, the story file, its spec, and the listed files.
 
 - Research has a search budget per brief and cites its sources; findings are written once to the brief and reused.
 
@@ -73,7 +73,6 @@ Tune the number of builder slots to the plan's limits; the planner never schedul
 
 2.  Load Phase 0 epics and stories (section 20) into backlog/.
 
-3.  Create scheduled tasks for the planner, builders, reviewer and reporter with prompts that point at backlog/board.md and the repo rules.
+3.  Create scheduled tasks for the planner, builders, reviewer and reporter with runbooks that point at backlog/board.md and the repo rules.
 
 4.  Protect main on every repo: CI green and one human approval required.
-
