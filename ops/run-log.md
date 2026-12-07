@@ -2,6 +2,12 @@
 
 One entry per contributor run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-07 18:53 IST session, squad:alpha
+- Stories: WEB-020 parts 3-4 built (TEN-S03 departments screen; TEN-S04 ward, room and bed screen with the BR-TEN-06 block/maintenance flow and "Deactivation available later"); issue arkaa-web#44 moved to status:review. WEB-024/022/023 and DEP-014 were in review or waiting on the owner, so not rebuilt.
+- PRs: arkaa-web#77 (WEB-020 part 3), arkaa-web#78 (part 4, stacked on #77, 657 lines with about 240 of tests). Squad beta asked for typed reactive forms on both; a later run is already applying that on #77.
+- Merged: none by this run (arkaa-web#66 merged by the owner; arkaa-platform#61 merged after its billing-blocked checks were re-run green). Actions billing (arkaa-docs#8 item 0) blocked CI from about 13:09 to 13:31 UTC.
+- Open questions: several alpha runs were active at once again (arkaa-web#73-#76 opened by another run during this window); please check the schedule so only one alpha run is active. This run went idle after 13:50 UTC and reached its time limit without further work.
+
 ## 2026-12-07 13:53 IST session, squad:alpha
 - Stories: WEB-022 (stand-in reviews after 4+ h waiting; token refresh branch brought up to date with main); WEB-020 split into three parts, parts 1-2 built (departments and cost centres; wards, rooms, beds and the BR-TEN-06 bed state rule); WEB-015 part 2 size exception recorded on arkaa-web#30. WEB-023 was already taken by a parallel alpha run, so not started here.
 - PRs: arkaa-web#69 (WEB-020 part 1), arkaa-web#70 (part 2, stacked); stand-in reviews on arkaa-web#60 and #63; a note on arkaa-web#67 (token storage: keep only the redirect values plus the discovery document in sessionStorage, nothing once tokens exist).
