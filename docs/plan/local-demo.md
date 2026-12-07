@@ -5,12 +5,14 @@ Goal: run Arkaa on your own laptop and click through what is built. No hosting b
 ## When it is ready
 The first clickable demo is ready when these four stories are merged:
 
-| Story | Purpose | Tracking | Status (7 Dec 2026) |
-|---|---|---|---|
-| DEP-006 | Sign-in client in the development realm | Arkaa-Digital/arkaa-deploy#9 | Done |
-| CORE-034 | Session endpoint `GET /api/v1/me` | Arkaa-Digital/arkaa-platform#58 | In review |
-| WEB-023 | Working sign-in on the local stack | Arkaa-Digital/arkaa-web#48 | Blocked on CORE-034 |
-| DEP-014 | `make demo` on a laptop | Arkaa-Digital/arkaa-deploy#26 | Blocked |
+| Story | Purpose | Tracking |
+|---|---|---|
+| DEP-006 | Sign-in client in the development realm | Arkaa-Digital/arkaa-deploy#9 |
+| CORE-034 | Session endpoint `GET /api/v1/me` | Arkaa-Digital/arkaa-platform#58 |
+| WEB-023 | Working sign-in on the local stack | Arkaa-Digital/arkaa-web#48 |
+| DEP-014 | `make demo` on a laptop | Arkaa-Digital/arkaa-deploy#26 |
+
+The live status of each story is on its tracking issue (open or closed, `status:` label); this guide keeps no status snapshot.
 
 That is the Phase 0 exit demo: sign in, home screen in the approved white theme, configuration, users, global indicators and workflow library screens. Acceptance criteria and approval labels are on each tracking issue; the daily report shows their status.
 
