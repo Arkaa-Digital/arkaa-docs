@@ -10,6 +10,8 @@ Decisions since the guide: Node.js 24 LTS (ADR-025). GitHub GraphQL is not avail
 
 - DOC-003: data dictionary (xlsx and CSV) records what CORE-010 shipped: table `global_indicator_label` (tenant display-text override, RLS by tenant, audit columns), column `global_indicator_detail.demo_only`, and Phase 0 shared-only indicator rows (owner answer on arkaa-platform#10). Tables 216, Fields 3123.
 
+- WEB-022 (docs part): build documents §2.2 shows the arkaa-web folder layout after the move to core/features (apps/shell core and feature domains, apps/template-remote); libs/remote-template and libs/features are gone.
+
 Known gap: three guide sections reference media/imageN.png files that were not exported; images render broken.
 
 Next: Merged so far: DOC-001/002, OPS-001, WEB-001, WEB-002, DEP-001, CORE-001/002/003. In review: WEB-004 (arkaa-web #12-#15), CORE-004/005/012/013, DEP-002, TPL-001. Ready: WEB-003. OPS-002 waits on DEP-004 and CORE-018.

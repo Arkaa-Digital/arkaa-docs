@@ -216,11 +216,11 @@ spec/ \# screens, fields, rules, acceptance
 CONTRIBUTING.md docs/context.md  
   
 arkaa-web/  
-apps/shell/ \# login, layout, menus, patient banner, remote loader  
+apps/shell/src/app/core/ \# sign-in, layout, menus, patient banner, remote loader  
+apps/shell/src/app/features/\<domain\>/ \# admin, masters, organisation, workflow ... until moved into module remotes; each domain has up to data-access, feature-\*, ui, util (frontend standard §2)  
+apps/template-remote/src/app/features/template/ \# plug-in remote template, same layout (ADR-027)  
 libs/ui/ \# design system components (section 4)  
 libs/core/ \# auth, http, tenant, i18n, error handling  
-libs/features/\<area\>/ \# admin, patient ... until moved into module remotes  
-libs/remote-template/  
   
 arkaa-deploy/  
 compose/dev.yml compose/compact.yml  
