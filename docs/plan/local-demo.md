@@ -17,19 +17,55 @@ The live status of each story is on its tracking issue (open or closed, `status:
 That is the Phase 0 exit demo: sign in, home screen in the approved white theme, configuration, users, global indicators and workflow library screens. Acceptance criteria and approval labels are on each tracking issue; the daily report shows their status.
 
 ## Prerequisites (one-time setup)
-1. Docker Desktop (on Windows with the WSL 2 backend).
+1. Docker Desktop (on Windows with the WSL 2 backend); 16 GB RAM recommended.
 2. Git.
-3. Node.js 24.
-4. Temurin JDK 25.
-5. 16 GB RAM recommended.
 
-Then, in your usual checkout folder (for example `~/arkaa`), run `git pull` in `arkaa-deploy`, `arkaa-platform` and `arkaa-web`.
+Nothing else: PostgreSQL, the JDK, Maven, Node.js and the web build all run inside containers, and
+Windows does not need Make.
 
-## Run (planned commands, delivered by DEP-014; not yet verified)
+Clone the three repositories as sibling folders (the demo builds the platform and web images from them):
 ```
-cd arkaa-deploy
-make demo        # starts PostgreSQL, Keycloak, MinIO, Valkey, Mailpit, the platform app and the web shell with demo data
+mkdir arkaa && cd arkaa
+git clone https://github.com/Arkaa-Digital/arkaa-deploy.git
+git clone https://github.com/Arkaa-Digital/arkaa-platform.git
+git clone https://github.com/Arkaa-Digital/arkaa-web.git
 ```
-Open http://localhost:4200 and sign in with the demo user printed by `make demo`.
-Stop with `make demo-down`; reset all demo data with `make demo-reset`.
-This section is marked verified once DEP-014 merges with its smoke test.
+Later, run `git pull` in each of the three folders to get the latest version.
+
+## Run
+| Step | Windows (PowerShell) | Mac or Linux |
+|---|---|---|
+| Start | `.\scripts\demo.ps1 up` | `./scripts/demo.sh up` |
+| Check | `.\scripts\demo.ps1 status` | `./scripts/demo.sh status` |
+| Stop, keep data | `.\scripts\demo.ps1 down` | `./scripts/demo.sh down` |
+| Start from scratch | `.\scripts\demo.ps1 reset` | `./scripts/demo.sh reset` |
+
+Run the commands inside `arkaa-deploy`. `make demo`, `make demo-check`, `make demo-down` and
+`make demo-reset` do the same where Make is installed.
+
+Open http://localhost:4200 and sign in as `tenant-admin` with password `dev-only-password`. The
+realm also has `doctor`, `front-office` and the other role users, but only `tenant-admin` has a demo
+session for now: the others sign in and then see no workspace (`GET /api/v1/me` answers 403) until
+the identity work (CORE-007, WEB-005) gives them one. All data is synthetic.
+
+First run on an empty Docker cache: the images are downloaded and built, about 5 minutes in CI and
+10 to 20 minutes on a laptop depending on the network.
+
+`status` prints one PASS or FAIL line per container and per check (web shell, sign-in, session
+`GET /api/v1/me`, screen APIs, sign-out). The `Demo stack` workflow in arkaa-deploy runs the same
+check nightly and on demand from the latest main of the three repositories.
+
+## What you can demo
+| Screen | Menu | What it shows | Data |
+|---|---|---|---|
+| Sign-in and home | Home | Sign-in through the identity service, user name, tenant and facility from the session | Live (`GET /api/v1/me`) |
+| Organisation | Organisation | Tenant profile and facilities | Local sample data until WEB-005 |
+| Users and roles | Users and roles | User list with roles | Local sample data until WEB-005 |
+| Settings | Settings | Configuration centre by module | Local sample data until WEB-006 |
+| Masters | Masters | Global indicators and their values | Local sample data until WEB-006 |
+
+The demo user sees the screens its session grants. Departments, wards and beds, roles and
+permissions, number series, workflows, run monitor, my tasks and registration are built and appear
+once the platform grants their permissions (WEB-005 to WEB-008, CORE-007, CORE-017). The demo seed
+data (tenant, two facilities, number series) is loaded by `up` and used by the screens as they move
+to the live services.
