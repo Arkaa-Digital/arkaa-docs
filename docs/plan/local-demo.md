@@ -44,8 +44,9 @@ Run the commands inside `arkaa-deploy`. `make demo`, `make demo-check`, `make de
 `make demo-reset` do the same where Make is installed.
 
 Open http://localhost:4200 and sign in as `tenant-admin` with password `dev-only-password`. The
-realm also has `doctor`, `front-office` and the other role users with the same password. All data is
-synthetic.
+realm also has `doctor`, `front-office` and the other role users, but only `tenant-admin` has a demo
+session for now: the others sign in and then see no workspace (`GET /api/v1/me` answers 403) until
+the identity work (CORE-007, WEB-005) gives them one. All data is synthetic.
 
 First run on an empty Docker cache: the images are downloaded and built, about 5 minutes in CI and
 10 to 20 minutes on a laptop depending on the network.
