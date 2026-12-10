@@ -2,6 +2,12 @@
 
 One entry per contributor run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-10 13:53 IST session, squad:alpha (started 18:01 IST)
+- Stories: WEB-022 only (WEB-024, WEB-023 and DEP-014 are closed; no other squad:alpha story is ready, and no blocked story has all its dependencies closed). Old branch `wip/WEB-022-token-allowlist` checked: superseded by main, noted on arkaa-web#47.
+- PRs: arkaa-web#83 review finding fixed (cross-domain imports only through the published data-access index; 7 lint tests); arkaa-web#84 opened (workflow and settings screens from libs/admin into the feature domains; layout, menu and sign-in under src/app/core). No squad:beta PRs were open to review.
+- Merged: none (#83 green, waits for the squad beta re-review; #84 new).
+- Open questions: template plug-in layout is the last WEB-022 part, after #84; the browser suite could not run in this environment (Playwright browser build mismatch), so #84 relies on the CI stack check.
+
 ## 2026-12-07 18:53 IST session, squad:alpha
 - Stories: WEB-020 parts 3-4 built (TEN-S03 departments screen; TEN-S04 ward, room and bed screen with the BR-TEN-06 block/maintenance flow and "Deactivation available later"); issue arkaa-web#44 moved to status:review. WEB-024/022/023 and DEP-014 were in review or waiting on the owner, so not rebuilt.
 - PRs: arkaa-web#77 (WEB-020 part 3), arkaa-web#78 (part 4, stacked on #77, 657 lines with about 240 of tests). Squad beta asked for typed reactive forms on both; a later run is already applying that on #77.
