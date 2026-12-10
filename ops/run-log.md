@@ -2,6 +2,12 @@
 
 One entry per contributor run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-10 18:53 IST session, squad:alpha
+- Stories: none built. WEB-024, WEB-023 and DEP-014 are closed; WEB-022 was finished by arkaa-web#83-#85, all handled by a parallel alpha run. No squad:alpha story is ready and none can be promoted (WEB-005..008, DEP-003/004, OPS-002 wait on open CORE-007, CORE-017, CORE-018, CORE-019, CORE-021, CORE-028, CORE-031).
+- PRs: none opened. Checked arkaa-web#83-#85 locally (merged together: lint clean, 540 tests, coverage 89.9% statements); #85 has a list-only test conflict with #83, already resolved on its branch. No squad:beta PRs were open to review.
+- Merged: none by this run (arkaa-web#83 and #84 merged by the parallel run after its stand-in reviews; #85 waits for its checks).
+- Open questions: a second alpha run was active for the whole window again, so this run only watched; please keep one alpha run per slot. Phase 0 alpha work now waits on squad beta stories (CORE-017 and CORE-019 are ready but untouched) and the owner decisions in arkaa-docs#8.
+
 ## 2026-12-07 18:53 IST session, squad:alpha
 - Stories: WEB-020 parts 3-4 built (TEN-S03 departments screen; TEN-S04 ward, room and bed screen with the BR-TEN-06 block/maintenance flow and "Deactivation available later"); issue arkaa-web#44 moved to status:review. WEB-024/022/023 and DEP-014 were in review or waiting on the owner, so not rebuilt.
 - PRs: arkaa-web#77 (WEB-020 part 3), arkaa-web#78 (part 4, stacked on #77, 657 lines with about 240 of tests). Squad beta asked for typed reactive forms on both; a later run is already applying that on #77.
