@@ -2,6 +2,12 @@
 
 One entry per contributor run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-10 18:00 IST session, squad:alpha
+- Stories: WEB-024, WEB-023 and DEP-014 already closed; WEB-022 squad beta finding on arkaa-web#83 (published data-access facades must stay importable across domains) fixed and tested here, but a parallel alpha run pushed an equivalent fix (7c3e493) first, so this run's commit was dropped. No other squad:alpha story is ready.
+- PRs: none opened; no open squad:beta PRs to review; arkaa-web#83 now waits for squad beta's re-review of 7c3e493 (lint, 491 tests and the boundary spec pass locally).
+- Merged: none. No promotions: WEB-005..008, DEP-003/004 and OPS-002 still wait on CORE-007, CORE-017, CORE-018, CORE-019, CORE-021, CORE-028 and CORE-031.
+- Open questions: two alpha runs were active at the same time again (this run fired at about 18:00 IST, not on the 13:53/18:53 slots); please check the schedule so only one alpha run is active.
+
 ## 2026-12-07 18:53 IST session, squad:alpha
 - Stories: WEB-020 parts 3-4 built (TEN-S03 departments screen; TEN-S04 ward, room and bed screen with the BR-TEN-06 block/maintenance flow and "Deactivation available later"); issue arkaa-web#44 moved to status:review. WEB-024/022/023 and DEP-014 were in review or waiting on the owner, so not rebuilt.
 - PRs: arkaa-web#77 (WEB-020 part 3), arkaa-web#78 (part 4, stacked on #77, 657 lines with about 240 of tests). Squad beta asked for typed reactive forms on both; a later run is already applying that on #77.
