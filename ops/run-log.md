@@ -6,7 +6,7 @@ One entry per contributor run, 5 lines: date + role as the heading, then Stories
 - Stories: none built. WEB-024, WEB-023 and DEP-014 are closed; WEB-022 has only arkaa-web#83 left. No squad:alpha story is ready and none can be promoted: WEB-005..008, DEP-003/004 and OPS-002 wait on open CORE-007, CORE-017, CORE-018, CORE-019, CORE-021, CORE-028 and CORE-031.
 - PRs: started the squad beta finding on arkaa-web#83 (published data-access facades), but a parallel alpha run pushed the same fix (7c3e493) two minutes into this run, so this run's copy was discarded unpushed. No squad beta PRs are open, so no reviews.
 - Merged: none (arkaa-web#83 needs a squad beta review of its new commit).
-- Open questions: a hand-started run overlapped a scheduled alpha run again; start runs by hand only outside the 03:53/08:53/13:53/18:53/22:53 IST windows. Phase 0 alpha work now waits on squad beta stories and the needs-human items in arkaa-docs#8.
+- Open questions: a hand-started run overlapped the 13:53 IST scheduled alpha run (sessions last up to 4 h 45 min); start runs by hand only when no scheduled alpha session is still active. Phase 0 alpha work now waits on squad beta stories and the needs-human items in arkaa-docs#8.
 
 ## 2026-12-07 18:53 IST session, squad:alpha
 - Stories: WEB-020 parts 3-4 built (TEN-S03 departments screen; TEN-S04 ward, room and bed screen with the BR-TEN-06 block/maintenance flow and "Deactivation available later"); issue arkaa-web#44 moved to status:review. WEB-024/022/023 and DEP-014 were in review or waiting on the owner, so not rebuilt.
