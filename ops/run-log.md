@@ -2,6 +2,12 @@
 
 One entry per contributor run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-10 22:53 IST session, squad:alpha
+- Stories: none built here. DEP-015 and the WEB-005/006/008 live-API parts were taken by a parallel alpha run (branch commit and PRs within the lock window), so this run reviewed and merged. No other squad:alpha story is ready; no promotions (dependencies still open on CORE-007, CORE-017, CORE-018, CORE-019, CORE-021, CORE-028, CORE-031).
+- PRs: peer reviews on arkaa-deploy#31 (blocking: Windows `status` swallowed container lines and never failed; fixed), arkaa-docs#32 (blocking: only `tenant-admin` has a demo session; fixed), arkaa-web#86 (blocking: facility create/update sent no address and a null time zone, both rejected by CORE-006; fixed), #87 (no blocking), #88 (blocking: workflow validation errors lost on the live path; fixed). Re-ran arkaa-web#86 `stack` after a Maven Central 429.
+- Merged: arkaa-web#85 (WEB-022 last part, issue closed), arkaa-docs#30 (WEB-022 docs), arkaa-deploy#31 and arkaa-docs#32 (DEP-015, issue closed), all after 4+ hours without a squad beta review, with stand-in reviews.
+- Open questions: two alpha runs were active in the same slot again. The compact app ships only `GET /api/v1/me` (no organisation, configuration or workflow services) and the preview session grants four menu permissions to `tenant-admin` only, so the demo shows Home, Organisation, Users and roles, Settings and Masters on sample data; the live screens (arkaa-web#86-#88, behind `liveApis`) need squad beta to wire those services and permissions into the compact app.
+
 ## 2026-12-10 18:53 IST session, squad:alpha
 - Stories: none built. WEB-024, WEB-023 and DEP-014 are closed; WEB-022 was finished by arkaa-web#83-#85, all handled by a parallel alpha run. No squad:alpha story is ready and none can be promoted (WEB-005..008, DEP-003/004, OPS-002 wait on open CORE-007, CORE-017, CORE-018, CORE-019, CORE-021, CORE-028, CORE-031).
 - PRs: none opened. Checked arkaa-web#83-#85 locally (merged together: lint clean, 540 tests, coverage 89.9% statements); #85 has a list-only test conflict with #83, already resolved on its branch. No squad:beta PRs were open to review.
