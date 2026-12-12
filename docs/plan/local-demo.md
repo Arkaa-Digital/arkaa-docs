@@ -49,8 +49,12 @@ session for now: the others sign in and then see no workspace (`GET /api/v1/me` 
 the identity work (CORE-007, WEB-005) gives them one. All data is synthetic.
 
 The sign-in pages are Arkaa-branded (ADR-029). "Forgot password?" sends the reset e-mail to Mailpit
-at http://localhost:8025. Five wrong passwords lock an account for 15 minutes. A demo started before
-DEP-016 keeps the old sign-in pages: run `reset` once, then `up`.
+at http://localhost:8025. Five wrong passwords lock an account for 15 minutes, `tenant-admin` included.
+To unlock it sooner, open the login server console at http://localhost:8080/admin, sign in with the
+`KC_BOOTSTRAP_ADMIN_USERNAME` and `KC_BOOTSTRAP_ADMIN_PASSWORD` values from `arkaa-deploy/.env`,
+choose the `arkaa-dev` realm, then Users, the user, and switch off "Temporarily locked"; `reset`
+also clears every lock but removes all demo data. A demo started before DEP-016 keeps the old
+sign-in pages: run `reset` once, then `up`.
 
 First run on an empty Docker cache: the images are downloaded and built, about 5 minutes in CI and
 10 to 20 minutes on a laptop depending on the network.
