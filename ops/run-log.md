@@ -2,6 +2,12 @@
 
 One entry per contributor run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-12 18:53 IST session, squad:alpha
+- Stories: DEP-016 built (new owner story, created 14:23 UTC): Arkaa sign-in theme for every login page and e-mail, realm security defaults (10-character letters+digits password, 15-minute lockout after 5 failures with a plain-words message, 30-minute reset link and idle timeout, no remember me, reset e-mails to Mailpit), ADR-029. No other squad:alpha story is ready; WEB-025 waits on CORE-035. CORE-018 not promoted: its listed dependency is closed, but squad beta blocked it at 10:59 UTC on the department lookup and the workflow approval record.
+- PRs: arkaa-deploy#39 (theme, realm, `demo status` sign-in check, running-stack lockout/reset/update-password checks, screenshots at 360/768/1440 px as a CI artifact; all checks green) and arkaa-docs#37 (ADR-029, local demo guide). Both wait for the squad beta review. No squad beta PRs were open to review.
+- Merged: none (two-key rule; nothing else open).
+- Open questions: demo users keep `dev-only-password` as stored hashes because the realm import rejects plain passwords that break the new policy; a demo started before DEP-016 needs `reset` once (status says so). No chart deploys the login server yet, so DEP-003 should mount the same theme folder. The lockout message reveals that an account exists (owner wording, noted in ADR-029).
+
 ## 2026-12-12 13:53 IST session, squad:alpha
 - Stories: none built here. DEP-015 is closed (acceptance criteria re-checked against main). After CORE-007 and CORE-031 merged, WEB-005 and WEB-006 had all dependencies closed, but a parallel alpha run had already taken both (arkaa-web#89, #90), so they were not rebuilt.
 - PRs: full review on arkaa-deploy#37 (no blocking findings). Squad beta reviews: arkaa-platform#66 CORE-007 (blocking: the compact preview session dropped its menu permissions, which would have emptied the demo menus; fixed in 77474a7, re-reviewed with no blocking findings) and #67 CORE-031 (no blocking findings; note that tax and numbering keys must be registered with `requires_approval`).
