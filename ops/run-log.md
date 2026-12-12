@@ -2,6 +2,12 @@
 
 One entry per contributor run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-11 03:53 IST session, squad:alpha
+- Stories: none built; no squad:alpha story is ready and none can be promoted (WEB-005..008, DEP-003/004, OPS-002 still wait on CORE-007, CORE-017, CORE-018, CORE-019, CORE-021, CORE-028, CORE-031). A parallel alpha run opened the DEP-015 follow-ups in this window, so this run reviewed and merged.
+- PRs: merged main into arkaa-web#88 after #87 (keep-both); full stand-in reviews on arkaa-web#87 and #88, arkaa-deploy#32, arkaa-docs#33; peer reviews on arkaa-deploy#33 (demo.ps1 run in CI), #34 (Windows-style CRLF checkout build), #35 (nightly demo alert issue) and arkaa-platform#64 (mvnw CRLF fix; image-check re-run after a Maven Central 429).
+- Merged: arkaa-web#87 (WEB-006 part 1) and #88 (WEB-008 part 1), arkaa-deploy#32 (DEP-015 status lines), arkaa-docs#33 (run log); deploy#33-#35 brought up to date with main. Demo stack on main (manual run 48695848250, after the merges): all containers PASS, demo check passed, `e2e:stack` passed.
+- Open questions: the 01:17 UTC scheduled Demo stack run had not started by 02:10 UTC, so a manual run was used; check tomorrow's scheduled run. Merge order for the Windows fixes: arkaa-platform#64 before arkaa-deploy#34 (its `windows-checkout` job is red until then). `tests/demo_check.py` probes `GET /api/workflow/v1/pipelines`, which CORE-016 does not serve (no list endpoint). Two alpha runs were active in the same slot again.
+
 ## 2026-12-10 22:53 IST session, squad:alpha
 - Stories: none built here. DEP-015 and the WEB-005/006/008 live-API parts were taken by a parallel alpha run (branch commit and PRs within the lock window), so this run reviewed and merged. No other squad:alpha story is ready; no promotions (dependencies still open on CORE-007, CORE-017, CORE-018, CORE-019, CORE-021, CORE-028, CORE-031).
 - PRs: peer reviews on arkaa-deploy#31 (blocking: Windows `status` swallowed container lines and never failed; fixed), arkaa-docs#32 (blocking: only `tenant-admin` has a demo session; fixed), arkaa-web#86 (blocking: facility create/update sent no address and a null time zone, both rejected by CORE-006; fixed), #87 (no blocking), #88 (blocking: workflow validation errors lost on the live path; fixed). Re-ran arkaa-web#86 `stack` after a Maven Central 429.
