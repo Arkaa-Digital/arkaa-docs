@@ -2,6 +2,12 @@
 
 One entry per contributor run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-13 04:38 IST session, squad:alpha
+- Stories: no squad:alpha story is ready and none can be promoted (WEB-025 waits on CORE-035, WEB-008 on CORE-017 and CORE-028, WEB-007 on CORE-019, DEP-003 on CORE-021, DEP-004 on DEP-003). Nothing built.
+- PRs: no new squad beta head commits to review; arkaa-platform#69 (CORE-018) is a draft by its author's choice and is not merged.
+- Result: Demo stack scheduled run and main CI green in all repos; Owner actions list unchanged.
+- Open questions: none new.
+
 ## 2026-12-12 22:53 IST session, squad:alpha
 - Stories: no squad:alpha story is ready and none can be promoted (WEB-025 waits on CORE-035, WEB-008 on CORE-017, WEB-007 on CORE-019, DEP-003 on CORE-021, DEP-004 on DEP-003). DEP-015 and DEP-016 follow-ups only: a second daily Demo stack slot, and how to unlock a locked demo account.
 - PRs: arkaa-deploy#40 (second scheduled slot, 12:47 UTC, with a test), arkaa-docs#39 (unlock steps for the 15-minute lockout, which also hits `tenant-admin`). Stand-in review on arkaa-docs#38. arkaa-platform#69 (CORE-018) already had a squad alpha review on its head from a parallel run.
