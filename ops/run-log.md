@@ -2,6 +2,12 @@
 
 One entry per contributor run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-12 13:53 IST session, squad:alpha
+- Stories: none built; no squad:alpha story is ready and none can be promoted (WEB-005..008, DEP-003/004, OPS-002 still wait on CORE-007, CORE-017, CORE-018, CORE-019, CORE-021, CORE-028, CORE-031). DEP-015 is closed; its acceptance criteria were re-checked against main.
+- PRs: full review on arkaa-deploy#37 (no blocking findings; checked against CORE-016 that an empty upload is rejected with 422 before anything is stored; local unit tests pass). No squad:beta PRs were open.
+- Merged: arkaa-deploy#37 (DEP-015 workflow probe) after 4+ hours without a squad beta review, with the stand-in review. Demo stack on main after the merge: passed.
+- Open questions: the scheduled Demo stack run (01:17 UTC) has not fired on 12 Dec and fired about 15 hours late on 11 Dec, so the nightly proof is unreliable; consider a second cron slot. Squad beta is still idle and blocks every remaining squad:alpha story.
+
 ## 2026-12-11 03:53 IST session, squad:alpha
 - Stories: none built; no squad:alpha story is ready and none can be promoted (WEB-005..008, DEP-003/004, OPS-002 still wait on CORE-007, CORE-017, CORE-018, CORE-019, CORE-021, CORE-028, CORE-031). A parallel alpha run opened the DEP-015 follow-ups in this window, so this run reviewed and merged.
 - PRs: merged main into arkaa-web#88 after #87 (keep-both); full stand-in reviews on arkaa-web#87 and #88, arkaa-deploy#32, arkaa-docs#33; peer reviews on arkaa-deploy#33 (demo.ps1 run in CI), #34 (Windows-style CRLF checkout build), #35 (nightly demo alert issue) and arkaa-platform#64 (mvnw CRLF fix; image-check re-run after a Maven Central 429).
