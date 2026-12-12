@@ -27,5 +27,6 @@
 | [023](ADR-023-build-and-delivery.md) | Build and delivery | Maven, GitHub Actions, container images, Helm charts, Argo CD (GitOps) |
 | [024](ADR-024-code-quality.md) | Code quality | Spotless, Checkstyle, SpotBugs, ArchUnit, JaCoCo, OWASP dependency check, Trivy image scan |
 | [025](ADR-025-node-runtime.md) | Node.js runtime | Node.js 24 LTS with pnpm via corepack |
+| [029](ADR-029-branded-sign-in.md) | Sign-in pages | Bundled login server with an Arkaa theme on every page; SSO per tenant; documented security defaults |
 
 Template for new ADRs: [TEMPLATE.md](TEMPLATE.md)

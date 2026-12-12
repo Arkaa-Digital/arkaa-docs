@@ -48,6 +48,10 @@ realm also has `doctor`, `front-office` and the other role users, but only `tena
 session for now: the others sign in and then see no workspace (`GET /api/v1/me` answers 403) until
 the identity work (CORE-007, WEB-005) gives them one. All data is synthetic.
 
+The sign-in pages are Arkaa-branded (ADR-029). "Forgot password?" sends the reset e-mail to Mailpit
+at http://localhost:8025. Five wrong passwords lock an account for 15 minutes. A demo started before
+DEP-016 keeps the old sign-in pages: run `reset` once, then `up`.
+
 First run on an empty Docker cache: the images are downloaded and built, about 5 minutes in CI and
 10 to 20 minutes on a laptop depending on the network.
 
