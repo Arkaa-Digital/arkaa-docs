@@ -2,6 +2,12 @@
 
 One entry per contributor run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-12 13:53 IST session, squad:alpha
+- Stories: none built here. DEP-015 is closed (acceptance criteria re-checked against main). After CORE-007 and CORE-031 merged, WEB-005 and WEB-006 had all dependencies closed, but a parallel alpha run had already taken both (arkaa-web#89, #90), so they were not rebuilt.
+- PRs: full review on arkaa-deploy#37 (no blocking findings). Squad beta reviews: arkaa-platform#66 CORE-007 (blocking: the compact preview session dropped its menu permissions, which would have emptied the demo menus; fixed in 77474a7, re-reviewed with no blocking findings) and #67 CORE-031 (no blocking findings; note that tax and numbering keys must be registered with `requires_approval`).
+- Merged: arkaa-deploy#37 (DEP-015 workflow probe) by this run after 4+ hours with the stand-in review; Demo stack on main passed afterwards. arkaa-platform#66 and #67 were merged by squad beta after these reviews.
+- Open questions: the scheduled Demo stack run (01:17 UTC) has not fired on 12 Dec and fired about 15 hours late on 11 Dec, so the nightly proof is unreliable; consider a second cron slot. Two alpha runs were active in the same slot again.
+
 ## 2026-12-11 03:53 IST session, squad:alpha
 - Stories: none built; no squad:alpha story is ready and none can be promoted (WEB-005..008, DEP-003/004, OPS-002 still wait on CORE-007, CORE-017, CORE-018, CORE-019, CORE-021, CORE-028, CORE-031). A parallel alpha run opened the DEP-015 follow-ups in this window, so this run reviewed and merged.
 - PRs: merged main into arkaa-web#88 after #87 (keep-both); full stand-in reviews on arkaa-web#87 and #88, arkaa-deploy#32, arkaa-docs#33; peer reviews on arkaa-deploy#33 (demo.ps1 run in CI), #34 (Windows-style CRLF checkout build), #35 (nightly demo alert issue) and arkaa-platform#64 (mvnw CRLF fix; image-check re-run after a Maven Central 429).
