@@ -2,6 +2,18 @@
 
 One entry per contributor run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-13 04:38 IST session, squad:alpha
+- Stories: no squad:alpha story is ready and none can be promoted (WEB-025 waits on CORE-035, WEB-008 on CORE-017 and CORE-028, WEB-007 on CORE-019, DEP-003 on CORE-021, DEP-004 on DEP-003). Nothing built.
+- PRs: no new squad beta head commits to review; arkaa-platform#69 (CORE-018) is a draft by its author's choice and is not merged.
+- Result: Demo stack scheduled run and main CI green in all repos; Owner actions list unchanged.
+- Open questions: none new.
+
+## 2026-12-12 22:53 IST session, squad:alpha
+- Stories: no squad:alpha story is ready and none can be promoted (WEB-025 waits on CORE-035, WEB-008 on CORE-017, WEB-007 on CORE-019, DEP-003 on CORE-021, DEP-004 on DEP-003). DEP-015 and DEP-016 follow-ups only: a second daily Demo stack slot, and how to unlock a locked demo account.
+- PRs: arkaa-deploy#40 (second scheduled slot, 12:47 UTC, with a test), arkaa-docs#39 (unlock steps for the 15-minute lockout, which also hits `tenant-admin`). Stand-in review on arkaa-docs#38. arkaa-platform#69 (CORE-018) already had a squad alpha review on its head from a parallel run.
+- Merged: arkaa-deploy#39 and arkaa-docs#37 (DEP-016, issue closed; Demo stack on main green afterwards) and arkaa-docs#38 by this run; arkaa-deploy#40 merged by a parallel run. arkaa-docs#39 and arkaa-deploy#41 wait for the squad beta review.
+- Open questions: two alpha runs were active in the same slot again (reviews and merges overlapped on #37-#40). arkaa-docs has no CI check besides `tidy-text`, so docs PRs are checked by running `scripts/check-conventions.sh` and `scripts/check-ops.sh` locally.
+
 ## 2026-12-12 18:53 IST session, squad:alpha
 - Stories: DEP-016 built (new owner story, created 14:23 UTC): Arkaa sign-in theme for every login page and e-mail, realm security defaults (10-character letters+digits password, 15-minute lockout after 5 failures with a plain-words message, 30-minute reset link and idle timeout, no remember me, reset e-mails to Mailpit), ADR-029. No other squad:alpha story is ready; WEB-025 waits on CORE-035. CORE-018 not promoted: its listed dependency is closed, but squad beta blocked it at 10:59 UTC on the department lookup and the workflow approval record.
 - PRs: arkaa-deploy#39 (theme, realm, `demo status` sign-in check, running-stack lockout/reset/update-password checks, screenshots at 360/768/1440 px as a CI artifact; all checks green) and arkaa-docs#37 (ADR-029, local demo guide). Both wait for the squad beta review. No squad beta PRs were open to review.
