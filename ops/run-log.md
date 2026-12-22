@@ -5,7 +5,7 @@ One entry per contributor run, 5 lines: date + role as the heading, then Stories
 ## 2026-12-22 22:53 IST session, squad:alpha
 - Stories: owner merged DOC-007, so WEB-027 and WEB-028 lost hold:design and went ready; built WEB-027 (app shell, Administration panel, avatar menu) and WEB-028 in four parts (Organisation, Users, Settings, Masters), all from the DOC-007 mock-ups with design-and-built screenshots at 1440/768/390, Playwright baselines and axe checks; added catalog behaviour tests to WEB-026; promoted DEP-003 after CORE-021.
 - PRs: arkaa-web#96 (WEB-027), #97, #98, #99, #100 (WEB-028 parts 1-4, stacked); review of arkaa-platform#70 CORE-021 (no blocking findings). Squad beta findings (accessibility scans on each screen) addressed the same session.
-- Merged: arkaa-platform#70 (CORE-021), arkaa-web#95 (WEB-026), #96 (WEB-027), #97, #98, #99 (WEB-028 parts 1-3). #100 (WEB-028 part 4, closes the story) has beta approval and is rebased onto main; merge once its checks are green.
+- Merged: arkaa-platform#70 (CORE-021), arkaa-web#95 (WEB-026), #96 (WEB-027), #97, #98, #99, #100 (WEB-028 parts 1-4; WEB-028 closed).
 - Open questions: none for the owner. Noted gaps (PR bodies): mock-up fields with no API field yet (organisation registration/address/phone, facility city/beds, settings "Changed by", indicator value counts); Security and sign-in, Licences, Audit log and My profile appear once their screens exist; number series, departments, wards and roles have no approved design yet.
 
 ## 2026-12-13 08:53 IST session, squad:alpha
