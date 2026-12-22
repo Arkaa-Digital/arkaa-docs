@@ -18,7 +18,7 @@ svg { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; s
 .logo i { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); display: inline-block; }
 .facility { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; white-space: nowrap; }
 .search { flex: 1; max-width: 520px; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; color: var(--text-muted); background: var(--muted); }
-.search span { flex: 1; }
+.search span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 kbd { font: 12px var(--font); padding: 1px 6px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--bg); color: var(--text-muted); }
 .online { display: flex; align-items: center; gap: 6px; color: var(--ok); font-size: 13px; white-space: nowrap; }
 .online::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }

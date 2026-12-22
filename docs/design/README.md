@@ -14,3 +14,9 @@ Static mock-ups of the app shell and the Administration screens, using the appro
 | Settings (Configuration Centre) | `05-settings` |
 | Masters: Global Indicators | `06-masters-global-indicators` |
 | Empty, loading and error states, toasts | `07-table-states-and-toasts` |
+| Workflows | `08-workflows` |
+| Security and sign-in | `09-security-and-sign-in` |
+| Licences | `10-licences` |
+| Audit log | `11-audit-log` |
+
+Each group in the Administration panel (`02`) links to its page.

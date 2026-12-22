@@ -112,8 +112,11 @@ groups = [("building", "Organisation", "Hospital profile, facilities, department
           ("lock", "Security and sign-in", "Password rules and single sign-on"),
           ("key", "Licences", "Modules in use, seats and renewal date"),
           ("audit", "Audit log", "Who changed what, and when")]
+LINKS = {"Organisation": "03-organisation", "Users and roles": "04-users-and-roles", "Settings": "05-settings",
+         "Masters": "06-masters-global-indicators", "Workflows": "08-workflows", "Security and sign-in": "09-security-and-sign-in",
+         "Licences": "10-licences", "Audit log": "11-audit-log"}
 mega = '<div class="scrim"></div><div class="popover mega" role="menu" aria-label="Administration"><h4>Administration</h4>' + "".join(
-    f'<a class="group{" hl" if n == 1 else ""}" role="menuitem" href="#"><span class="ic">{ic(i)}</span><span><b>{t}</b><small>{d}</small></span></a>' for n, (i, t, d) in enumerate(groups)) + "</div>"
+    f'<a class="group{" hl" if n == 1 else ""}" role="menuitem" href="{LINKS[t]}.html"><span class="ic">{ic(i)}</span><span><b>{t}</b><small>{d}</small></span></a>' for n, (i, t, d) in enumerate(groups)) + "</div>"
 
 # 3. Organisation
 def field(label, value, req=False, hint=""):
@@ -188,6 +191,53 @@ states_body = head("Users and roles", "Table states and save messages used on ev
 <div class="toasts"><div class="toast" role="status">{ic("check")}<div><b>Changes saved</b><small>Organisation profile updated.</small></div></div>
 <div class="toast err" role="alert">{ic("alert")}<div><b>Could not save</b><small>The GSTIN must have 15 characters. Nothing was changed.</small></div></div></div>"""
 
+# 8. Workflows
+flows = [("Patient registration approval", "Patients", "3", "Today, 09:12", st("s-ok", "Active")),
+         ("Bill discount approval", "Billing", "2", "Today, 08:55", st("s-ok", "Active")),
+         ("Admission to bed allocation", "Admissions and beds", "4", "Yesterday", st("s-ok", "Active")),
+         ("Discharge summary sign-off", "Admissions and beds", "3", "Never", st("s-off", "Draft"))]
+flows = [r + (rowmenu(r[0]),) for r in flows]
+workflows_body = head("Workflows", "Approval and care pathways the system follows, and how each run went.",
+                      f'<button class="btn btn-primary">{ic("plus")}New workflow</button>') + f"""
+<div class="tabs"><a href="#" class="on">Library</a><a href="#">Runs</a></div>
+<section class="card"><div class="toolbar"><input class="input" placeholder="Search workflows" aria-label="Search workflows">
+<button class="chip-filter on">All<b>4</b></button><button class="chip-filter">Active<b>3</b></button><button class="chip-filter">Draft<b>1</b></button></div>
+{table(["Name", "Area", "Steps", "Last run", "Status", ""], flows)}{pager(4)}</section>"""
+
+# 9. Security and sign-in
+security_body = head("Security and sign-in", "How staff sign in and how strong passwords must be.",
+                     '<button class="btn btn-primary">Save</button>') + f"""
+<section class="card" style="margin-bottom:16px"><div class="card-head"><h2>Single sign-on</h2></div>
+{setting("Sign in with your organisation account", "Staff use their existing work account instead of a separate password.", '<span class="switch on" role="switch" aria-checked="true" aria-label="Single sign-on"></span>', "Changed by Asha Sharma, 10 Dec 2026 16:02")}
+<div class="section" style="border:0"><div class="form-grid">{field("Provider name shown on the sign-in page", "City Care staff account", True)}{field("Sign-in address", "https://login.citycare.example", True, "Given by your IT team")}</div></div></section>
+<section class="card"><div class="card-head"><h2>Passwords</h2></div>
+{setting("Minimum length", "Applies to staff who sign in with a password.", '<span class="unit"><input class="input" value="12" aria-label="Minimum length"> characters</span>', "Default value")}
+{setting("Lock after failed attempts", "The account is locked until an administrator unlocks it.", '<span class="unit"><input class="input" value="5" aria-label="Lock after failed attempts"> attempts</span>', "Default value")}
+{setting("Ask for a new password every", "Staff are asked to change their password after this time.", '<span class="unit"><input class="input" value="90" aria-label="Password age"> days</span>', "Changed by Asha Sharma, 10 Dec 2026 16:02")}</section>
+<div class="savebar"><span>No unsaved changes</span><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Save</button></div>"""
+
+# 10. Licences
+lic = [("Patients and OPD", "40 of 50", "31 Mar 2027", st("s-ok", "Active")), ("Billing", "12 of 15", "31 Mar 2027", st("s-ok", "Active")),
+       ("Pharmacy", "6 of 10", "31 Mar 2027", st("s-ok", "Active")), ("Laboratory", "0 of 0", "-", st("s-off", "Not included"))]
+lic_kpis = "".join(f'<div class="card kpi"><small>{a}</small><b>{b}</b><em>{c}</em></div>' for a, b, c in
+                   [("Modules in use", "3", "of 4 available"), ("Seats used", "58", "of 75"), ("Renewal", "31 Mar 2027", "99 days left"), ("Plan", "Hospital", "Billed yearly")])
+licences_body = head("Licences", "Modules your hospital uses, seats taken and when the licence renews.",
+                     '<button class="btn btn-secondary">Contact sales</button>') + f"""
+<div class="kpis">{lic_kpis}</div>
+<section class="card"><div class="card-head"><h2>Modules</h2></div>{table(["Module", "Seats used", "Renews on", "Status"], lic)}</section>"""
+
+# 11. Audit log
+aud = [("22 Dec 2026, 14:20", "Asha Sharma", "Changed a setting", "Maximum counter discount: 5% to 10%"),
+       ("22 Dec 2026, 11:02", "Asha Sharma", "Invited a user", "Rahul Verma, Billing officer"),
+       ("21 Dec 2026, 17:45", "Neel Rao", "Edited a master value", "Blood group: renamed B+ to B positive"),
+       ("21 Dec 2026, 09:30", "Priya Nair", "Signed in", "City Care Clinic Baner"),
+       ("20 Dec 2026, 18:10", "Asha Sharma", "Deactivated a facility", "City Care Nashik")]
+audit_body = head("Audit log", "Who changed what, and when. Entries cannot be edited or deleted.",
+                  '<button class="btn btn-secondary">Export</button>') + f"""
+<section class="card"><div class="toolbar"><input class="input" placeholder="Search by person or change" aria-label="Search audit log">
+<button class="chip-filter on">Last 7 days<b>128</b></button><button class="chip-filter">Settings<b>14</b></button><button class="chip-filter">Users<b>9</b></button><button class="chip-filter">Sign-in<b>96</b></button></div>
+{table(["When", "Who", "Action", "Details"], aud)}{pager(5)}</section>"""
+
 PAGES = {
     "01-app-shell": shell("Home", home_body, "Home", avatar=True, overlay=avatar_menu),
     "02-administration-panel": shell("Administration", home_body, "Home", gear=True, overlay=mega),
@@ -198,6 +248,10 @@ PAGES = {
     "05-settings": shell("Settings", settings_body),
     "06-masters-global-indicators": shell("Masters", masters_body),
     "07-table-states-and-toasts": shell("States", states_body),
+    "08-workflows": shell("Workflows", workflows_body),
+    "09-security-and-sign-in": shell("Security and sign-in", security_body),
+    "10-licences": shell("Licences", licences_body),
+    "11-audit-log": shell("Audit log", audit_body),
 }
 
 if __name__ == "__main__":
