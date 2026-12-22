@@ -1,0 +1,260 @@
+"""Builds the DOC-007 static mock-ups from one shared app shell. Run: python3 build.py"""
+from pathlib import Path
+
+HERE = Path(__file__).parent
+I = {  # simple line icons
+    "menu": '<path d="M4 6h16M4 12h16M4 18h16"/>', "search": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    "bell": '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+    "help": '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/>',
+    "gear": '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+    "home": '<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>', "users": '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6"/>',
+    "queue": '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', "bed": '<path d="M3 18V6M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="10" r="2"/>',
+    "bill": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', "pill": '<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="m9 9 6 6"/>',
+    "lab": '<path d="M9 3h6M10 3v6L4 20h16L14 9V3"/>', "chart": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    "chev": '<path d="m6 9 6 6 6-6"/>', "more": '<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>',
+    "x": '<path d="M6 6l12 12M18 6 6 18"/>', "plus": '<path d="M12 5v14M5 12h14"/>', "grip": '<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>',
+    "building": '<path d="M4 21V5l8-2v18M12 9h8v12M8 8h.01M8 12h.01M8 16h.01M16 13h.01M16 17h.01"/>', "sliders": '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+    "list": '<path d="M9 6h12M9 12h12M9 18h12M4 6h1M4 12h1M4 18h1"/>', "flow": '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M6 9v4a2 2 0 0 0 2 2h7"/>',
+    "lock": '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', "key": '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/>',
+    "audit": '<path d="M9 3h6v4H9zM5 5h4M15 5h4v16H5V5"/><path d="m9 14 2 2 4-4"/>', "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>', "keyb": '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', "out": '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+    "check": '<path d="m5 12 5 5 9-10"/>', "alert": '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>', "inbox": '<path d="M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z"/>',
+}
+
+
+def ic(name):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true">{I[name]}</svg>'
+
+
+NAV = [("home", "Home"), ("users", "Patients"), ("queue", "OPD queue"), ("bed", "Admissions and beds"),
+       ("bill", "Billing"), ("pill", "Pharmacy"), ("lab", "Laboratory"), ("chart", "Reports")]
+
+
+def shell(title, body, active=None, gear=False, avatar=False, overlay=""):
+    nav = "".join(
+        f'<a href="#" class="{"active" if label == active else ""}"{" aria-current=page" if label == active else ""}>{ic(i)}<span>{label}</span>'
+        + ('<em class="count" aria-label="18 waiting">18</em>' if label == "OPD queue" else "") + "</a>" for i, label in NAV)
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} - Arkaa HMS design</title><link rel="stylesheet" href="design.css"></head><body>
+<header class="topbar">
+  <button class="icon-btn menu-btn" aria-label="Open navigation">{ic("menu")}</button>
+  <div class="logo"><i></i>Arkaa</div>
+  <button class="facility" aria-label="Switch facility">{ic("building")}<span class="fname">City Care Hospital, Pune</span>{ic("chev")}</button>
+  <div class="search" role="search">{ic("search")}<span>Search patients, bills, screens</span><kbd>Ctrl K</kbd></div>
+  <div class="spacer"></div>
+  <div class="online" title="Connected">  <span>Online</span></div>
+  <button class="icon-btn" aria-label="Notifications, 3 unread">{ic("bell")}<i class="dot"></i></button>
+  <button class="icon-btn help" aria-label="Help">{ic("help")}</button>
+  <button class="icon-btn{" open" if gear else ""}" aria-label="Administration" aria-expanded="{str(gear).lower()}">{ic("gear")}</button>
+  <button class="avatar" aria-label="Account menu" aria-expanded="{str(avatar).lower()}">AS</button>
+</header>
+<div class="layout"><nav class="nav" aria-label="Main">{nav}<a href="#" class="collapse">{ic("menu")}<span>Collapse</span></a></nav>
+<main>{body}</main></div>{overlay}
+</body></html>"""
+
+
+def head(page, sub, actions=""):
+    crumb = f'<div class="crumb"><a href="#">Administration</a> / {page}</div>' if page else ""
+    return f'{crumb}<div class="page-head"><div><h1>{page or "Good morning, Dr Asha"}</h1><p>{sub}</p></div><div class="actions">{actions}</div></div>'
+
+
+def table(cols, rows, sorted_col=0):
+    th = "".join(f'<th class="{"sorted" if i == sorted_col else ("sort" if c else "")}" scope="col">{c}</th>' for i, c in enumerate(cols))
+    tr = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<div class="table-wrap"><table class="grid"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+
+
+def st(cls, text):
+    return f'<span class="status {cls}">{text}</span>'
+
+
+def rowmenu(label):
+    return f'<button class="icon-btn row-menu" aria-label="Actions for {label}">{ic("more")}</button>'
+
+
+def pager(n):
+    return f'<div class="pager"><span>Showing 1 to {n} of {n}</span><span class="spacer"></span><button class="btn btn-quiet">Previous</button><button class="btn btn-secondary">1</button><button class="btn btn-quiet">Next</button></div>'
+
+
+# 1. Home with app shell and avatar menu
+queue = [("09:10", "Ravi Kulkarni<span class=sub>M, 42 &middot; UHID 100245</span>", "General Medicine", "Dr Asha Sharma", st("s-wait", "Waiting")),
+         ("09:20", "Meera Joshi<span class=sub>F, 35 &middot; UHID 100311</span>", "Paediatrics", "Dr Neel Rao", st("s-info", "With doctor")),
+         ("09:25", "Imran Shaikh<span class=sub>M, 58 &middot; UHID 100322</span>", "Cardiology", "Dr Asha Sharma", st("s-bill", "Billing")),
+         ("09:40", "Sunita Pawar<span class=sub>F, 29 &middot; UHID 100340</span>", "Gynaecology", "Dr Kavya Iyer", st("s-ok", "Completed")),
+         ("09:45", "Arjun Desai<span class=sub>M, 61 &middot; UHID 100356</span>", "Orthopaedics", "Dr Neel Rao", st("s-wait", "Waiting"))]
+kpis = "".join(f'<div class="card kpi"><small>{a}</small><b>{b}</b><em>{c}</em></div>' for a, b, c in
+               [("OPD visits today", "64", "12 more than yesterday"), ("Waiting now", "18", "Average wait 14 min"),
+                ("Admitted", "42", "6 beds free"), ("Collections today", "&#8377; 1,84,200", "On track")])
+home_body = head(None, "Tuesday, 22 December &middot; City Care Hospital, Pune",
+                 f'<button class="btn btn-secondary">Book appointment</button><button class="btn btn-primary">{ic("plus")}Register patient</button>') + f"""
+<div class="kpis">{kpis}</div>
+<section class="card"><div class="card-head"><h2>OPD queue</h2>
+<button class="chip-filter on">All<b>18</b></button><button class="chip-filter">Waiting<b>9</b></button><button class="chip-filter">With doctor<b>5</b></button><button class="chip-filter">Billing<b>4</b></button></div>
+{table(["Time", "Patient", "Department", "Doctor", "Status"], queue)}</section>"""
+avatar_menu = f"""<div class="popover avatar-menu" role="menu" aria-label="Account">
+<header><b>Dr Asha Sharma</b><small>asha.sharma@citycare.example &middot; Consultant</small></header>
+<div class="menu-item" role="menuitem">{ic("user")}My profile</div>
+<div class="menu-item" role="menuitem">{ic("sun")}Theme</div>
+<div class="seg"><span class="on">Light</span><span>Dark</span><span>High contrast</span></div>
+<div class="menu-item" role="menuitem">{ic("keyb")}Keyboard shortcuts<span class="val"><kbd>?</kbd></span></div>
+<div class="menu-item" role="menuitem">{ic("globe")}Language<span class="val">English</span></div>
+<div class="divider"></div>
+<div class="menu-item" role="menuitem">{ic("out")}Sign out</div></div>"""
+
+# 2. Administration panel
+groups = [("building", "Organisation", "Hospital profile, facilities, departments, wards and beds"),
+          ("users", "Users and roles", "Invite staff, assign roles, reset passwords"),
+          ("sliders", "Settings", "Configuration Centre for billing, numbering, patients and sessions"),
+          ("list", "Masters", "Global Indicators and number series"),
+          ("flow", "Workflows", "Approval and care pathways, runs and history"),
+          ("lock", "Security and sign-in", "Password rules and single sign-on"),
+          ("key", "Licences", "Modules in use, seats and renewal date"),
+          ("audit", "Audit log", "Who changed what, and when")]
+LINKS = {"Organisation": "03-organisation", "Users and roles": "04-users-and-roles", "Settings": "05-settings",
+         "Masters": "06-masters-global-indicators", "Workflows": "08-workflows", "Security and sign-in": "09-security-and-sign-in",
+         "Licences": "10-licences", "Audit log": "11-audit-log"}
+mega = '<div class="scrim"></div><div class="popover mega" role="menu" aria-label="Administration"><h4>Administration</h4>' + "".join(
+    f'<a class="group{" hl" if n == 1 else ""}" role="menuitem" href="{LINKS[t]}.html"><span class="ic">{ic(i)}</span><span><b>{t}</b><small>{d}</small></span></a>' for n, (i, t, d) in enumerate(groups)) + "</div>"
+
+# 3. Organisation
+def field(label, value, req=False, hint=""):
+    return f'<div class="field"><label>{label}{" <span class=req>*</span>" if req else ""}</label><input class="input" value="{value}">' + (f'<div class="hint">{hint}</div>' if hint else "") + "</div>"
+
+
+org_body = head("Organisation", "Your hospital group, its facilities and how it appears on bills and reports.",
+                '<button class="btn btn-primary">Save</button>') + f"""
+<section class="card" style="margin-bottom:16px">
+<div class="section"><h3>Hospital profile</h3><div class="form-grid">{field("Legal name", "City Care Health Pvt Ltd", True)}{field("Display name", "City Care", True, "Shown in the top bar and on printed documents")}{field("Registration number", "MH-PN-2019-0042")}{field("Time zone", "India Standard Time (UTC+05:30)")}</div></div>
+<div class="section"><h3>Contact</h3><div class="form-grid">{field("Email", "admin@citycare.example", True)}{field("Phone", "+91 20 4000 1000")}{field("Address", "12 Station Road")}{field("City", "Pune")}</div></div>
+<div class="section" style="border:0"><h3>Tax and billing</h3><div class="form-grid">{field("GSTIN", "27ABCDE1234F1Z5", hint="15 characters, from your GST certificate")}{field("Billing currency", "Indian Rupee")}</div></div></section>
+<section class="card"><div class="card-head"><h2>Facilities</h2><span class="spacer"></span><button class="btn btn-secondary">{ic("plus")}Add facility</button></div>
+{table(["Name", "City", "Departments", "Beds", "Status", ""], [("City Care Hospital", "Pune", "14", "120", st("s-ok", "Active"), rowmenu("City Care Hospital")), ("City Care Clinic Baner", "Pune", "4", "0", st("s-ok", "Active"), rowmenu("City Care Clinic Baner")), ("City Care Nashik", "Nashik", "9", "60", st("s-off", "Inactive"), rowmenu("City Care Nashik"))])}</section>
+<div class="savebar"><span>2 unsaved changes</span><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Save</button></div>"""
+fac_drawer = f"""<div class="scrim"></div><aside class="drawer" role="dialog" aria-label="Add facility"><header><h2>Add facility</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body">{field("Facility name", "", True)}{field("City", "", True)}{field("Phone", "")}{field("Beds", "0", hint="You can add wards and beds after saving")}</div>
+<footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Add facility</button></footer></aside>"""
+
+# 4. Users and roles
+users = [("Asha Sharma<span class=sub>asha.sharma@citycare.example</span>", "Consultant", "City Care Hospital", "Today, 09:02", st("s-ok", "Active")),
+         ("Neel Rao<span class=sub>neel.rao@citycare.example</span>", "Consultant", "City Care Hospital", "Today, 08:47", st("s-ok", "Active")),
+         ("Priya Nair<span class=sub>priya.nair@citycare.example</span>", "Front desk", "City Care Clinic Baner", "Yesterday", st("s-ok", "Active")),
+         ("Rahul Verma<span class=sub>rahul.verma@citycare.example</span>", "Billing officer", "City Care Hospital", "Never", st("s-wait", "Invited")),
+         ("Kavya Iyer<span class=sub>kavya.iyer@citycare.example</span>", "Consultant", "City Care Nashik", "12 Dec", st("s-off", "Locked"))]
+users = [r + (rowmenu(r[0].split("<")[0]),) for r in users]
+users_body = head("Users and roles", "People who can sign in, what they can do and where.",
+                  f'<button class="btn btn-primary">{ic("plus")}Invite user</button>') + f"""
+<div class="tabs"><a href="#" class="on">Users</a><a href="#">Roles</a></div>
+<section class="card"><div class="toolbar"><input class="input" placeholder="Search by name or email" aria-label="Search users">
+<button class="chip-filter on">All<b>42</b></button><button class="chip-filter">Active<b>36</b></button><button class="chip-filter">Invited<b>4</b></button><button class="chip-filter">Locked<b>2</b></button></div>
+{table(["Name", "Role", "Facility", "Last sign-in", "Status", ""], users)}{pager(5)}</section>"""
+invite = f"""<div class="scrim"></div><aside class="drawer" role="dialog" aria-label="Invite user"><header><h2>Invite user</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body">{field("Full name", "", True)}{field("Work email", "", True, "An invitation link is sent to this address")}{field("Role", "Front desk", True)}{field("Facilities", "City Care Hospital")}</div>
+<footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Send invitation</button></footer></aside>"""
+
+# 5. Settings
+mods = [("Billing", "Invoices, discounts, rounding", True), ("Numbering", "Patient, bill and receipt numbers", False), ("Patients", "Registration rules and duplicates", False), ("Session", "Sign-in timeout and devices", False)]
+modlist = '<nav class="card list" aria-label="Setting groups">' + "".join(f'<a href="#" class="{"on" if on else ""}">{n}<small>{d}</small></a>' for n, d, on in mods) + "</nav>"
+def setting(label, desc, control, meta):
+    return f'<div class="setting"><div><b>{label}</b><p>{desc}</p></div>{control}<div class="meta">{meta}</div></div>'
+settings_body = head("Settings", "Configuration Centre: how the hospital system behaves. Changes apply to all facilities.") + f"""
+<div class="split">{modlist}<section class="card"><div class="card-head"><h2>Billing</h2></div>
+{setting("Allow discounts at the counter", "Front desk can apply a discount up to the limit below.", '<span class="switch on" role="switch" aria-checked="true" aria-label="Allow discounts at the counter"></span>', "Changed by Asha Sharma, 18 Dec 2026 14:20")}
+{setting("Maximum counter discount", "Larger discounts need approval from a billing officer.", '<span class="unit"><input class="input" value="10" aria-label="Maximum counter discount"> %</span>', "Changed by Asha Sharma, 18 Dec 2026 14:20")}
+{setting("Round bill totals", "Round the final amount to the nearest rupee.", '<select class="input" aria-label="Round bill totals"><option>Nearest rupee</option></select>', "Default value")}
+{setting("Bill payment due", "Days a credit bill stays open before it shows as overdue.", '<span class="unit"><input class="input" value="30" aria-label="Bill payment due"> days</span>', "Changed by Rahul Verma, 2 Dec 2026 11:05")}
+</section></div>
+<div class="savebar"><span>1 unsaved change</span><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Save</button></div>"""
+
+# 6. Masters
+inds = [("Gender", "6 values", False), ("Blood group", "8 values", True), ("Marital status", "5 values", False), ("Visit type", "4 values", False), ("Payment mode", "6 values", False)]
+indlist = '<nav class="card list" aria-label="Global Indicators">' + "".join(f'<a href="#" class="{"on" if on else ""}">{n}<small>{d}</small></a>' for n, d, on in inds) + "</nav>"
+grip = f'<span class="handle" aria-label="Drag to reorder">{ic("grip")}</span>'
+vals = [(grip, "A positive", st("s-ok", "Active"), rowmenu("A positive")), (grip, "A negative", st("s-ok", "Active"), rowmenu("A negative")),
+        (grip, '<span class="edit"><input class="input" value="B positive" aria-label="Value name"></span>', st("s-ok", "Active"), '<button class="btn btn-secondary">Cancel</button> <button class="btn btn-primary">Save</button>'),
+        (grip, "B negative", st("s-ok", "Active"), rowmenu("B negative")), (grip, "O positive", st("s-ok", "Active"), rowmenu("O positive")),
+        (grip, "Unknown", st("s-off", "Inactive"), rowmenu("Unknown"))]
+masters_body = head("Masters", "Global Indicators: the choice lists used on every form.") + f"""
+<div class="split">{indlist}<section class="card"><div class="card-head"><h2>Blood group</h2><span class="spacer"></span><button class="btn btn-primary">{ic("plus")}Add value</button></div>
+{table(["", "Value", "Status", ""], vals, sorted_col=-1)}<div class="pager">Drag a row to change the order shown on forms.</div></section></div>
+<div class="toasts"><div class="toast" role="status">{ic("check")}<div><b>Value saved</b><small>"A negative" is now second in the list.</small></div></div></div>"""
+
+# 7. States
+skel = "".join("<tr>" + "".join('<td><div class="skeleton"></div></td>' for _ in range(4)) + "</tr>" for _ in range(3))
+states_body = head("Users and roles", "Table states and save messages used on every screen.") + f"""
+<div class="states-grid">
+<section class="card"><div class="card-head"><h2>Empty</h2></div><div class="state"><span class="ic">{ic("inbox")}</span><b>No users yet</b>Invite your first colleague to get started.<br><br><button class="btn btn-primary">{ic("plus")}Invite user</button></div></section>
+<section class="card"><div class="card-head"><h2>Loading</h2></div><div class="table-wrap"><table class="grid" aria-busy="true"><thead><tr><th>Name</th><th>Role</th><th>Facility</th><th>Status</th></tr></thead><tbody>{skel}</tbody></table></div></section>
+<section class="card"><div class="card-head"><h2>Error</h2></div><div class="state error" role="alert"><span class="ic">{ic("alert")}</span><b>Users could not be loaded</b>Check the connection and try again. Your changes are kept.<br><br><button class="btn btn-secondary">Try again</button></div></section>
+</div>
+<div class="toasts"><div class="toast" role="status">{ic("check")}<div><b>Changes saved</b><small>Organisation profile updated.</small></div></div>
+<div class="toast err" role="alert">{ic("alert")}<div><b>Could not save</b><small>The GSTIN must have 15 characters. Nothing was changed.</small></div></div></div>"""
+
+# 8. Workflows
+flows = [("Patient registration approval", "Patients", "3", "Today, 09:12", st("s-ok", "Active")),
+         ("Bill discount approval", "Billing", "2", "Today, 08:55", st("s-ok", "Active")),
+         ("Admission to bed allocation", "Admissions and beds", "4", "Yesterday", st("s-ok", "Active")),
+         ("Discharge summary sign-off", "Admissions and beds", "3", "Never", st("s-off", "Draft"))]
+flows = [r + (rowmenu(r[0]),) for r in flows]
+workflows_body = head("Workflows", "Approval and care pathways the system follows, and how each run went.",
+                      f'<button class="btn btn-primary">{ic("plus")}New workflow</button>') + f"""
+<div class="tabs"><a href="#" class="on">Library</a><a href="#">Runs</a></div>
+<section class="card"><div class="toolbar"><input class="input" placeholder="Search workflows" aria-label="Search workflows">
+<button class="chip-filter on">All<b>4</b></button><button class="chip-filter">Active<b>3</b></button><button class="chip-filter">Draft<b>1</b></button></div>
+{table(["Name", "Area", "Steps", "Last run", "Status", ""], flows)}{pager(4)}</section>"""
+
+# 9. Security and sign-in
+security_body = head("Security and sign-in", "How staff sign in and how strong passwords must be.",
+                     '<button class="btn btn-primary">Save</button>') + f"""
+<section class="card" style="margin-bottom:16px"><div class="card-head"><h2>Single sign-on</h2></div>
+{setting("Sign in with your organisation account", "Staff use their existing work account instead of a separate password.", '<span class="switch on" role="switch" aria-checked="true" aria-label="Single sign-on"></span>', "Changed by Asha Sharma, 10 Dec 2026 16:02")}
+<div class="section" style="border:0"><div class="form-grid">{field("Provider name shown on the sign-in page", "City Care staff account", True)}{field("Sign-in address", "https://login.citycare.example", True, "Given by your IT team")}</div></div></section>
+<section class="card"><div class="card-head"><h2>Passwords</h2></div>
+{setting("Minimum length", "Applies to staff who sign in with a password.", '<span class="unit"><input class="input" value="12" aria-label="Minimum length"> characters</span>', "Default value")}
+{setting("Lock after failed attempts", "The account is locked until an administrator unlocks it.", '<span class="unit"><input class="input" value="5" aria-label="Lock after failed attempts"> attempts</span>', "Default value")}
+{setting("Ask for a new password every", "Staff are asked to change their password after this time.", '<span class="unit"><input class="input" value="90" aria-label="Password age"> days</span>', "Changed by Asha Sharma, 10 Dec 2026 16:02")}</section>
+<div class="savebar"><span>No unsaved changes</span><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Save</button></div>"""
+
+# 10. Licences
+lic = [("Patients and OPD", "40 of 50", "31 Mar 2027", st("s-ok", "Active")), ("Billing", "12 of 15", "31 Mar 2027", st("s-ok", "Active")),
+       ("Pharmacy", "6 of 10", "31 Mar 2027", st("s-ok", "Active")), ("Laboratory", "0 of 0", "-", st("s-off", "Not included"))]
+lic_kpis = "".join(f'<div class="card kpi"><small>{a}</small><b>{b}</b><em>{c}</em></div>' for a, b, c in
+                   [("Modules in use", "3", "of 4 available"), ("Seats used", "58", "of 75"), ("Renewal", "31 Mar 2027", "99 days left"), ("Plan", "Hospital", "Billed yearly")])
+licences_body = head("Licences", "Modules your hospital uses, seats taken and when the licence renews.",
+                     '<button class="btn btn-secondary">Contact sales</button>') + f"""
+<div class="kpis">{lic_kpis}</div>
+<section class="card"><div class="card-head"><h2>Modules</h2></div>{table(["Module", "Seats used", "Renews on", "Status"], lic)}</section>"""
+
+# 11. Audit log
+aud = [("22 Dec 2026, 14:20", "Asha Sharma", "Changed a setting", "Maximum counter discount: 5% to 10%"),
+       ("22 Dec 2026, 11:02", "Asha Sharma", "Invited a user", "Rahul Verma, Billing officer"),
+       ("21 Dec 2026, 17:45", "Neel Rao", "Edited a master value", "Blood group: renamed B+ to B positive"),
+       ("21 Dec 2026, 09:30", "Priya Nair", "Signed in", "City Care Clinic Baner"),
+       ("20 Dec 2026, 18:10", "Asha Sharma", "Deactivated a facility", "City Care Nashik")]
+audit_body = head("Audit log", "Who changed what, and when. Entries cannot be edited or deleted.",
+                  '<button class="btn btn-secondary">Export</button>') + f"""
+<section class="card"><div class="toolbar"><input class="input" placeholder="Search by person or change" aria-label="Search audit log">
+<button class="chip-filter on">Last 7 days<b>128</b></button><button class="chip-filter">Settings<b>14</b></button><button class="chip-filter">Users<b>9</b></button><button class="chip-filter">Sign-in<b>96</b></button></div>
+{table(["When", "Who", "Action", "Details"], aud)}{pager(5)}</section>"""
+
+PAGES = {
+    "01-app-shell": shell("Home", home_body, "Home", avatar=True, overlay=avatar_menu),
+    "02-administration-panel": shell("Administration", home_body, "Home", gear=True, overlay=mega),
+    "03-organisation": shell("Organisation", org_body),
+    "03b-organisation-add-facility": shell("Add facility", org_body, overlay=fac_drawer),
+    "04-users-and-roles": shell("Users and roles", users_body),
+    "04b-invite-user": shell("Invite user", users_body, overlay=invite),
+    "05-settings": shell("Settings", settings_body),
+    "06-masters-global-indicators": shell("Masters", masters_body),
+    "07-table-states-and-toasts": shell("States", states_body),
+    "08-workflows": shell("Workflows", workflows_body),
+    "09-security-and-sign-in": shell("Security and sign-in", security_body),
+    "10-licences": shell("Licences", licences_body),
+    "11-audit-log": shell("Audit log", audit_body),
+}
+
+if __name__ == "__main__":
+    for name, html in PAGES.items():
+        (HERE / f"{name}.html").write_text(html)
+    print("\n".join(PAGES))
