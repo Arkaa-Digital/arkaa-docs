@@ -282,7 +282,7 @@ detail_body = f'<div class="crumb"><a href="#">Home</a> / <a href="#">Patients</
 <div class="detail-grid">
 <section class="card"><div class="card-head"><h2>Identity and contact</h2></div><div class="kv-grid">{kv("Full name", "Imran Shaikh")}{kv("Relation", "S/O Yusuf Shaikh")}{kv("Date of birth", "14 Mar 1968")}{kv("Gender", "Male")}{kv("Primary mobile", "99XXXXXX43")}{kv("Email", "imran.s@mail.example")}{kv("Address", "14 MG Road, Camp, Pune, Maharashtra 411001")}{kv("Aadhaar", "XXXX XXXX 4321")}</div></section>
 <section class="card"><div class="card-head"><h2>Clinical flags</h2></div><div class="kv-grid one">{kv("Blood group", "A negative")}{kv("Allergies", "None recorded")}{kv("Flags", "None")}</div>
-<div class="pager">Showing full identity numbers needs the identity-view permission and is recorded in the audit log.</div></section>
+<div class="pager">Identity numbers are always shown masked; the full number is never displayed or sent to the browser.</div></section>
 </div>"""
 
 PAGES = {
