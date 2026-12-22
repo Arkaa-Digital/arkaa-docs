@@ -2,6 +2,12 @@
 
 One entry per contributor run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-23 09:23 IST session, squad:alpha
+- Stories: WEB-026, WEB-027 and WEB-028 are closed; no squad:alpha story is ready and none can be promoted (WEB-007 waits on CORE-019 and the designs in #47, WEB-025 on CORE-035, WEB-008 on CORE-017 and CORE-028, DEP-004 on WEB-007/CORE-019, OPS-002 on DEP-004). Demo stack on main re-run after a download-site 429: green (demo.sh up, demo.ps1 up, sign-in, screen APIs, browser sign-in).
+- PRs: stand-in review on arkaa-docs#46 (no blocking findings); no squad:beta pull request open to review.
+- Merged: arkaa-docs#46 (run log 2026-12-22 22:53).
+- Open questions: DEP-004 (arkaa-deploy#46) marked stuck on the Owner actions issue, waiting on CORE-019 and WEB-007. Number series, Roles, Departments, Wards, My tasks and Run monitor still render raw tables and have no approved design; they need designs before they can move to libs/ui.
+
 ## 2026-12-22 22:53 IST session, squad:alpha
 - Stories: owner merged DOC-007, so WEB-027 and WEB-028 lost hold:design and went ready; built WEB-027 (app shell, Administration panel, avatar menu) and WEB-028 in four parts (Organisation, Users, Settings, Masters), all from the DOC-007 mock-ups with design-and-built screenshots at 1440/768/390, Playwright baselines and axe checks; added catalog behaviour tests to WEB-026; promoted DEP-003 after CORE-021.
 - PRs: arkaa-web#96 (WEB-027), #97, #98, #99, #100 (WEB-028 parts 1-4, stacked); review of arkaa-platform#70 CORE-021 (no blocking findings). Squad beta findings (accessibility scans on each screen) addressed the same session.
