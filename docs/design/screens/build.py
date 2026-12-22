@@ -238,6 +238,53 @@ audit_body = head("Audit log", "Who changed what, and when. Entries cannot be ed
 <button class="chip-filter on">Last 7 days<b>128</b></button><button class="chip-filter">Settings<b>14</b></button><button class="chip-filter">Users<b>9</b></button><button class="chip-filter">Sign-in<b>96</b></button></div>
 {table(["When", "Who", "Action", "Details"], aud)}{pager(5)}</section>"""
 
+# 12. Patients (WEB-007): list, registration drawer, patient details. Field rules: data-dictionary registration-screen.csv
+def sel(label, value, req=False, hint=""):
+    return f'<div class="field"><label>{label}{" <span class=req>*</span>" if req else ""}</label><select class="input" aria-label="{label}"><option>{value}</option></select>' + (f'<div class="hint">{hint}</div>' if hint else "") + "</div>"
+
+
+def chk(label, on=False, hint=""):
+    return f'<label class="check"><input type="checkbox"{" checked" if on else ""}> <span><b>{label}</b>' + (f'<small>{hint}</small>' if hint else "") + "</span></label>"
+
+
+def flag(text):
+    return f'<span class="status s-info">{text}</span>'
+
+
+pats = [("100356", "Arjun Desai<span class=sub>arjun.d@mail.example</span>", "61 Y / M", "98XXXXXX21", "B positive", "22 Dec 2026", st("s-ok", "Active"), ""),
+        ("100340", "Sunita Pawar<span class=sub>No email</span>", "29 Y / F", "97XXXXXX08", "O positive", "21 Dec 2026", st("s-ok", "Active"), flag("Allergy")),
+        ("100322", "Imran Shaikh<span class=sub>imran.s@mail.example</span>", "58 Y / M", "99XXXXXX43", "A negative", "19 Dec 2026", st("s-ok", "Active"), ""),
+        ("100311", "Meera Joshi<span class=sub>No email</span>", "35 Y / F", "90XXXXXX17", "Not recorded", "18 Dec 2026", st("s-ok", "Active"), flag("Emergency")),
+        ("100245", "Ravi Kulkarni<span class=sub>ravi.k@mail.example</span>", "42 Y / M", "88XXXXXX65", "AB positive", "02 Dec 2026", st("s-off", "Inactive"), "")]
+pats = [r + (rowmenu(r[1].split("<")[0]),) for r in pats]
+patients_body = f'<div class="crumb"><a href="#">Home</a> / Patients</div><div class="page-head"><div><h1>Patients</h1><p>Find, register and update patients of City Care Hospital, Pune.</p></div><div class="actions"><button class="btn btn-secondary">Import</button><button class="btn btn-secondary">Export</button><button class="btn btn-primary">{ic("plus")}Register patient</button></div></div>' + f"""
+<section class="card"><div class="toolbar"><select class="input" aria-label="Search by" style="width:auto"><option>All fields</option><option>UHID</option><option>Mobile</option></select><input class="input" placeholder="Search by name, UHID or mobile" aria-label="Search patients">
+<button class="chip-filter on">All<b>1,248</b></button><button class="chip-filter">Active<b>1,201</b></button><button class="chip-filter">Inactive<b>47</b></button><button class="chip-filter">Registered: last 7 days<b>64</b></button></div>
+{table(["UHID", "Name", "Age / Sex", "Mobile", "Blood group", "Registered", "Status", "Flags", ""], pats, sorted_col=5)}{pager(5)}
+<div class="pager">Mobile numbers are shown masked. Patients marked restricted are not listed; they are found by UHID by staff with the restricted-records permission.</div></section>"""
+reg_drawer = f"""<div class="scrim"></div><aside class="drawer wide" role="dialog" aria-label="Register patient"><header><h2>Register patient</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body">
+<div class="notice" role="status">{ic("alert")}<div><b>Possible existing patient</b><small>UHID 100322, Imran Shaikh, 58 Y / M has the same mobile number. <a href="#">Open record</a> or continue to register a new patient.</small></div></div>
+<h3 class="sec">Basic identity</h3><div class="form-grid">{sel("Title", "Mr")}{field("First name", "Imran", True)}{field("Middle name", "")}{field("Last name", "Shaikh")}{field("Date of birth", "14/03/1968", hint="Fills the age automatically")}{field("Age", "58 Y 9 M 8 D", hint="Enter the date of birth or the age in years")}{sel("Gender", "Select", True, "No default: choose one")}{sel("Marital status", "Married")}{sel("Relation", "S/O")}{field("Relation name", "Yusuf Shaikh")}</div>
+<h3 class="sec">Contact and address</h3><div class="form-grid">{field("Primary mobile", "99XXXXXX43", True, "10 digits; checked for existing patients")}{field("Secondary mobile", "")}{field("Email", "")}{field("Guardian name", "")}{field("House no. and street", "14 MG Road")}{field("Area", "Camp")}{field("Village or town", "Pune")}{field("District", "Pune")}{sel("State", "Maharashtra")}{field("Pincode", "411001", hint="6 digits")}</div>
+{chk("Permanent address is the same as present address", True)}
+<h3 class="sec">Identity documents</h3><div class="form-grid">{field("Aadhaar number", "XXXX XXXX 4321", hint="Stored encrypted and shown masked")}{field("Passport number", "")}{field("PAN", "", hint="Format ABCDE1234F")}{field("ABHA number or address", "", hint="Verification arrives with the national health ID integration")}</div>
+<h3 class="sec">Demographics</h3><div class="form-grid">{sel("Blood group", "Not recorded")}{field("Nationality", "Indian")}{field("Mother tongue", "")}{field("Occupation", "")}</div>
+<h3 class="sec">Clinical flags</h3>{chk("Emergency")}{chk("Medico-legal case", hint="Makes the photo and the medico-legal document mandatory")}{chk("VIP", hint="Record is hidden from lists; visible to treating doctors only")}
+<div class="field"><label>Allergies</label><textarea class="input" rows="2" aria-label="Allergies"></textarea><div class="hint">Starts the allergy list in the clinical record</div></div>
+<h3 class="sec">Registration fee</h3><div class="form-grid">{field("Registration fee", "&#8377; 200", hint="From Settings, Billing")}{field("Discount", "&#8377; 0", hint="A discount needs a reason and a billing officer's approval")}{sel("Payment mode", "Cash")}{field("Net payable", "&#8377; 200")}</div>
+{chk("Create an OPD visit now", hint="Adds the patient to the OPD queue with a token")}
+</div>
+<footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-secondary">Save as draft</button><button class="btn btn-primary">Register patient</button></footer></aside>"""
+kv = lambda k, v: f'<div class="kv"><small>{k}</small><b>{v}</b></div>'
+detail_body = f'<div class="crumb"><a href="#">Home</a> / <a href="#">Patients</a> / Imran Shaikh</div><div class="page-head"><div><h1>Imran Shaikh</h1><p>UHID 100322 &middot; 58 Y / M &middot; Registered 19 Dec 2026 at City Care Hospital, Pune</p></div><div class="actions"><button class="btn btn-secondary">Print card</button><button class="btn btn-secondary">Edit</button><button class="btn btn-primary">{ic("plus")}New OPD visit</button></div></div>' + f"""
+<div class="tabs"><a href="#" class="on">Details</a><a href="#">Visits</a><a href="#">Documents</a><a href="#">Bills</a><a href="#">History</a></div>
+<div class="detail-grid">
+<section class="card"><div class="card-head"><h2>Identity and contact</h2></div><div class="kv-grid">{kv("Full name", "Imran Shaikh")}{kv("Relation", "S/O Yusuf Shaikh")}{kv("Date of birth", "14 Mar 1968")}{kv("Gender", "Male")}{kv("Primary mobile", "99XXXXXX43")}{kv("Email", "imran.s@mail.example")}{kv("Address", "14 MG Road, Camp, Pune, Maharashtra 411001")}{kv("Aadhaar", "XXXX XXXX 4321")}</div></section>
+<section class="card"><div class="card-head"><h2>Clinical flags</h2></div><div class="kv-grid one">{kv("Blood group", "A negative")}{kv("Allergies", "None recorded")}{kv("Flags", "None")}</div>
+<div class="pager">Showing full identity numbers needs the identity-view permission and is recorded in the audit log.</div></section>
+</div>"""
+
 PAGES = {
     "01-app-shell": shell("Home", home_body, "Home", avatar=True, overlay=avatar_menu),
     "02-administration-panel": shell("Administration", home_body, "Home", gear=True, overlay=mega),
@@ -252,6 +299,9 @@ PAGES = {
     "09-security-and-sign-in": shell("Security and sign-in", security_body),
     "10-licences": shell("Licences", licences_body),
     "11-audit-log": shell("Audit log", audit_body),
+    "12-patients": shell("Patients", patients_body, "Patients"),
+    "12b-register-patient": shell("Register patient", patients_body, "Patients", overlay=reg_drawer),
+    "12c-patient-details": shell("Patient details", detail_body, "Patients"),
 }
 
 if __name__ == "__main__":

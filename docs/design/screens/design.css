@@ -163,6 +163,22 @@ main { flex: 1; min-width: 0; padding: 20px 24px 96px; }
 .skeleton { height: 14px; border-radius: 4px; background: linear-gradient(90deg, #f1ebe3, #f8f3ec, #f1ebe3); }
 .states-grid { display: grid; gap: 16px; }
 
+/* Patients (WEB-007): wide drawer, form sections, checkboxes, notices, key-value details */
+.drawer.wide { width: min(720px, 100vw); }
+.drawer .sec { margin: 6px 0 0; font-size: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.check input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent); }
+.check small { display: block; color: var(--text-muted); font-size: 12px; }
+textarea.input { height: auto; padding: 8px 10px; width: 100%; resize: vertical; }
+.notice { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--radius); background: var(--accent-soft); border-left: 4px solid var(--accent); }
+.notice svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--accent-text); stroke-width: 2; }
+.notice small { display: block; color: var(--text); margin-top: 2px; }
+.detail-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; align-items: start; }
+.kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; padding: 16px; }
+.kv-grid.one { grid-template-columns: 1fr; }
+.kv small { display: block; color: var(--text-muted); font-size: 12px; }
+.kv b { font-weight: 500; }
+
 /* Tablet */
 @media (max-width: 1100px) {
   .nav { width: 64px; }
@@ -173,6 +189,7 @@ main { flex: 1; min-width: 0; padding: 20px 24px 96px; }
   .online span, .facility .fname { display: none; }
   .mega { grid-template-columns: repeat(2, 1fr); }
   .split { grid-template-columns: 200px 1fr; }
+  .detail-grid { grid-template-columns: 1fr; }
 }
 /* Phone */
 @media (max-width: 640px) {
@@ -189,4 +206,5 @@ main { flex: 1; min-width: 0; padding: 20px 24px 96px; }
   .page-head .actions { margin-left: 0; width: 100%; }
   .mega { grid-template-columns: 1fr; right: 8px; max-height: calc(100vh - 70px); overflow: auto; }
   .hide-sm { display: none; }
+  .kv-grid { grid-template-columns: 1fr; }
 }

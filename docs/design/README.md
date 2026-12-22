@@ -18,5 +18,6 @@ Static mock-ups of the app shell and the Administration screens, using the appro
 | Security and sign-in | `09-security-and-sign-in` |
 | Licences | `10-licences` |
 | Audit log | `11-audit-log` |
+| Patients list, Register patient drawer, Patient details (WEB-007; fields from `docs/data-dictionary/csv/registration-screen.csv`) | `12-patients`, `12b-register-patient` (full height: `12b-register-patient-1440-full.png`), `12c-patient-details` |
 
 Each group in the Administration panel (`02`) links to its page.
