@@ -16,3 +16,4 @@ Known gap: three guide sections reference media/imageN.png files that were not e
 
 Next: Merged so far: DOC-001/002, OPS-001, WEB-001, WEB-002, DEP-001, CORE-001/002/003. In review: WEB-004 (arkaa-web #12-#15), CORE-004/005/012/013, DEP-002, TPL-001. Ready: WEB-003. OPS-002 waits on DEP-004 and CORE-018.
 - DEP-015: docs/plan/local-demo.md lists only Docker Desktop and Git, the clone layout, demo.ps1 / demo.sh commands, first-run time and a "What you can demo" table.
+- DOC-007: screen designs for approval in docs/design (app shell, Administration panel, Organisation, Users and roles, Settings, Masters, table states).
