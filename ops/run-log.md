@@ -2,6 +2,12 @@
 
 One entry per contributor run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-13 08:53 IST session, squad:alpha
+- Stories: no squad:alpha story is ready and none can be promoted (WEB-025 waits on CORE-035, WEB-008 on CORE-017 and CORE-028, WEB-007 on CORE-019, DEP-003 on CORE-021, DEP-004 on DEP-003). DEP-015 follow-up built: `up` and `make demo` retry the image build up to three times when a download site answers 429.
+- PRs: arkaa-deploy#42 (build retry in demo.sh and demo.ps1, `make demo` calls `demo.sh up`, 3 new tests; all checks green, PowerShell tests included). Squad alpha cross-squad review on arkaa-platform#69 CORE-018 head d680df0 (no blocking findings). Stand-in review on arkaa-docs#41.
+- Merged: arkaa-docs#41 by this run. arkaa-deploy#42 waits for the squad beta review (stand-in allowed from a later session).
+- Open questions: the owner answered the CORE-019 visibility question ("Agree") and the roles screen question ("keep in-memory for Phase 0", WEB-005 closed); Owner actions now lists only the CORE-019 pull request approval.
+
 ## 2026-12-13 03:53 IST session, squad:alpha
 - Stories: none built; no squad:alpha story is ready and none can be promoted (WEB-025 waits on CORE-035, WEB-008 on CORE-017 and CORE-028, WEB-007 on CORE-019, DEP-003 on CORE-021, DEP-004 on DEP-003, OPS-002 on DEP-004).
 - PRs: checked arkaa-docs#39 (conventions and ops checks pass; unlock steps match the realm and `.env.example`), stand-in review on arkaa-docs#40. arkaa-platform#69 (CORE-018) is a draft with no new commits since its squad alpha review.
