@@ -131,7 +131,7 @@ Discount limits per role are settings, not code: `bill.discount_limit_percent` (
 | tax_category_code | varchar | 30 | Y | Active tax category | `EXEMPT_HEALTHCARE` | Billing manager | - |
 | revenue_head | varchar | 30 | Y | Global Indicator `REVENUE_HEAD` | `CONSULTATION` | Configuration (CORE-010) | - |
 | allow_manual | boolean | - | Y | - | true | Billing manager | Event-only services set false |
-| allow_qty | boolean | - | Y | - | false | Billing manager | - |
+| allow_quantity | boolean | - | Y | - | false | Billing manager | - |
 | status | varchar | 8 | Y | `ACTIVE`, `INACTIVE` | `ACTIVE` | Billing manager | - |
 
 ### 4.3 Tariff rate (`bill_tariff` per facility and payer class; `bill_tariff_rate`, screen BILL-S09)
@@ -154,7 +154,7 @@ Discount limits per role are settings, not code: `bill.discount_limit_percent` (
 | encounter_id, source_type, source_ref | uuid, varchar(20), varchar(60) | - | source Y | `source_type`: `REGISTRATION`, `OPD_VISIT`, `MANUAL`, `PHARMACY`; unique (source_type, source_ref, service_code) for events | - | Event or cashier | - |
 | service_code | varchar | 30 | Y | Active service | - | Event mapping or cashier | - |
 | service_date | date | - | Y | Not in future | Event date | Event | DD-MM-YYYY |
-| quantity | numeric(9,3) | - | Y | > 0; 1 unless `allow_qty` | 1 | Cashier | - |
+| quantity | numeric(9,3) | - | Y | > 0; 1 unless `allow_quantity` | 1 | Cashier | - |
 | unit_price | numeric(19,4) | - | Y | >= 0 | Tariff on service date | Tariff | INR |
 | zero_reason | varchar | 20 | Y if price 0 | `FREE_FOLLOW_UP`, `PRICE_MISSING`, `WAIVED` | - | Service | - |
 | status | varchar | 14 | Y | `PENDING`, `PRICE_MISSING`, `INVOICED`, `CANCELLED` | `PENDING` | Service | - |
@@ -190,10 +190,10 @@ Discount limits per role are settings, not code: `bill.discount_limit_percent` (
 | description | varchar | 200 | Y | - | Service name (+ doctor name for consultation; medicine, batch and expiry for pharmacy) | Service | - |
 | sac_hsn_code | varchar | 8 | Y | As 4.2 | From service or medicine | Master | Printed per line |
 | quantity, unit, unit_price | numeric(9,3), varchar(10), numeric(19,4) | - | Y | > 0 | - | Charge | Unit e.g. `NOS`, `TAB` (UQC) |
-| discount_amount | numeric(19,4) | - | Y | 0 <= discount <= qty x price | 0 | Cashier | Discount shown on invoice reduces taxable value |
+| discount_amount | numeric(19,4) | - | Y | 0 <= discount <= quantity x unit_price | 0 | Cashier | Discount shown on invoice reduces taxable value |
 | discount_reason_code | varchar | 20 | Y if discount | Global Indicator `DISCOUNT_REASON` (`STAFF`, `SENIOR_CITIZEN`, `MANAGEMENT`, `HARDSHIP`, `OTHER`) | - | Cashier | - |
 | tax_category_code, treatment, gst_rate | varchar(30), varchar(10), numeric(5,2) | - | Y | Copied at finalise, never re-read | Tax category on service date | Master | - |
-| taxable_amount | numeric(19,4) | - | Y | qty x price - discount (or back-calculated when price includes tax) | Computed | Service | - |
+| taxable_amount | numeric(19,4) | - | Y | quantity x unit_price - discount (or back-calculated when price includes tax) | Computed | Service | - |
 | cgst_rate, cgst_amount, sgst_rate, sgst_amount, igst_rate, igst_amount | numeric(5,2) / numeric(19,4) | - | Y | Intra-state: CGST = SGST = rate/2, IGST 0; inter-state: IGST = rate | Computed | Service | CGST/SGST/IGST split |
 | line_total | numeric(19,4) | - | Y | taxable + taxes | Computed | Service | - |
 | batch_no, expiry_date | varchar(30), date | - | Y for pharmacy lines | - | From dispensation | Pharmacy | Expiry printed MM/YYYY |
@@ -305,7 +305,7 @@ Layout follows the approved theme and component kit (WEB-024, WEB-026), the app 
   - Patient (CORE-019) and practitioner (CORE-018, PRC-101): names for print through their `-api` clients.
   - Document (CORE-014): templates of 4.10, rendering and QR verification; amount-in-words helper in the shared kernel (Indian system).
   - Audit (CORE-012): every money operation and reprint audited (BR-BILL-09).
-- **New tables (migration folder `db/migration/billing_service/`)**: `bill_tax_category`, `bill_service`, `bill_tariff`, `bill_tariff_rate`, `bill_charge`, `bill_invoice`, `bill_invoice_line`, `bill_receipt`, `bill_receipt_payment`, `bill_credit_note`, `bill_credit_note_line`, `bill_refund`, `bill_discount_request`, `bill_cashier_session`, plus `outbox_event` and `inbox_event` from the template. Every business table carries `id uuid v7`, `tenant_id`, `facility_id`, audit columns, `version`, soft delete for masters only (money rows are never deleted), and RLS policy `rls_<table>__tenant_isolation`. Money columns `numeric(19,4)`; rates `numeric(5,2)`. Constraints: unique (tenant_id, supplier_gstin, financial_year, document_type, invoice_no); unique (tenant_id, source_type, source_ref, service_code) on charges from events; check `net_amount = taxable_amount + cgst_amount + sgst_amount + igst_amount + round_off`. A trigger refuses updates to finalised invoices and lines except status, paid amount and cancellation fields. Indexes: `(tenant_id, facility_id, patient_id, status)` on charges for the desk, `(tenant_id, facility_id, invoice_date)` for day-end and the register.
+- **New tables (migration folder `db/migration/billing_service/`)**: `bill_tax_category`, `bill_service`, `bill_tariff`, `bill_tariff_rate`, `bill_charge`, `bill_invoice`, `bill_invoice_line`, `bill_receipt`, `bill_receipt_payment`, `bill_credit_note`, `bill_credit_note_line`, `bill_refund`, `bill_discount_request`, `bill_cashier_session`, plus `outbox_event` and `inbox_event` from the template. Every business table carries `id uuid v7`, `tenant_id`, `facility_id`, the audit columns (`created_at`, `created_by`, `updated_at`, `updated_by`), the soft-delete columns `deleted_at timestamptz NULL` and `deleted_by uuid NULL` with `CONSTRAINT ck_<table>__deleted_consistency CHECK ((deleted_at IS NULL) = (deleted_by IS NULL))` (database standard 03 §4), `version`, and RLS policy `rls_<table>__tenant_isolation`; per-tenant unique keys are partial indexes `WHERE deleted_at IS NULL`. Soft delete is used only on masters (tax categories, services, tariffs). Financial records (`bill_charge`, `bill_invoice`, `bill_invoice_line`, `bill_receipt`, `bill_receipt_payment`, `bill_credit_note`, `bill_credit_note_line`, `bill_refund`, `bill_discount_request`, `bill_cashier_session`) carry the same columns but are never deleted: a trigger refuses `DELETE` and any update that sets `deleted_at` on them, so the columns stay null; corrections are made by cancellation, credit note or refund. Money columns `numeric(19,4)`; rates `numeric(5,2)`. Constraints: unique (tenant_id, supplier_gstin, financial_year, document_type, invoice_no); unique (tenant_id, source_type, source_ref, service_code) on charges from events; check `net_amount = taxable_amount + cgst_amount + sgst_amount + igst_amount + round_off`. A trigger refuses updates to finalised invoices and lines except status, paid amount and cancellation fields. Indexes: `(tenant_id, facility_id, patient_id, status)` on charges for the desk, `(tenant_id, facility_id, invoice_date)` for day-end and the register.
 - **API (contract first in `arkaa-billing/contracts/openapi.yaml`, `/api/v1/<resource>`; every write takes `Idempotency-Key`, every update `If-Match`)**
   - Masters: `GET|POST /api/v1/tax-categories`, `POST /api/v1/tax-categories/{code}/versions`; `GET|POST /api/v1/billing-services`, `PUT /api/v1/billing-services/{code}`, `POST /api/v1/billing-services/imports`; `GET /api/v1/tariffs?facilityId&date`, `PUT /api/v1/tariffs/{tariffId}/rates`, `POST /api/v1/tariffs/{tariffId}/revisions` `{percent, effectiveFrom, serviceCodes?}`; `GET /api/v1/prices?facilityId&serviceCode&practitionerId&date`.
   - Charges: `GET /api/v1/charges?patientId&facilityId&status`, `POST /api/v1/charges` (manual), `DELETE /api/v1/charges/{id}` (manual, pending only); `GET /api/v1/billing-queue?facilityId` (patients waiting to pay).
