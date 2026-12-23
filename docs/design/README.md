@@ -16,6 +16,9 @@ Static mock-ups of the app shell and the Administration screens, using the appro
 | Masters: Global Indicators | `06-masters-global-indicators` |
 | Empty, loading and error states, toasts | `07-table-states-and-toasts` |
 | Workflows | `08-workflows` |
+| Workflow editor (text view, test with sample data), Publish confirmation | `08b-workflow-editor`, `08c-workflow-publish` |
+| Workflow runs, Run detail (retry, skip, cancel; personal details hidden) | `08d-workflow-runs`, `08e-workflow-run-detail` |
+| My tasks, Approve task drawer | `08f-my-tasks`, `08g-my-tasks-approve` |
 | Security and sign-in | `09-security-and-sign-in` |
 | Licences | `10-licences` |
 | Audit log | `11-audit-log` |
