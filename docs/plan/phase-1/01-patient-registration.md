@@ -153,8 +153,8 @@ Layout follows the approved registration design (Registration Screen sheet, PAT-
 - **Services touched:** patient (`arkaa-platform/services/patient`, schema `patient_service`, from CORE-019), document (CORE-014, render and verification), file (photo), configuration (number series; template choice setting `pat.card.template_code`), organisation (facility name, logo). Web: `arkaa-web` patient feature plug-in from WEB-007, plus the banner in `shared/ui`.
 - **New tables / migrations:** `patient_service.patient_printed_document` (id uuid v7, tenant_id, facility_id, patient_id, document_type, document_id (from document service), reprint_no int, reason_code, reason_text, audit columns, version, RLS policy `rls_patient_printed_document__tenant_isolation`). Migration `V<yyyyMMddHHmm>__create_patient_printed_document.sql`. No change to CORE-019 tables. Default templates `PATIENT_CARD` and `PATIENT_REG_SLIP` seeded for the platform tenant through the document service template seed.
 - **API (contract first, `contracts/openapi.yaml`):**
-  - `POST /api/patient/v1/patients/{id}/documents` body `{documentType, reasonCode?, reasonText?}` with `Idempotency-Key`; returns `201 {documentId, downloadUrl, reprintNo}`; download URL from the file service (60 s).
-  - `GET /api/patient/v1/patients/{id}/documents?cursor=` lists printed documents.
+  - `POST /api/v1/patients/{id}/documents` body `{documentType, reasonCode?, reasonText?}` with `Idempotency-Key`; returns `201 {documentId, downloadUrl, reprintNo}`; download URL from the file service (60 s).
+  - `GET /api/v1/patients/{id}/documents?cursor=` lists printed documents.
   - Patient list search type `ABHA_NUMBER` added to the CORE-019 list endpoint (additive, non-breaking).
 - **Events:** consumes none new. Publishes `pat.patient.document-issued.v1` `{patientId, documentType, reprintNo}` for audit and reporting.
 - **Reuse:** UHID from CORE-011; QR verification, rendering and storage from CORE-014 and CORE-013; flags, masking and search hash from CORE-019. No new service.
