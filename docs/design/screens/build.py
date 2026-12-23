@@ -238,6 +238,79 @@ audit_body = head("Audit log", "Who changed what, and when. Entries cannot be ed
 <button class="chip-filter on">Last 7 days<b>128</b></button><button class="chip-filter">Settings<b>14</b></button><button class="chip-filter">Users<b>9</b></button><button class="chip-filter">Sign-in<b>96</b></button></div>
 {table(["When", "Who", "Action", "Details"], aud)}{pager(5)}</section>"""
 
+
+# 8b-8e. Workflows: editor, runs, run detail, my tasks (WEB-008: HUB-S02, HUB-S03, HUB-S04)
+yaml_src = """<span class=k>name:</span> Bill discount approval
+<span class=k>area:</span> Billing
+<span class=k>trigger:</span> Discount requested at the counter
+<span class=k>steps:</span>
+  - <span class=k>name:</span> Check amount
+    <span class=k>when:</span> discount_percent &gt; 10
+  - <span class=k>name:</span> Billing officer approves
+    <span class=k>task:</span> approval
+    <span class=k>assign_to_role:</span> Billing officer
+    <span class=k>due_in:</span> 30m
+  - <span class=k>name:</span> Apply discount to the bill
+    <span class=k>on_reject:</span> Tell the counter"""
+lines = yaml_src.split("\n")
+code = "".join(f'<span class=ln>{n}</span>{l}\n' for n, l in enumerate(lines, 1))
+vsteps = "".join(f'<li><span class="num">{n}</span><div><b>{t}</b><small>{d}</small></div></li>' for n, (t, d) in enumerate(
+    [("Discount requested at the counter", "Starts the workflow"), ("Check amount", "Continues only when the discount is above 10%"),
+     ("Billing officer approves", "Approval task, due in 30 minutes"), ("Apply discount to the bill", "If rejected, the counter is told")], 1))
+editor_body = f"""<div class="crumb"><a href="#">Administration</a> / <a href="#">Workflows</a> / Bill discount approval</div>
+<div class="page-head"><div><h1>Bill discount approval</h1><p>Version 3 is live. You are editing a draft of version 4; nothing changes until you publish.</p></div>
+<div class="actions"><button class="btn btn-secondary">Test with sample data</button><button class="btn btn-primary">Publish version 4</button></div></div>
+<div class="tabs"><a href="#">Steps</a><a href="#" class="on">Text</a><a href="#">Versions</a></div>
+<div class="wf-edit"><section class="card"><div class="card-head"><h2>Workflow text</h2><span class="spacer"></span>{st("s-ok", "No problems found")}</div>
+<pre class="code" aria-label="Workflow text">{code}</pre></section>
+<aside class="wf-side"><section class="card"><div class="card-head"><h2>Steps</h2></div><ol class="wf-steps">{vsteps}</ol></section>
+<section class="card"><div class="card-head"><h2>Test result</h2></div><div class="section" style="border:0">
+<p class="wf-note">Sample: discount of 15% on a bill of &#8377; 4,200. Nothing was saved and no one was notified.</p>
+<ol class="wf-steps done"><li><span class="num">{ic("check")}</span><div><b>Check amount</b><small>Continued: 15% is above 10%</small></div></li>
+<li><span class="num">{ic("check")}</span><div><b>Billing officer approves</b><small>Would be assigned to Billing officer, due 10:42</small></div></li>
+<li><span class="num">3</span><div><b>Apply discount to the bill</b><small>Waits for the approval</small></div></li></ol></div></section></aside></div>
+<div class="savebar"><span>Draft saved 10:11</span><button class="btn btn-secondary">Discard draft</button><button class="btn btn-primary">Publish version 4</button></div>"""
+
+publish_confirm = f"""<div class="scrim"></div><div class="wf-confirm" role="dialog" aria-label="Publish version 4"><h2>Publish version 4?</h2>
+<p>New runs use version 4 from now on. The 2 runs in progress finish on version 3. You can roll back to version 3 at any time.</p>
+<div class="field" style="margin-top:14px"><label>What changed <span class=req>*</span></label><input class="input" value="Approval needed above 10% instead of 5%"></div>
+<div class="row"><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Publish</button></div></div>"""
+
+runs = [("Bill discount approval", "Bill 2041, Imran Shaikh", "Billing officer approves", "Today, 10:12", st("s-wait", "Waiting")),
+        ("Patient registration approval", "UHID 100356, Arjun Desai", "Check duplicates", "Today, 10:05", st("s-err", "Failed")),
+        ("Admission to bed allocation", "Meera Joshi", "Assign bed", "Today, 09:58", st("s-info", "Running")),
+        ("Bill discount approval", "Bill 2038, Ravi Kulkarni", "Finished", "Today, 09:31", st("s-ok", "Completed")),
+        ("Patient registration approval", "UHID 100340, Sunita Pawar", "Finished", "Today, 09:12", st("s-ok", "Completed"))]
+runs = [r + (rowmenu(r[0]),) for r in runs]
+runs_body = head("Workflows", "Approval and care pathways the system follows, and how each run went.",
+                 f'<button class="btn btn-primary">{ic("plus")}New workflow</button>') + f"""
+<div class="tabs"><a href="#">Library</a><a href="#" class="on">Runs</a></div>
+<section class="card"><div class="toolbar"><input class="input" placeholder="Search by workflow, patient or bill" aria-label="Search runs">
+<button class="chip-filter on">Today<b>27</b></button><button class="chip-filter">Running<b>3</b></button><button class="chip-filter">Waiting<b>2</b></button><button class="chip-filter">Failed<b>1</b></button></div>
+{table(["Workflow", "For", "Current step", "Started", "Status", ""], runs)}{pager(5)}</section>"""
+
+hist = [("10:05:02", "Registration received", st("s-ok", "Done"), "System"),
+        ("10:05:03", "Check duplicates", st("s-err", "Failed"), "System"),
+        ("10:05:33", "Check duplicates, attempt 2", st("s-err", "Failed"), "System")]
+run_body = f"""<div class="crumb"><a href="#">Administration</a> / <a href="#">Workflows</a> / <a href="#">Runs</a> / Arjun Desai</div>
+<div class="page-head"><div><h1>Patient registration approval</h1><p>For UHID 100356, Arjun Desai &middot; started today, 10:05 &middot; version 2</p></div>
+<div class="actions"><button class="btn btn-secondary">Cancel run</button><button class="btn btn-secondary">Skip step</button><button class="btn btn-primary">Retry step</button></div></div>
+<div class="state error wf-fail" role="alert"><span class="ic">{ic("alert")}</span><div><b>Stopped at "Check duplicates"</b>The patient service did not answer after 2 attempts. Retry when it is back, or skip the step to continue without the duplicate check.</div></div>
+<section class="card" style="margin-bottom:16px"><div class="card-head"><h2>Step history</h2></div>{table(["Time", "Step", "Result", "By"], hist, sorted_col=-1)}</section>
+<section class="card"><div class="card-head"><h2>Data received</h2><span class="spacer"></span><small class="muted">Personal details are hidden</small></div>
+<dl class="wf-facts wf-data"><dt>Patient</dt><dd>A**** D****</dd><dt>Mobile</dt><dd>******4410</dd><dt>Facility</dt><dd>City Care Hospital</dd><dt>Registered by</dt><dd>Priya Nair</dd></dl></section>"""
+
+tasks = [("Approve discount of 15%<span class=sub>Bill 2041, Imran Shaikh &middot; &#8377; 4,200</span>", "Bill discount approval", "Billing officer", "In 18 min", st("s-wait", "Open")),
+         ("Approve registration<span class=sub>UHID 100357, Lata More</span>", "Patient registration approval", "Front desk lead", "Overdue 5 min", st("s-err", "Overdue")),
+         ("Sign discharge summary<span class=sub>Meera Joshi, Ward 2</span>", "Discharge summary sign-off", "Assigned to you", "Today, 17:00", st("s-wait", "Open"))]
+tasks_body = head(None, "Approvals and steps waiting for you or your role.").replace("Good morning, Dr Asha", "My tasks") + f"""
+<section class="card"><div class="toolbar"><button class="chip-filter on">Open<b>3</b></button><button class="chip-filter">Overdue<b>1</b></button><button class="chip-filter">Done today<b>7</b></button></div>
+{table(["Task", "Workflow", "For", "Due", "Status"], tasks)}{pager(3)}</section>"""
+task_drawer = f"""<div class="scrim"></div><aside class="drawer" role="dialog" aria-label="Approve discount"><header><h2>Approve discount of 15%</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body"><dl class="wf-facts"><dt>Bill</dt><dd>2041, Imran Shaikh</dd><dt>Amount</dt><dd>&#8377; 4,200</dd><dt>Discount</dt><dd>15% (&#8377; 630)</dd><dt>Asked by</dt><dd>Priya Nair, front desk</dd><dt>Due</dt><dd>In 18 min</dd></dl>
+{field("Comment", "", hint="Required when you reject")}</div>
+<footer><button class="btn btn-reject">Reject</button><button class="btn btn-primary">Approve</button></footer></aside>"""
+
 PAGES = {
     "01-app-shell": shell("Home", home_body, "Home", avatar=True, overlay=avatar_menu),
     "02-administration-panel": shell("Administration", home_body, "Home", gear=True, overlay=mega),
@@ -249,6 +322,12 @@ PAGES = {
     "06-masters-global-indicators": shell("Masters", masters_body),
     "07-table-states-and-toasts": shell("States", states_body),
     "08-workflows": shell("Workflows", workflows_body),
+    "08b-workflow-editor": shell("Workflow editor", editor_body),
+    "08c-workflow-publish": shell("Publish workflow", editor_body, overlay=publish_confirm),
+    "08d-workflow-runs": shell("Workflow runs", runs_body),
+    "08e-workflow-run-detail": shell("Workflow run", run_body),
+    "08f-my-tasks": shell("My tasks", tasks_body),
+    "08g-my-tasks-approve": shell("Approve task", tasks_body, overlay=task_drawer),
     "09-security-and-sign-in": shell("Security and sign-in", security_body),
     "10-licences": shell("Licences", licences_body),
     "11-audit-log": shell("Audit log", audit_body),
