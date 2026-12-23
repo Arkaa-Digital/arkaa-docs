@@ -374,6 +374,40 @@ detail_body = f'<div class="crumb"><a href="#">Home</a> / <a href="#">Patients</
 <div class="pager">Identity numbers are always shown masked; the full number is never displayed or sent to the browser.</div></section>
 </div>"""
 
+# 12d. Patient import (PAT-S07): template, upload, validation report. Conservative rules (owner-delegated):
+# tenant admin only, selected facility only, nothing imported until the report is reviewed, rows with errors and
+# possible duplicates are never imported, no visit or bill is created, restricted records are never revealed.
+step = lambda n, label, state: f'<li class="{state}"><span>{ic("check") if state == "done" else n}</span>{label}</li>'
+imp_errors = [("14", "Primary mobile", "9 digits; must be 10 digits"), ("37", "Gender", "Missing; choose Male, Female or Other"),
+              ("52", "Date of birth", "31/02/1979 is not a date"), ("88", "Pincode", "4110 must be 6 digits"),
+              ("103", "Primary mobile", "Matches an existing patient; not imported")]
+import_drawer = f"""<div class="scrim"></div><aside class="drawer wide imp" role="dialog" aria-label="Import patients"><header><h2>Import patients</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body">
+<ol class="steps" aria-label="Import steps">{step(1, "Template", "done")}{step(2, "Upload", "done")}{step(3, "Review", "on")}{step(4, "Import", "")}</ol>
+<div class="file-row">{ic("list")}<div><b>legacy-patients-dec.csv</b><small>1,200 rows &middot; 412 KB &middot; for City Care Hospital, Pune</small></div><button class="btn btn-quiet">Replace file</button></div>
+<div class="tiles">{"".join(f'<div class="tile {c}"><small>{l}</small><b>{v}</b></div>' for l, v, c in [("Ready to import", "1,180", "ok"), ("Errors", "14", "err"), ("Possible duplicates", "6", "wait")])}</div>
+<div class="notice" role="status">{ic("alert")}<div><b>Only the 1,180 ready rows are imported</b><small>Rows with errors and possible duplicates are left out. Fix them in the file and import it again; duplicates are checked again each time.</small></div></div>
+<h3 class="sec">Rows not imported</h3>
+{table(["Row", "Field", "Problem"], imp_errors, sorted_col=0)}
+<div class="hint">The report shows row numbers and fields only, never values from existing patient records. Identity numbers (Aadhaar, passport, PAN) are not imported from files.</div>
+{chk("I checked the report and want to import 1,180 patients to City Care Hospital, Pune", True)}
+<div class="hint">No OPD visit, bill or registration fee is created for imported patients. Every import is recorded in the audit log with the file name and row counts.</div>
+</div>
+<footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-secondary">Download report</button><button class="btn btn-primary">Import 1,180 patients</button></footer></aside>"""
+
+# 12e. Patient selector (PAT-S09): shared lookup used by OPD, billing and pharmacy. Restricted records are not
+# listed (found by exact UHID with the restricted-records permission); mobile numbers masked; dues shown only to
+# users with the billing view permission.
+picks = [(f'<label class="radio"><input type="radio" name="p" checked aria-label="Select Imran Shaikh"></label>', "100322", "Imran Shaikh<span class=sub>S/O Yusuf Shaikh</span>", "58 Y / M", "99XXXXXX43", "19 Dec 2026", "3", "&#8377; 450"),
+         (f'<label class="radio"><input type="radio" name="p" aria-label="Select Imran Shaikh"></label>', "100198", "Imran Shaikh<span class=sub>S/O Abdul Shaikh</span>", "24 Y / M", "99XXXXXX43", "02 Nov 2026", "1", "None"),
+         (f'<label class="radio"><input type="radio" name="p" aria-label="Select Iqra Shaikh"></label>', "100087", "Iqra Shaikh<span class=sub>D/O Imran Shaikh</span>", "9 Y / F", "99XXXXXX43", "14 Oct 2026", "5", "None")]
+selector = f"""<div class="scrim top"></div><div class="picker" role="dialog" aria-modal="true" aria-labelledby="pk-t"><header><h2 id="pk-t">Select patient</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="toolbar"><select class="input" aria-label="Search by" style="width:auto"><option>All fields</option><option>UHID</option><option>Mobile</option><option>Name</option></select><input class="input" value="Shaikh" aria-label="Search patients" placeholder="Search by mobile, UHID or name"></div>
+<p class="picker-meta">3 patients match "Shaikh" at City Care Hospital, Pune. Type the full mobile number or UHID to narrow the list.</p>
+{table(["", "UHID", "Name", "Age / Sex", "Mobile", "Last visit", "Visits", "Dues"], picks, sorted_col=5)}
+<p class="picker-meta">Restricted patients are not listed; staff with the restricted-records permission find them by the full UHID. Dues are shown only to staff who can view bills.</p>
+<footer><button class="btn btn-quiet">{ic("plus")}Register new patient</button><span class="spacer"></span><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Select Imran Shaikh</button></footer></div>"""
+
 PAGES = {
     "01-app-shell": shell("Home", home_body, "Home", avatar=True, overlay=avatar_menu),
     "02-administration-panel": shell("Administration", home_body, "Home", gear=True, overlay=mega),
@@ -399,6 +433,8 @@ PAGES = {
     "12-patients": shell("Patients", patients_body, "Patients"),
     "12b-register-patient": shell("Register patient", patients_body, "Patients", overlay=reg_drawer),
     "12c-patient-details": shell("Patient details", detail_body, "Patients"),
+    "12d-patient-import": shell("Import patients", patients_body, "Patients", overlay=import_drawer),
+    "12e-patient-selector": shell("Select patient", home_body, "Home", overlay=selector),
 }
 
 if __name__ == "__main__":
