@@ -153,6 +153,22 @@ invite = f"""<div class="scrim"></div><aside class="drawer" role="dialog" aria-l
 <div class="body">{field("Full name", "", True)}{field("Work email", "", True, "An invitation link is sent to this address")}{field("Role", "Front desk", True)}{field("Facilities", "City Care Hospital")}</div>
 <footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Send invitation</button></footer></aside>"""
 
+# 4c/4d. User account actions (WEB-025): unlock, password reset link, disable with confirmation
+def acct(label, desc, button):
+    return f'<div class="setting"><div><b>{label}</b><p>{desc}</p></div>{button}</div>'
+account = f"""<div class="scrim"></div><aside class="drawer" role="dialog" aria-label="Kavya Iyer"><header><h2>Kavya Iyer</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body"><dl class="acct-facts"><dt>Work email</dt><dd>kavya.iyer@citycare.example</dd><dt>Role</dt><dd>Consultant</dd><dt>Facility</dt><dd>City Care Nashik</dd><dt>Status</dt><dd>{st("s-off", "Locked")}</dd></dl>
+<div class="acct-note" role="note">{ic("lock")}<span>Locked after 5 failed sign-in attempts on 12 Dec 2026, 18:40.</span></div>
+<h3 class="acct-head">Account</h3>
+{acct("Unlock", "Kavya can sign in again with her current password.", '<button class="btn btn-secondary">Unlock</button>')}
+{acct("Send password reset", "Emails a link to her work email. No password is shown or sent from this screen.", '<button class="btn btn-secondary">Send reset link</button>')}
+{acct("Disable", "Stops every way of signing in. Her records and history are kept.", '<button class="btn btn-danger-quiet">Disable user</button>')}
+<p class="acct-foot">Password actions apply to staff who sign in with a password. Every action is recorded in the audit log.</p></div>
+<footer><button class="btn btn-secondary">Close</button></footer></aside>"""
+disable = account + f"""<div class="scrim top"></div><div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="dis-t" aria-describedby="dis-d"><h2 id="dis-t">Disable Kavya Iyer?</h2>
+<p id="dis-d">She can no longer sign in. Her records and history are kept, and you can enable her again later.</p>
+<div class="row"><button class="btn btn-secondary">Cancel</button><button class="btn btn-danger">Disable user</button></div></div>"""
+
 # 5. Settings
 mods = [("Billing", "Invoices, discounts, rounding", True), ("Numbering", "Patient, bill and receipt numbers", False), ("Patients", "Registration rules and duplicates", False), ("Session", "Sign-in timeout and devices", False)]
 modlist = '<nav class="card list" aria-label="Setting groups">' + "".join(f'<a href="#" class="{"on" if on else ""}">{n}<small>{d}</small></a>' for n, d, on in mods) + "</nav>"
@@ -292,6 +308,8 @@ PAGES = {
     "03b-organisation-add-facility": shell("Add facility", org_body, overlay=fac_drawer),
     "04-users-and-roles": shell("Users and roles", users_body),
     "04b-invite-user": shell("Invite user", users_body, overlay=invite),
+    "04c-user-account-actions": shell("User account", users_body, overlay=account),
+    "04d-disable-user": shell("Disable user", users_body, overlay=disable),
     "05-settings": shell("Settings", settings_body),
     "06-masters-global-indicators": shell("Masters", masters_body),
     "07-table-states-and-toasts": shell("States", states_body),
