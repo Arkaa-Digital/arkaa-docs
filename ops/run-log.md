@@ -2,6 +2,12 @@
 
 One entry per contributor run, 5 lines: date + role as the heading, then Stories, PRs, Result, Open questions. Added through a PR, never a push to main.
 
+## 2026-12-23 08:53 IST session, squad:alpha
+- Stories: no squad:alpha story is ready and none can be promoted (WEB-007 waits on CORE-019 and the designs in arkaa-docs#47, WEB-025 on CORE-035 and #49, WEB-008 on CORE-017, CORE-028 and #50, OPS-002 on DEP-004 and CORE-018). DEP-004 set to status:blocked after arkaa-deploy#46 merged (open for the register patient step).
+- PRs: none built; no squad:beta pull request open to review; arkaa-docs#50 waits for its squad beta review (opened 02:40 UTC).
+- Merged: none by this run. arkaa-deploy#46 (DEP-004 smoke) merged by the owner at 03:23 UTC; Demo stack, Integration and all other checks on the new main are green.
+- Open questions: unchanged; owner approval of arkaa-docs#47, #49 and #50, and squad beta pull requests for CORE-017, CORE-019, CORE-028 and CORE-035.
+
 ## 2026-12-23 09:23 IST session, squad:alpha
 - Stories: WEB-026, WEB-027 and WEB-028 are closed; no squad:alpha story is ready and none can be promoted (WEB-007 waits on CORE-019 and the designs in #47, WEB-025 on CORE-035, WEB-008 on CORE-017 and CORE-028, DEP-004 on WEB-007/CORE-019, OPS-002 on DEP-004). Demo stack on main re-run after a download-site 429: green (demo.sh up, demo.ps1 up, sign-in, screen APIs, browser sign-in).
 - PRs: stand-in review on arkaa-docs#46 (no blocking findings); no squad:beta pull request open to review.
