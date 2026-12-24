@@ -25,6 +25,7 @@ Static mock-ups of the app shell and the Administration screens, using the appro
 | Patients list, Register patient drawer, Patient details (WEB-007; fields from `docs/data-dictionary/csv/registration-screen.csv`) | `12-patients`, `12b-register-patient` (full height: `12b-register-patient-1440-full.png`), `12c-patient-details` |
 | Patient import (PAT-S07), Patient selector (PAT-S09) (WEB-007; drafted for approval) | `12d-patient-import`, `12e-patient-selector` |
 | OPD token console (OPD-S05), Create OPD visit (OPD-S01), Record vitals (OPD-S03) (OPD-102; drafted for approval) | `13-opd-token-console`, `13b-opd-create-visit`, `13c-opd-vitals` (full height: `13b-opd-create-visit-1440-full.png`, `13c-opd-vitals-1440-full.png`) |
+| Cashier desk (BILL-S02), Collect payment (BILL-S01) (BILL-103; drafted for approval) | `14-billing-cashier-desk`, `14b-billing-collect` (full height: `-1440-full.png`) |
 | Pharmacy dispense counter (PHM-S04), Counter sale (PHM-S05) (PHM-103; drafted for approval) | `15-pharmacy-dispense-counter`, `15b-pharmacy-counter-sale` (full height: `-1440-full.png`) |
 | Doctor worklist (OPD-S02), Consultation with prescription (OPD-S04), signed note with addenda, Withdraw prescription (OPD-103; drafted for approval) | `13d-opd-doctor-worklist`, `13e-opd-consultation`, `13f-opd-consultation-signed`, `13g-opd-withdraw-prescription` (full height: `13e-...-1440-full.png`, `13f-...-1440-full.png`) |
 
