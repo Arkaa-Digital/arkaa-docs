@@ -493,7 +493,7 @@ consult_body = '<div class="crumb"><a href="#">Home</a> / <a href="#">My patient
 <div class="kv-grid one">{kv("Blood pressure", "128 / 84 mm Hg")}{kv("Pulse", "92 /min")}{kv("Temperature", "37.8 &deg;C")}{kv("SpO2", "98 %")}{kv("Weight, BMI", "62 kg, 23.1")}</div>
 <div class="pager">Reference ranges are not yet confirmed: no value is flagged; read every reading.</div></section>
 <section class="card"><div class="card-head"><h2>Earlier visits</h2></div><div class="kv-grid one">{kv("02-11-2026, Dr Arun Mehta", "Acute gastritis (provisional)")}</div>
-<div class="pager">Shown while this visit is open. Every view is recorded in the audit log.</div></section></aside>
+<div class="pager">Shown only to the doctor with an open visit or consultation for this patient here, or with audited emergency access and a reason. Every view is recorded in the audit log.</div></section></aside>
 <section class="card consult-note"><div class="card-head"><h2>Consultation</h2><span class="spacer"></span>{st("s-wait", "Draft")}</div><div class="section">
 {ta("Chief complaints", "Fever and sore throat for 3 days", 2, True)}{ta("History", "No known allergies. No chronic illness.", 2)}{ta("Examination", "Throat congested, no exudate. Chest clear.", 2)}
 <h3 class="sec">Diagnosis</h3><div class="dx-row">{field("Diagnosis", "Acute upper respiratory infection", True)}{sel("Certainty", "Provisional")}{chk("Primary", True)}</div>
