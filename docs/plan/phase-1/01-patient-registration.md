@@ -138,7 +138,7 @@ Layout follows the approved registration design (Registration Screen sheet, PAT-
 | ID | Given / When / Then |
 |---|---|
 | AC-PAT1-01 | Given a patient just registered at facility F, when the user presses Print card, then a PDF of 85.6 x 54 mm opens showing F's name, the patient's name, UHID, Code 128 barcode of the UHID, age/sex, masked mobile and a QR. |
-| AC-PAT1-02 | Given a printed card, when its QR is scanned, then the public page shows "Genuine", the facility, the issue date, the UHID, the first name and the masked mobile and nothing else. |
+| AC-PAT1-02 | Given a printed card, when its QR is scanned, then the public page shows "Genuine", the facility and the issue date and nothing else; the QR holds an opaque verification reference, not the UHID; the UHID, name and masked mobile show only after sign-in with patient view access. |
 | AC-PAT1-03 | Given a patient with a valid synthetic Aadhaar ending 0124 and ABHA number 91-1234-5678-9012, when the slip is printed, then it shows `XXXX XXXX 0124` and `XX-XXXX-XXXX-9012` and the PDF text contains no other digits of either number. |
 | AC-PAT1-04 | Given a patient with a card already printed, when the user reprints without a reason, then the request is refused with `REPRINT_REASON_REQUIRED`; with reason `LOST`, the new card shows `REPRINT 1` and an audit entry records user, time and reason. |
 | AC-PAT1-05 | Given a user without `PAT.CARD.PRINT`, when they open the drawer or details, then no print buttons show, and a direct call to the print endpoint returns 403. |
@@ -158,7 +158,7 @@ Layout follows the approved registration design (Registration Screen sheet, PAT-
   - Patient list search type `ABHA_NUMBER` added to the CORE-019 list endpoint (additive, non-breaking).
 - **Events:** consumes none new. Publishes `pat.patient.document-issued.v1` `{patientId, documentType, reprintNo}` for audit and reporting.
 - **Reuse:** UHID from CORE-011; QR verification, rendering and storage from CORE-014 and CORE-013; flags, masking and search hash from CORE-019. No new service.
-- **Risks:** browser print scaling breaks the card size - mitigated by fixed-size PDF and a print-at-100% hint; thermal card printers vary - card template configurable per facility; personal data on a public verification page - limited to first name and masked mobile.
+- **Risks:** browser print scaling breaks the card size - mitigated by fixed-size PDF and a print-at-100% hint; thermal card printers vary - card template configurable per facility; personal data on a public verification page - the page shows no patient identifiers (opaque reference; details only after sign-in).
 - **Alternatives considered:** printing from HTML in the browser (rejected: no verifiable QR, layout drifts between browsers); storing the card as an image per patient (rejected: wasted storage, re-render is cheap).
 
 ## 8. Stories
