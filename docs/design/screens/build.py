@@ -493,6 +493,43 @@ vitals_drawer = f"""<div class="scrim"></div><aside class="drawer wide opd" role
 <div class="hint">Corrections add a new entry; earlier entries are kept and the latest is used. At least one vital is needed to save.</div></div>
 <footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Save vitals <kbd>Ctrl+S</kbd></button></footer></aside>"""
 
+# 14-14b. Billing cashier desk BILL-S02 and Collect BILL-S01 (BILL-103). Conservative rules (owner-delegated):
+# the desk works only inside an open cash session; amounts in rupees with Indian grouping; mobile masked; card
+# numbers never captured beyond the last 4 digits; no partial payment in Phase 1; a discount above the cashier
+# limit needs approval before finalising; no invoice is issued while tax rates are unconfirmed.
+bbanner = lambda name, sub: f'<div class="pbanner"><div class="pb-av" aria-hidden="true">{"".join(w[0] for w in name.split()[:2])}</div><div><b>{name}</b><small>{sub}</small></div></div>'
+waiting = [("Imran Shaikh<span class=sub>OPD visit &middot; 6 min</span>", "&#8377; 700.00"),
+           ("Kavita Rao<span class=sub>OPD visit &middot; 11 min</span>", st("s-info", "Free follow-up")),
+           ("Sunita Pawar<span class=sub>Registration &middot; 14 min</span>", "&#8377; 200.00"),
+           ("Ravi Kulkarni<span class=sub>OPD visit &middot; 19 min</span>", st("s-err", "Price missing"))]
+lines = [("1", "Consultation, Dr Neha Kulkarni<span class=sub>SAC 999312 &middot; 24-12-2026</span>", "1", "&#8377; 500.00", "&#8377; 0.00", "&#8377; 500.00"),
+         ("2", "Registration fee<span class=sub>SAC 999312 &middot; 24-12-2026</span>", "1", "&#8377; 200.00", "&#8377; 0.00", "&#8377; 200.00")]
+tot = lambda k, v, cls="": f'<div class="bt-row {cls}"><span>{k}</span><b>{v}</b></div>'
+def desk(state):
+    return '<div class="crumb"><a href="#">Home</a> / Billing</div><div class="page-head"><div><h1>Cashier desk</h1><p>Bills and payments at City Care Hospital, Pune.</p></div><div class="actions"><button class="btn btn-secondary">Bill search</button><button class="btn btn-secondary">Close session</button></div></div>' + f"""
+<section class="card bill-session" aria-label="Cash session"><div><small>Counter</small><b>Main reception 1</b></div><div><small>Session opened</small><b>24-12-2026 08:00</b></div><div><small>Cash so far</small><b>&#8377; 18,450.00</b></div><div><small>Receipts</small><b>37</b></div>{st("s-ok", "Session open")}</section>
+<div class="bill-desk">
+<section class="card"><div class="card-head"><h2>Waiting to pay</h2></div>{table(["Patient", "Amount"], waiting, sorted_col=-1)}</section>
+<section class="card"><div class="card-head"><h2>Bill</h2><span class="spacer"></span>{st("s-bill", "Bill of supply")}</div>
+<div class="section">{bbanner("Imran Shaikh", "UHID 100322 &middot; 58 Y / M &middot; 99XXXXXX43 &middot; OPD visit OP-2026-000451")}</div>
+{table(["#", "Service", "Qty", "Rate", "Discount", "Amount"], lines, sorted_col=-1)}
+<div class="section"><button class="btn btn-quiet">{ic("plus")}Add line</button></div>
+<div class="bill-foot"><div class="hint">Both services are exempt in the tax category master, so this is a bill of supply and carries no tax. A tax invoice adds taxable value, CGST and SGST per line and in the totals. No bill is issued while the tax adviser has not confirmed the rates. A discount above the cashier limit is sent for approval before the bill can be finalised.</div>
+<div class="bill-totals">{tot("Gross", "&#8377; 700.00")}{tot("Discount", "&#8377; 0.00")}{tot("Value of exempt supply", "&#8377; 700.00")}{tot("Round off", "&#8377; 0.00")}{tot("Net payable", "&#8377; 700.00", "net")}<small>Rupees Seven Hundred Only</small></div></div>
+{state}</section>
+</div>"""
+desk_body = desk('<div class="savebar"><span>Draft, not yet numbered</span><button class="btn btn-secondary">Discount</button><button class="btn btn-secondary">Finalise <kbd>Ctrl+Enter</kbd></button><button class="btn btn-primary">Finalise and collect <kbd>F9</kbd></button></div>')
+desk_final = desk('<div class="savebar"><span>Bill of supply BS/2627/000318, finalised</span><button class="btn btn-secondary">Print</button><button class="btn btn-primary">Collect <kbd>F9</kbd></button></div>')
+pay = lambda mode, amt, extra: f'<div class="pay-row"><b>{mode}</b>{field("Amount", amt)}{extra}</div>'
+collect_drawer = f"""<div class="scrim"></div><aside class="drawer wide opd" role="dialog" aria-label="Collect payment"><header><h2>Collect payment</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body"><div class="due"><small>Balance due &middot; BS/2627/000318</small><b>&#8377; 700.00</b><span>Imran Shaikh &middot; UHID 100322</span></div>
+{pay("Cash", "&#8377; 500.00", field("Cash given", "&#8377; 500.00"))}
+{pay("UPI", "&#8377; 100.00", field("UTR number", "412345678901", True, "12 digits from the payer's app"))}
+<div class="pay-row card-row"><b>Card</b>{field("Amount", "&#8377; 100.00")}{field("Last 4 digits", "4821", True, "Never the full card number")}{field("Approval code", "A1B2C3", True, "From the card machine slip")}</div>
+<div class="bill-totals">{tot("Total received", "&#8377; 700.00")}{tot("Change to return", "&#8377; 0.00", "net")}</div>
+{field("Payer name", "Imran Shaikh", hint="Printed on the receipt")}
+<div class="hint">Part payment is not allowed: the full balance is collected in one receipt. Cash receipts for one patient in a day must stay below &#8377; 2,00,000.</div></div>
+<footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-secondary">Save receipt <kbd>Ctrl+S</kbd></button><button class="btn btn-primary">Save and print</button></footer></aside>"""
 # 15-15b. Pharmacy dispense counter PHM-S04 and counter sale PHM-S05 (PHM-103). Conservative rules (owner-delegated):
 # batches in FEFO order, expired batches never offered, near-expiry marked; only the same generic, strength and form
 # may replace a medicine, with a reason; payment before hand over (Q7); Schedule H and H1 counter lines need the
@@ -555,6 +592,8 @@ PAGES = {
     "13-opd-token-console": shell("OPD queue", console_body, "OPD queue"),
     "13b-opd-create-visit": shell("Create OPD visit", console_body, "OPD queue", overlay=visit_drawer),
     "13c-opd-vitals": shell("Record vitals", console_body, "OPD queue", overlay=vitals_drawer),
+    "14-billing-cashier-desk": shell("Cashier desk", desk_body, "Billing"),
+    "14b-billing-collect": shell("Collect payment", desk_final, "Billing", overlay=collect_drawer),
     "15-pharmacy-dispense-counter": shell("Dispense counter", dispense_body, "Pharmacy"),
     "15b-pharmacy-counter-sale": shell("Counter sale", sale_body, "Pharmacy"),
 }
