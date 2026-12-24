@@ -350,7 +350,7 @@ patients_body = f'<div class="crumb"><a href="#">Home</a> / Patients</div><div c
 <section class="card"><div class="toolbar"><select class="input" aria-label="Search by" style="width:auto"><option>All fields</option><option>UHID</option><option>Mobile</option></select><input class="input" placeholder="Search by name, UHID or mobile" aria-label="Search patients">
 <button class="chip-filter on">All<b>1,248</b></button><button class="chip-filter">Active<b>1,201</b></button><button class="chip-filter">Inactive<b>47</b></button><button class="chip-filter">Registered: last 7 days<b>64</b></button></div>
 {table(["UHID", "Name", "Age / Sex", "Mobile", "Blood group", "Registered", "Status", "Flags", ""], pats, sorted_col=5)}{pager(5)}
-<div class="pager">Mobile numbers are shown masked. Patients marked restricted are not listed; they are found by UHID by staff with the restricted-records permission.</div></section>"""
+<div class="pager">Mobile numbers are shown masked. Patients marked restricted are not listed. They open by the full UHID only for staff with access to that patient (an open visit or care at this facility) or with audited emergency access and a reason; every view is recorded.</div></section>"""
 reg_drawer = f"""<div class="scrim"></div><aside class="drawer wide" role="dialog" aria-label="Register patient"><header><h2>Register patient</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
 <div class="body">
 <div class="notice" role="status">{ic("alert")}<div><b>Possible existing patient</b><small>UHID 100322, Imran Shaikh, 58 Y / M has the same mobile number. <a href="#">Open record</a> or continue to register a new patient.</small></div></div>
@@ -396,7 +396,7 @@ import_drawer = f"""<div class="scrim"></div><aside class="drawer wide imp" role
 <footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-secondary">Download report</button><button class="btn btn-primary">Import 1,180 patients</button></footer></aside>"""
 
 # 12e. Patient selector (PAT-S09): shared lookup used by OPD, billing and pharmacy. Restricted records are not
-# listed (found by exact UHID with the restricted-records permission); mobile numbers masked; dues shown only to
+# listed (opened by exact UHID only with access to that patient or audited emergency access); masked mobile; dues only to
 # users with the billing view permission.
 picks = [(f'<label class="radio"><input type="radio" name="p" checked aria-label="Select Imran Shaikh"></label>', "100322", "Imran Shaikh<span class=sub>S/O Yusuf Shaikh</span>", "58 Y / M", "99XXXXXX43", "19 Dec 2026", "3", "&#8377; 450"),
          (f'<label class="radio"><input type="radio" name="p" aria-label="Select Imran Shaikh"></label>', "100198", "Imran Shaikh<span class=sub>S/O Abdul Shaikh</span>", "24 Y / M", "99XXXXXX43", "02 Nov 2026", "1", "None"),
@@ -405,7 +405,7 @@ selector = f"""<div class="scrim top"></div><div class="picker" role="dialog" ar
 <div class="toolbar"><select class="input" aria-label="Search by" style="width:auto"><option>All fields</option><option>UHID</option><option>Mobile</option><option>Name</option></select><input class="input" value="Shaikh" aria-label="Search patients" placeholder="Search by mobile, UHID or name"></div>
 <p class="picker-meta">3 patients match "Shaikh" at City Care Hospital, Pune. Type the full mobile number or UHID to narrow the list.</p>
 {table(["", "UHID", "Name", "Age / Sex", "Mobile", "Last visit", "Visits", "Dues"], picks, sorted_col=5)}
-<p class="picker-meta">Restricted patients are not listed; staff with the restricted-records permission find them by the full UHID. Dues are shown only to staff who can view bills.</p>
+<p class="picker-meta">Restricted patients are not listed; they open by the full UHID only for staff with access to that patient or with audited emergency access and a reason. Dues are shown only to staff who can view bills.</p>
 <footer><button class="btn btn-quiet">{ic("plus")}Register new patient</button><span class="spacer"></span><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Select Imran Shaikh</button></footer></div>"""
 
 # 12f-12i. PAT-102 (Phase 1 feature 1): patient banner PAT-S02, print after registration, reprint with reason,
