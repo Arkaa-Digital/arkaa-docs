@@ -589,6 +589,54 @@ sale_lines = table(["Medicine", "Batch", "Qty", "Amount"], [("CEFIXIME 200 mg ta
 sale_bar = '<div class="savebar phm-bar"><span>Walk-in sale</span><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Confirm <kbd>Ctrl+Enter</kbd></button></div>'
 dispense_body = counter("rx", pbanner("Meera Joshi", "UHID 100311 &middot; 35 Y / F &middot; 90XXXXXX17 &middot; RX-2026-000812, Dr Neha Kulkarni, 24-12-2026"), rx_lines, rx_bar)
 sale_body = counter("sale", '<div class="form-grid">' + field("Patient or walk-in name", "Rohan Sawant", True, "Pick a registered patient or type a walk-in name") + field("Mobile", "98XXXXXX10", True, "Masked once saved") + '</div>', sale_lines, sale_bar)
+# 13d-13e. OPD doctor screens (OPD-103): worklist OPD-S02, consultation OPD-S04. Conservative rules (owner-delegated):
+# the worklist lists only the signed-in doctor's visits today at the current facility; earlier visits are shown
+# read-only and access-audited only while this visit is open; free-text provisional diagnosis until the ICD-10
+# licence is confirmed (Q3); no vitals flags until sign-off (Q5); generic name first in capitals (Q7); a signed
+# note never changes, corrections are addenda.
+wl = [("<b class=tok>13</b>", "Imran Shaikh<span class=sub>58 Y / M</span>", "Follow-up", "21 min", "Not yet", rowmenu("Imran Shaikh")),
+      ("<b class=tok>15</b>", "Farah Khan<span class=sub>41 Y / F</span>", "New", "9 min", "Not yet", rowmenu("Farah Khan")),
+      ("<b class=tok>16</b>", "Vijay Patil<span class=sub>63 Y / M</span>", "New", "4 min", "Not yet", rowmenu("Vijay Patil"))]
+worklist_body = '<div class="crumb"><a href="#">Home</a> / My patients</div><div class="page-head"><div><h1>My patients today</h1><p>Dr Neha Kulkarni &middot; General Medicine &middot; City Care Hospital, Pune &middot; 24-12-2026</p></div><div class="actions"><button class="btn btn-primary">Call next <kbd>F2</kbd></button></div></div>' + f"""
+<div class="tabs"><a href="#" class="on">Waiting <b>3</b></a><a href="#">Vitals done <b>2</b></a><a href="#">In consultation <b>1</b></a><a href="#">Completed <b>11</b></a></div>
+<section class="card wl">{table(["Token", "Patient", "Visit type", "Waiting", "Vitals", ""], wl, sorted_col=-1)}
+<div class="pager">The list refreshes by itself. Vitals are recorded without high or low flags until the reference ranges are confirmed.</div></section>"""
+rx = [("PARACETAMOL<span class=sub>500 mg tablet &middot; oral &middot; take with water</span>", "1 tab", "1-0-1<span class=sub>morning, night</span>", "5 days", "10", "After food"),
+      ("CETIRIZINE<span class=sub>10 mg tablet &middot; oral</span>", "1 tab", "0-0-1<span class=sub>night</span>", "5 days", "5", "Any time")]
+ta = lambda label, value, rows=3, req=False: f'<div class="field"><label>{label}{" <span class=req>*</span>" if req else ""}</label><textarea class="input" rows="{rows}" aria-label="{label}">{value}</textarea></div>'
+consult_body = '<div class="crumb"><a href="#">Home</a> / <a href="#">My patients</a> / Meera Joshi</div>' + f"""
+<div class="consult-head">{pbanner("Meera Joshi", "UHID 100311 &middot; 35 Y / F &middot; 90XXXXXX17 &middot; Token 11 &middot; New visit OP-2026-000449")}</div>
+<div class="consult">
+<aside class="consult-side"><section class="card"><div class="card-head"><h2>Vitals</h2><span class="spacer"></span><span class="muted">10:12</span></div>
+<div class="kv-grid one">{kv("Blood pressure", "128 / 84 mm Hg")}{kv("Pulse", "92 /min")}{kv("Temperature", "37.8 &deg;C")}{kv("SpO2", "98 %")}{kv("Weight, BMI", "62 kg, 23.1")}</div>
+<div class="pager">Reference ranges are not yet confirmed: no value is flagged; read every reading.</div></section>
+<section class="card"><div class="card-head"><h2>Earlier visits</h2></div><div class="kv-grid one">{kv("02-11-2026, Dr Arun Mehta", "Acute gastritis (provisional)")}</div>
+<div class="pager">Shown only to the doctor with an open visit or consultation for this patient here, or with audited emergency access and a reason. Every view is recorded in the audit log.</div></section></aside>
+<section class="card consult-note"><div class="card-head"><h2>Consultation</h2><span class="spacer"></span>{st("s-wait", "Draft")}</div><div class="section">
+{ta("Chief complaints", "Fever and sore throat for 3 days", 2, True)}{ta("History", "No known allergies. No chronic illness.", 2)}{ta("Examination", "Throat congested, no exudate. Chest clear.", 2)}
+<h3 class="sec">Diagnosis</h3><div class="dx-row">{field("Diagnosis", "Acute upper respiratory infection", True)}{sel("Certainty", "Provisional")}{chk("Primary", True)}</div>
+<button class="btn btn-quiet">{ic("plus")}Add diagnosis</button><div class="hint">Free text until the ICD-10 code list is licensed; up to 10 diagnoses.</div>
+{ta("Advice", "Warm saline gargles. Plenty of fluids. Return if fever lasts beyond 3 days.", 2)}
+<div class="form-grid">{field("Follow-up after", "7 days", hint="Or pick a date (31-12-2026)")}</div></div></section>
+<section class="card consult-rx"><div class="card-head"><h2>Prescription</h2></div>
+{table(["Medicine", "Dose", "Frequency", "Duration", "Qty", "Food"], rx, sorted_col=-1)}
+<div class="section"><input class="input" placeholder="Add medicine by generic or brand name" aria-label="Add medicine"><div class="hint">Generic name is printed first in capitals. Quantity is calculated for tablets and capsules and can be changed.</div></div></section>
+</div>
+<div class="savebar consult-bar"><span>Draft saved 10:24. The prescription is numbered and printed once the note is signed.</span><button class="btn btn-primary">Sign and complete <kbd>Ctrl+Enter</kbd></button></div>"""
+note_ro = '<section class="card consult-note"><div class="card-head"><h2>Consultation</h2><span class="spacer"></span>' + st("s-ok", "Signed 10:31, Dr Neha Kulkarni") + '</div><div class="kv-grid one">' + kv("Chief complaints", "Fever and sore throat for 3 days") + kv("History", "No known allergies. No chronic illness.") + kv("Examination", "Throat congested, no exudate. Chest clear.") + kv("Diagnosis", "Acute upper respiratory infection (provisional, primary)") + kv("Advice", "Warm saline gargles. Plenty of fluids. Return if fever lasts beyond 3 days.") + kv("Follow-up", "31-12-2026 (after 7 days)") + '</div><div class="pager">The signed note cannot be changed. Corrections are added as signed addenda and printed below the note.</div></section>'
+addenda = '<section class="card consult-add"><div class="card-head"><h2>Addenda</h2></div><div class="section">' + kv("24-12-2026 11:05, Dr Neha Kulkarni", "Throat swab sent; review the report at follow-up.") + ta("Add addendum", "", 2) + '<div><button class="btn btn-secondary">Sign addendum</button></div></div></section>'
+cs, ce = consult_body.index('<section class="card consult-note">'), consult_body.index('<section class="card consult-rx">')
+ev_s = consult_body.index('<section class="card"><div class="card-head"><h2>Earlier visits'); ev_e = consult_body.index('</section>', ev_s) + len('</section>')
+signed_body = (consult_body[:ev_s] + consult_body[ev_e:cs] + note_ro + consult_body[ce:]).replace(
+    '<input class="input" placeholder="Add medicine by generic or brand name" aria-label="Add medicine"><div class="hint">Generic name is printed first in capitals. Quantity is calculated for tablets and capsules and can be changed.</div>',
+    '<div class="hint">Prescription RX-2026-000812, issued 24-12-2026 10:31. Read only after signing.</div>').replace(
+    '</div>\n<div class="savebar consult-bar">', addenda + '</div>\n<div class="savebar consult-bar">').replace(
+    '<div class="savebar consult-bar"><span>Draft saved 10:24. The prescription is numbered and printed once the note is signed.</span><button class="btn btn-primary">Sign and complete <kbd>Ctrl+Enter</kbd></button></div>',
+    '<div class="savebar consult-bar"><span>Completed 10:31 &middot; Prescription RX-2026-000812 issued</span><button class="btn btn-danger-quiet">Withdraw prescription</button><button class="btn btn-primary">Print prescription</button></div>')
+withdraw = f"""<div class="scrim top"></div><div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="wd-t" aria-describedby="wd-d"><h2 id="wd-t">Withdraw prescription RX-2026-000812?</h2>
+<p id="wd-d">The pharmacy can no longer dispense it. A prescription the pharmacy has already dispensed cannot be withdrawn.</p>
+<div class="field"><label>Reason <span class=req>*</span></label><textarea class="input" rows="2" aria-label="Reason for withdrawal">Wrong medicine strength; new prescription to follow.</textarea><div class="hint">5 to 200 characters; kept with the prescription</div></div>
+<div class="row"><button class="btn btn-secondary">Cancel</button><button class="btn btn-danger">Withdraw prescription</button></div></div>"""
 
 # 15c-15k. Pharmacy medicine master, stock and ledger, adjustment, opening stock import, returns, outlet, H1 register
 # (PHM-103, part 2). Conservative rules (owner-delegated): stock changes only by opening import or an approved
@@ -891,6 +939,10 @@ PAGES = {
     "14t-billing-pay-refund": shell("Pay refund", approved_body, "Billing", overlay=pay_drawer),
     "15-pharmacy-dispense-counter": shell("Dispense counter", dispense_body, "Pharmacy"),
     "15b-pharmacy-counter-sale": shell("Counter sale", sale_body, "Pharmacy"),
+    "13d-opd-doctor-worklist": shell("My patients", worklist_body, "OPD queue"),
+    "13e-opd-consultation": shell("Consultation", consult_body, "OPD queue"),
+    "13f-opd-consultation-signed": shell("Consultation", signed_body, "OPD queue"),
+    "13g-opd-withdraw-prescription": shell("Withdraw prescription", signed_body, "OPD queue", overlay=withdraw),
     "15c-pharmacy-medicines": shell("Medicines", meds_body, "Pharmacy"),
     "15d-pharmacy-medicine-edit": shell("Edit medicine", meds_body, "Pharmacy", overlay=med_drawer),
     "15e-pharmacy-stock": shell("Stock", stock_body, "Pharmacy"),
