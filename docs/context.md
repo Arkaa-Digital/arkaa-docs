@@ -14,6 +14,7 @@ Decisions since the guide: Node.js 24 LTS (ADR-025). GitHub GraphQL is not avail
 
 Known gap: three guide sections reference media/imageN.png files that were not exported; images render broken.
 
-Next: Merged so far: DOC-001/002, OPS-001, WEB-001, WEB-002, DEP-001, CORE-001/002/003. In review: WEB-004 (arkaa-web #12-#15), CORE-004/005/012/013, DEP-002, TPL-001. Ready: WEB-003. OPS-002 waits on DEP-004 and CORE-018.
+Next: Merged so far: DOC-001/002, OPS-001, WEB-001, WEB-002, DEP-001, CORE-001/002/003. In review: WEB-004 (arkaa-web #12-#15), CORE-004/005/012/013, DEP-002, TPL-001. Ready: WEB-003. OPS-002 waits on DEP-004 (CORE-018 done).
 - DEP-015: docs/plan/local-demo.md lists only Docker Desktop and Git, the clone layout, demo.ps1 / demo.sh commands, first-run time and a "What you can demo" table.
 - DOC-007: screen designs for approval in docs/design (app shell, Administration panel, Organisation, Users and roles, Settings, Masters, table states).
+- OPS-002: docs/plan/phase-0-exit-review.md holds the Phase 0 exit checklist, the Phase 1 backlog (the 13 stories of docs/plan/phase-1 with their issues), open risks, the exit demo and the go / no-go recommendation.
