@@ -27,5 +27,6 @@ Static mock-ups of the app shell and the Administration screens, using the appro
 | OPD token console (OPD-S05), Create OPD visit (OPD-S01), Record vitals (OPD-S03) (OPD-102; drafted for approval) | `13-opd-token-console`, `13b-opd-create-visit`, `13c-opd-vitals` (full height: `13b-opd-create-visit-1440-full.png`, `13c-opd-vitals-1440-full.png`) |
 | Cashier desk (BILL-S02), Collect payment (BILL-S01) (BILL-103; drafted for approval) | `14-billing-cashier-desk`, `14b-billing-collect` (full height: `-1440-full.png`) |
 | Pharmacy dispense counter (PHM-S04), Counter sale (PHM-S05) (PHM-103; drafted for approval) | `15-pharmacy-dispense-counter`, `15b-pharmacy-counter-sale` (full height: `-1440-full.png`) |
+| Medicines and edit (PHM-S01), Stock, batch movements and adjustment request (PHM-S02), Opening stock import (PHM-S03), Returns (PHM-S06), Outlet (PHM-S07), Schedule H1 register (PHM-S08) (PHM-103 part 2; drafted for approval) | `15c` to `15k` (full height: `15d`, `15h`, `15i` `-1440-full.png`) |
 
 Each group in the Administration panel (`02`) links to its page.

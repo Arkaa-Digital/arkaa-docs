@@ -509,6 +509,82 @@ sale_bar = '<div class="savebar phm-bar"><span>Walk-in sale</span><button class=
 dispense_body = counter("rx", pbanner("Meera Joshi", "UHID 100311 &middot; 35 Y / F &middot; 90XXXXXX17 &middot; RX-2026-000812, Dr Neha Kulkarni, 24-12-2026"), rx_lines, rx_bar)
 sale_body = counter("sale", '<div class="form-grid">' + field("Patient or walk-in name", "Rohan Sawant", True, "Pick a registered patient or type a walk-in name") + field("Mobile", "98XXXXXX10", True, "Masked once saved") + '</div>', sale_lines, sale_bar)
 
+# 15c-15k. Pharmacy medicine master, stock and ledger, adjustment, opening stock import, returns, outlet, H1 register
+# (PHM-103, part 2). Conservative rules (owner-delegated): stock changes only by opening import or an approved
+# adjustment, never by editing a number; a requester never approves their own adjustment or return; expired batches
+# are shown to the in-charge for write-off only and never sold; Schedule H1 and cold-chain items are not returnable;
+# Schedule X and NDPS items cannot be sold; the H1 register is read-only; no retail brand names in examples.
+meds = [("PARACETAMOL 500 mg tablet<span class=sub>MED-000112 &middot; City Pharma Labs</span>", "Tablet", "Strip of 10", "3004 &middot; 5%", "-", st("s-ok", "Active"), rowmenu("PARACETAMOL 500 mg tablet")),
+        ("CEFIXIME 200 mg tablet<span class=sub>MED-000148 &middot; Deccan Generics</span>", "Tablet", "Strip of 10", "3004 &middot; 5%", st("s-info", "Schedule H1"), st("s-ok", "Active"), rowmenu("CEFIXIME 200 mg tablet")),
+        ("AMOXICILLIN 250 mg/5 mL syrup<span class=sub>MED-000163 &middot; Deccan Generics</span>", "Syrup", "Bottle 60 mL", "3004 &middot; 5%", st("s-info", "Schedule H"), st("s-ok", "Active"), rowmenu("AMOXICILLIN 250 mg/5 mL syrup")),
+        ("INSULIN REGULAR 40 IU/mL injection<span class=sub>MED-000171 &middot; Sahyadri Biotech</span>", "Injection", "Vial 10 mL", "3004 &middot; 5%", st("s-info", "Schedule H") + " " + st("s-wait", "Cold chain"), st("s-ok", "Active"), rowmenu("INSULIN REGULAR injection")),
+        ("CETIRIZINE 10 mg tablet<span class=sub>MED-000120 &middot; City Pharma Labs</span>", "Tablet", "Strip of 10", "3004 &middot; 5%", "-", st("s-off", "Inactive"), rowmenu("CETIRIZINE 10 mg tablet"))]
+phm_tabs = lambda on: '<div class="tabs">' + "".join(f'<a href="#" class="{"on" if t == on else ""}">{t}</a>' for t in ["Medicines", "Stock", "Opening stock", "Returns", "H1 register", "Outlet"]) + "</div>"
+phm_head = lambda title, sub, actions="": f'<div class="crumb"><a href="#">Home</a> / <a href="#">Pharmacy</a> / {title}</div><div class="page-head"><div><h1>{title}</h1><p>{sub}</p></div><div class="actions">{actions}</div></div>'
+meds_body = phm_head("Medicines", "Medicine master for every outlet of the hospital.", f'<button class="btn btn-secondary">Import</button><button class="btn btn-primary">{ic("plus")}New medicine</button>') + phm_tabs("Medicines") + f"""
+<section class="card"><div class="toolbar"><input class="input" placeholder="Generic, brand, code or barcode" aria-label="Search medicines">
+<button class="chip-filter on">All<b>5</b></button><button class="chip-filter">Schedule H and H1<b>3</b></button><button class="chip-filter">Cold chain<b>1</b></button><button class="chip-filter">Inactive<b>1</b></button></div>
+{table(["Medicine", "Form", "Pack", "HSN and GST", "Controls", "Status", ""], meds, sorted_col=0)}{pager(5)}</section>"""
+med_drawer = f"""<div class="scrim"></div><aside class="drawer wide" role="dialog" aria-label="Edit medicine"><header><h2>CEFIXIME 200 mg tablet</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body"><div class="form-grid">{field("Generic name", "CEFIXIME", True, "Capital letters; matches the generic name on prescriptions")}{field("Brand name", "", hint="Optional")}{field("Manufacturer", "Deccan Generics")}{sel("Dosage form", "Tablet", True)}{field("Strength", "200 mg", True)}{sel("Dispensing unit", "Tablet (TAB)", True)}{field("Pack size", "10", True, "Units per strip or pack")}{field("Barcode", "8901234567012", hint="GTIN or EAN-13; unique")}{field("HSN code", "3004", True, "4, 6 or 8 digits")}{sel("Tax category", "Goods at 5%", True, "Rate confirmed by the tax adviser before any sale")}{sel("Schedule", "H1", True)}</div>
+{chk("Loose units can be sold", True, "Off for bottles, tubes and vials")}{chk("Narcotic or psychotropic (NDPS)", False, "Cannot be sold from the counter")}{chk("Cold chain", False, "Cold-chain items cannot be returned")}
+<div class="notice" role="note">{ic("alert")}<div><b>Schedule H1: not returnable, prescriber needed</b><small>Counter sales need the prescriber's name, registration number and prescription date, and each sale is entered in the H1 register. Schedule X items cannot be sold.</small></div></div>
+<div class="hint">The code MED-000148 is given by the system. Changes are recorded in the audit log; stock and bills already made are not changed.</div></div>
+<footer><button class="btn btn-danger-quiet">Deactivate</button><span class="spacer"></span><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Save</button></footer></aside>"""
+
+batches = [("B22715", "11/2026", "&#8377; 17.90 per strip", "20", "0", "0", st("s-err", "Expired, not sold"), rowmenu("Batch B22715")),
+           ("B24817", "08/2027", "&#8377; 18.40 per strip", "340", "10", "330", st("s-ok", "In date"), rowmenu("Batch B24817")),
+           ("B25102", "01/2028", "&#8377; 19.10 per strip", "500", "0", "500", st("s-ok", "In date"), rowmenu("Batch B25102"))]
+stock_body = phm_head("Stock", "Main pharmacy, City Care Hospital, Pune &middot; batches earliest expiry first.", '<button class="btn btn-secondary">Export</button><button class="btn btn-primary">Request adjustment</button>') + phm_tabs("Stock") + f"""
+<section class="card"><div class="toolbar"><input class="input" value="PARACETAMOL 500 mg tablet" aria-label="Search medicine"><button class="chip-filter on">All batches<b>3</b></button><button class="chip-filter">Near expiry<b>0</b></button><button class="chip-filter">Expired<b>1</b></button></div>
+{table(["Batch", "Expiry", "MRP", "On hand", "Reserved", "Available", "Status", ""], batches, sorted_col=1)}
+<div class="section"><div class="hint">Quantities in tablets. Batches expiring within 90 days are marked near expiry. Expired batches are never offered at the counter; the in-charge writes them off by an approved adjustment. Purchase rates are not shown here.</div></div></section>"""
+ledger_drawer = f"""<div class="scrim"></div><aside class="drawer wide" role="dialog" aria-label="Batch B24817"><header><h2>Batch B24817, PARACETAMOL 500 mg tablet</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body"><dl class="acct-facts"><dt>Expiry</dt><dd>08/2027</dd><dt>MRP</dt><dd>&#8377; 18.40 per strip of 10 (&#8377; 1.84 per tablet)</dd><dt>On hand</dt><dd>340, of which 10 reserved</dd></dl>
+<h3 class="sec">Movements</h3>{table(["When", "Movement", "Quantity", "Balance", "Reference"], [("24-12-2026 10:36", "Reserved", "- 10", "340", "DS-2026-001245"), ("23-12-2026 18:10", "Dispensed", "- 20", "340", "DS-2026-001231"), ("22-12-2026 16:02", "Returned", "+ 10", "360", "PR-2026-000051"), ("20-12-2026 09:00", "Opening stock", "+ 350", "350", "Import of 20-12-2026")], sorted_col=0)}
+<div class="hint">Movements are never edited or deleted. A wrong count is corrected by an approved adjustment.</div></div>
+<footer><button class="btn btn-secondary">Close</button><button class="btn btn-primary">Request adjustment</button></footer></aside>"""
+adjust_drawer = f"""<div class="scrim"></div><aside class="drawer" role="dialog" aria-label="Request stock adjustment"><header><h2>Request stock adjustment</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body">{field("Medicine and batch", "PARACETAMOL 500 mg tablet, B22715 (expired 11/2026)", True)}{sel("Change", "Decrease", True)}{field("Quantity", "20", True, "Tablets; on hand 20")}{sel("Reason", "Expired write-off", True)}{field("Note", "Expired on the shelf, separated for disposal", True, "5 to 200 characters")}
+<div class="hint">Stock changes only when the pharmacist-in-charge approves; you cannot approve your own request. The request and the decision are recorded in the batch movements and the audit log.</div></div>
+<footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Send for approval</button></footer></aside>"""
+
+op_errors = [("14", "expiry", "Must be later than the current month"), ("37", "medicine_code", "No active medicine with this code"), ("212", "loose_units", "Must be 0 to 9 for a strip of 10"), ("418", "batch_no", "Already in stock at this outlet")]
+opening_body = phm_head("Opening stock", "Load the stock on the shelves once, when the pharmacy starts using the system.") + phm_tabs("Opening stock") + f"""
+<section class="card imp"><div class="section" style="display:grid;gap:14px">
+<ol class="steps" aria-label="Import steps">{step(1, "Template", "done")}{step(2, "Upload", "done")}{step(3, "Check", "on")}{step(4, "Load", "")}</ol>
+<div class="file-row">{ic("list")}<div><b>opening-stock-main-pharmacy.xlsx</b><small>1,246 rows &middot; for Main pharmacy, City Care Hospital, Pune</small></div><button class="btn btn-quiet">Replace file</button></div>
+<div class="tiles">{"".join(f'<div class="tile {c}"><small>{l}</small><b>{v}</b></div>' for l, v, c in [("Rows checked", "1,246", "ok"), ("Errors", "4", "err")])}</div>
+<div class="notice" role="status">{ic("alert")}<div><b>Nothing is loaded while the file has errors</b><small>The whole file is checked first. Fix the 4 rows in the file and upload it again; then all rows load together.</small></div></div>
+<h3 class="sec">Errors</h3>{table(["Row", "Column", "Problem"], op_errors, sorted_col=0)}
+<div class="hint">Up to 20,000 rows per file. Expiry as MM/YYYY; MRP per pack including GST. Every load is recorded with the file name and row counts.</div></div>
+<div class="savebar" style="position:static"><span>4 errors to fix</span><button class="btn btn-secondary">Download error report</button><button class="btn btn-primary" disabled>Load 1,246 rows</button></div></section>"""
+
+ret_lines = [("PARACETAMOL 500 mg tablet<span class=sub>B24817 &middot; exp 08/2027</span>", "20", "0", '<input class="input" value="10" aria-label="Return quantity, PARACETAMOL">', "&#8377; 18.40"),
+             ("CEFIXIME 200 mg tablet " + st("s-info", "Schedule H1") + "<span class=sub>F30418 &middot; exp 11/2027</span>", "10", "0", "Not returnable", "-")]
+returns_body = phm_head("Returns", "Unopened whole strips of the same batch within 7 days of the sale.") + phm_tabs("Returns") + f"""
+<div class="phm-desk">
+<section class="card"><div class="card-head"><h2>Waiting for approval</h2></div>{table(["Return"], [("Meera Joshi<span class=sub>PR-2026-000052 &middot; &#8377; 18.40 &middot; asked by Sanjay Patil</span>",), ("Rohan Sawant<span class=sub>PR-2026-000050 &middot; &#8377; 36.80 &middot; asked by you</span>",)], sorted_col=-1)}</section>
+<section class="card"><div class="card-head"><h2>Return PR-2026-000052</h2><span class="spacer"></span>{st("s-wait", "Needs approval")}</div>
+<div class="section">{pbanner("Meera Joshi", "UHID 100311 &middot; 35 Y / F &middot; 90XXXXXX17 &middot; bill INV/2627/000097, 22-12-2026")}</div>
+{table(["Medicine", "Sold", "Returned before", "Return now", "Amount"], ret_lines, sorted_col=-1)}
+<div class="section"><dl class="acct-facts"><dt>Reason</dt><dd>Doctor changed the medicine</dd><dt>Asked by</dt><dd>Sanjay Patil, pharmacist</dd></dl>{field("Comment", "", hint="Required when you reject")}
+<div class="hint">On approval the strip goes back to the same batch, billing issues a credit note with CGST and SGST reversed, and a refund is requested in the original payment mode. Schedule H1 and cold-chain items are not returnable. You cannot approve a return you asked for.</div></div>
+<div class="savebar phm-bar"><span>Refund &#8377; 18.40 to UPI</span><button class="btn btn-reject">Reject</button><button class="btn btn-primary">Approve</button></div></section></div>"""
+
+outlet_body = phm_head("Outlet", "The pharmacy of this facility as printed on every pharmacy bill.", '<button class="btn btn-primary">Save</button>') + phm_tabs("Outlet") + f"""
+<div class="notice" role="status" style="margin-bottom:16px">{ic("alert")}<div><b>Drug licence expires on 15-01-2027, in 22 days</b><small>Sales are refused from the day after expiry. Enter the renewed licence and its new validity here once received.</small></div></div>
+<section class="card"><div class="section"><div class="form-grid">{field("Outlet name", "Main pharmacy", True, "Printed on the bill")}{field("Facility", "City Care Hospital, Pune")}{field("Drug licence numbers", "MH-PZ1-123456, MH-PZ1-123457", True, "Retail licences, forms 20 and 21; up to 4, separated by commas")}{field("Licence valid to", "15-01-2027", True)}{sel("Pharmacist-in-charge", "Sanjay Patil, MSPC 12345", True, "Registered pharmacist mapped to this facility")}{sel("Status", "Active", True)}</div>
+<div class="hint">One active outlet per facility. Changes are recorded in the audit log.</div></div></section>"""
+
+h1_rows = [("24-12-2026", "Rohan Sawant", "Dr S Deshpande<span class=sub>MMC 2011/04/1234</span>", "CEFIXIME 200 mg tablet", "F30418", "10", "INV/2627/000101", "Sanjay Patil"),
+           ("23-12-2026", "Kavita Rao", "Dr Neha Kulkarni<span class=sub>MMC 2015/02/0456</span>", "CEFIXIME 200 mg tablet", "F30418", "10", "INV/2627/000096", "Sanjay Patil")]
+h1_body = phm_head("Schedule H1 register", "Main pharmacy, City Care Hospital, Pune &middot; read only, kept at least 3 years.", '<button class="btn btn-secondary">Export</button><button class="btn btn-primary">Print</button>') + phm_tabs("H1 register") + f"""
+<section class="card"><div class="toolbar" style="align-items:end">{field("From", "01-12-2026")}{field("To", "24-12-2026")}</div>
+{table(["Date", "Patient", "Prescriber", "Medicine", "Batch", "Quantity", "Bill", "Pharmacist"], h1_rows, sorted_col=0)}
+<div class="section"><div class="hint">Entries are made at hand over and can never be changed or deleted. Prints on A4 landscape.</div></div></section>"""
+
+
 PAGES = {
     "01-app-shell": shell("Home", home_body, "Home", avatar=True, overlay=avatar_menu),
     "02-administration-panel": shell("Administration", home_body, "Home", gear=True, overlay=mega),
@@ -543,6 +619,15 @@ PAGES = {
     "14b-billing-collect": shell("Collect payment", desk_final, "Billing", overlay=collect_drawer),
     "15-pharmacy-dispense-counter": shell("Dispense counter", dispense_body, "Pharmacy"),
     "15b-pharmacy-counter-sale": shell("Counter sale", sale_body, "Pharmacy"),
+    "15c-pharmacy-medicines": shell("Medicines", meds_body, "Pharmacy"),
+    "15d-pharmacy-medicine-edit": shell("Edit medicine", meds_body, "Pharmacy", overlay=med_drawer),
+    "15e-pharmacy-stock": shell("Stock", stock_body, "Pharmacy"),
+    "15f-pharmacy-batch-ledger": shell("Batch movements", stock_body, "Pharmacy", overlay=ledger_drawer),
+    "15g-pharmacy-stock-adjustment": shell("Request stock adjustment", stock_body, "Pharmacy", overlay=adjust_drawer),
+    "15h-pharmacy-opening-stock": shell("Opening stock", opening_body, "Pharmacy"),
+    "15i-pharmacy-returns": shell("Returns", returns_body, "Pharmacy"),
+    "15j-pharmacy-outlet": shell("Outlet", outlet_body, "Pharmacy"),
+    "15k-pharmacy-h1-register": shell("Schedule H1 register", h1_body, "Pharmacy"),
 }
 
 if __name__ == "__main__":
