@@ -6,9 +6,9 @@ Status: draft for the owner's go / no-go. Prepared 24 Dec 2026. Items marked "op
 
 | Check | State | Evidence |
 |---|---|---|
-| All Phase 0 issues closed | Open: DEP-004 (arkaa-deploy#4), WEB-008 (arkaa-web#8, last slice arkaa-web#123 on arkaa-platform#97 CORE-041), OPS-002 (this review) | Every other `phase-0` issue in arkaa-docs, arkaa-platform, arkaa-web and arkaa-deploy is closed |
-| CI green on main in all repos | arkaa-web, arkaa-deploy, arkaa-docs green; arkaa-platform `verify` green, `image` re-run after a transient download limit (HTTP 429) | Check runs on the head of `main` in each repository |
-| Smoke E2E passing | Open: the integration smoke (login > create facility > register patient) skips the register-patient step until DEP-004 (arkaa-deploy#50) runs the compact runtime with its manifest and the patient service | arkaa-deploy Integration workflow |
+| All Phase 0 issues closed | Open: DEP-004 (arkaa-deploy#4) and OPS-002 (this review). WEB-008 closed with its live library (arkaa-web#123 on CORE-041, arkaa-platform#97); WEB-025 closed with its live sign-in settings, remaining scope in WEB-031 | Every other `phase-0` issue in arkaa-docs, arkaa-platform, arkaa-web and arkaa-deploy is closed |
+| CI green on main in all repos | To re-check on the day of the decision; on 24 Dec all required checks were green or re-run after a transient download limit | Check runs on the head of `main` in each repository |
+| Smoke E2E passing | Open: the integration smoke (login > create facility > register patient) skips the register-patient step until DEP-004 (arkaa-deploy#4, pending pull request arkaa-deploy#50) runs the compact runtime with its manifest and the patient service | arkaa-deploy Integration workflow |
 | Open risks listed | Section 3 | |
 | Phase 1 backlog generated | Section 2 | |
 
@@ -22,13 +22,13 @@ The Phase 1 backlog is the approved specification in [phase-1](phase-1/README.md
 | PRC-101 | arkaa-platform | arkaa-platform#76 | Done |
 | CFG-101 | arkaa-platform | arkaa-platform#81 | Done |
 | PAT-102 | arkaa-web | arkaa-web#112 | Blocked on designs arkaa-docs#61 (owner approval) |
-| OPD-102 | arkaa-web | arkaa-web#125 | Blocked on OPD-101 |
+| OPD-102 | arkaa-web | arkaa-web#125 | Designs in review (arkaa-docs#63); build blocked on OPD-101 |
 | OPD-103 | arkaa-web | arkaa-web#126 | Blocked on OPD-101, OPD-102 |
 | BILL-103 | arkaa-web | arkaa-web#127 | Blocked on BILL-102 |
 | PHM-103 | arkaa-web | arkaa-web#128 | Blocked on PHM-102 |
 | OPD-101, BILL-101, BILL-102, PHM-101, PHM-102 | arkaa-opd, arkaa-billing, arkaa-pharmacy | Filed when the owner creates the repositories | Blocked |
 
-Follow-ups outside the 13 stories: CORE-041 pipeline list (arkaa-platform#96, closes the WEB-008 library), WEB-031 identity providers list and live user account actions (arkaa-web#124, split from WEB-025; needs an approved design and a user directory contract).
+Follow-ups outside the 13 stories: CORE-041 pipeline list (arkaa-platform#96, done), WEB-031 identity providers list and live user account actions (arkaa-web#124, split from WEB-025; needs an approved design and a user directory contract).
 
 ## 3. Open risks
 
@@ -37,7 +37,8 @@ Follow-ups outside the 13 stories: CORE-041 pipeline list (arkaa-platform#96, cl
 3. Users, roles and the identity providers list still run on synthetic data in the shell; live account actions need a user directory contract (WEB-031).
 4. The workflow library lists only pipelines on the live service; processes have no authoring API (built-in templates only).
 5. The compact runtime does not migrate its own schemas yet; the integration script applies them from the platform checkout.
-6. Many conservative decisions taken under owner delegation are listed for review in the Owner actions issue (arkaa-docs#8).
+6. OPD vitals show no high or low flags until the medical director signs off the ranges (OPD Q5); OPD-101 blocks the OPD screens.
+7. Many conservative decisions taken under owner delegation are listed for review in the Owner actions issue (arkaa-docs#8).
 
 ## 4. Exit demo
 
@@ -48,4 +49,4 @@ Follow-ups outside the 13 stories: CORE-041 pipeline list (arkaa-platform#96, cl
 
 ## 5. Recommendation
 
-Go for Phase 1 once DEP-004 and WEB-008 are closed and the integration smoke runs the register-patient step green; start with PAT-102 after its designs are approved.
+Go for Phase 1 once DEP-004 is closed and the integration smoke runs the register-patient step green; start with PAT-102 after its designs are approved.
