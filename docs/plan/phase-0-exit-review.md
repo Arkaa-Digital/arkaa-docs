@@ -25,7 +25,7 @@ The Phase 1 backlog is the approved specification in [phase-1](phase-1/README.md
 | OPD-102 | arkaa-web | arkaa-web#125 | Designs approved (arkaa-docs#63); build blocked on OPD-101 |
 | OPD-103 | arkaa-web | arkaa-web#126 | Designs in review (arkaa-docs#65); build blocked on OPD-101 |
 | BILL-103 | arkaa-web | arkaa-web#127 | Desk and collect designs in review (arkaa-docs#64); build blocked on BILL-102 |
-| PHM-103 | arkaa-web | arkaa-web#128 | Blocked on PHM-102 |
+| PHM-103 | arkaa-web | arkaa-web#128 | Dispense counter and counter sale designs merged (arkaa-docs#66); build blocked on PHM-102 |
 | OPD-101, BILL-101, BILL-102, PHM-101, PHM-102 | arkaa-opd, arkaa-billing, arkaa-pharmacy | Filed when the owner creates the repositories | Blocked |
 
 Follow-ups outside the 13 stories: CORE-041 pipeline list (arkaa-platform#96, done), WEB-031 identity providers list and live user account actions (arkaa-web#124, split from WEB-025; needs an approved design and a user directory contract).
