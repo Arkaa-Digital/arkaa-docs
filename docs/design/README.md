@@ -24,6 +24,6 @@ Static mock-ups of the app shell and the Administration screens, using the appro
 | Audit log | `11-audit-log` |
 | Patients list, Register patient drawer, Patient details (WEB-007; fields from `docs/data-dictionary/csv/registration-screen.csv`) | `12-patients`, `12b-register-patient` (full height: `12b-register-patient-1440-full.png`), `12c-patient-details` |
 | Patient import (PAT-S07), Patient selector (PAT-S09) (WEB-007; drafted for approval) | `12d-patient-import`, `12e-patient-selector` |
-| OPD token console (OPD-S05), Create OPD visit (OPD-S01), Record vitals (OPD-S03) (OPD-102; drafted for approval) | `13-opd-token-console`, `13b-opd-create-visit`, `13c-opd-vitals` |
+| OPD token console (OPD-S05), Create OPD visit (OPD-S01), Record vitals (OPD-S03) (OPD-102; drafted for approval) | `13-opd-token-console`, `13b-opd-create-visit`, `13c-opd-vitals` (full height: `13b-opd-create-visit-1440-full.png`, `13c-opd-vitals-1440-full.png`) |
 
 Each group in the Administration panel (`02`) links to its page.

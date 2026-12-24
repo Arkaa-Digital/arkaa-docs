@@ -301,9 +301,8 @@ kbd { font: 600 11px var(--font); padding: 1px 5px; border: 1px solid currentCol
 .pbanner { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--accent-soft); margin-bottom: 8px; }
 .pbanner .pb-av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: #fff; font-weight: 700; }
 .pbanner b { display: block; } .pbanner small { color: var(--text-muted); }
-.vit.amber .input { border-color: var(--wait-text); } .vit.amber .hint { color: var(--wait-text); font-weight: 600; }
 .vit.red .input { border-color: var(--err); } .vit.red .hint { color: var(--err); font-weight: 600; }
-.notice.err { background: var(--err-bg); color: var(--err); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
 .opd-console > * { min-width: 0; }
 @media (max-width: 1100px) { .opd-console { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .drawer.opd footer { flex-wrap: wrap; } .drawer.opd footer .btn { flex: 1 1 auto; } .drawer.opd footer .btn-primary { flex-basis: 100%; } }
