@@ -408,6 +408,42 @@ selector = f"""<div class="scrim top"></div><div class="picker" role="dialog" ar
 <p class="picker-meta">Restricted patients are not listed; staff with the restricted-records permission find them by the full UHID. Dues are shown only to staff who can view bills.</p>
 <footer><button class="btn btn-quiet">{ic("plus")}Register new patient</button><span class="spacer"></span><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Select Imran Shaikh</button></footer></div>"""
 
+# 13-13c. OPD front desk and nurse (OPD-102): token console OPD-S05, create visit OPD-S01, vitals OPD-S03.
+# Conservative rules (owner-delegated): the console lists only the chosen doctor's queue at the current facility;
+# no identity numbers, address or diagnosis on queue screens; a red vital is saved only after "value confirmed";
+# payer class is cash only in Phase 1; VIP and emergency priority need a reason; every action is audited.
+pbanner = lambda name, sub: f'<div class="pbanner"><div class="pb-av" aria-hidden="true">{"".join(w[0] for w in name.split()[:2])}</div><div><b>{name}</b><small>{sub}</small></div></div>'
+q = [("<b class=tok>12</b>", "Kavita Rao<span class=sub>UHID 100301 &middot; 67 Y / F</span>", "Follow-up", st("s-info", "Senior citizen"), st("s-ok", "Vitals done"), "34 min", st("s-err", "BP high")),
+     ("<b class=tok>13</b>", "Imran Shaikh<span class=sub>UHID 100322 &middot; 58 Y / M</span>", "New", "", st("s-wait", "Waiting"), "21 min", ""),
+     ("<b class=tok>14</b>", "Sunita Pawar<span class=sub>UHID 100340 &middot; 29 Y / F</span>", "Review", "", st("s-ok", "Vitals done"), "12 min", ""),
+     ("<b class=tok>9</b>", "Ravi Kulkarni<span class=sub>UHID 100245 &middot; 42 Y / M</span>", "New", "", st("s-off", "Skipped once"), "48 min", "")]
+console_body = '<div class="crumb"><a href="#">Home</a> / OPD queue</div><div class="page-head"><div><h1>OPD queue</h1><p>Tokens for one doctor today at City Care Hospital, Pune.</p></div><div class="actions"><button class="btn btn-primary">' + ic("plus") + 'Create OPD visit</button></div></div>' + f"""
+<section class="card"><div class="toolbar">{sel("Doctor", "Dr Neha Kulkarni, General Medicine")}{field("Date", "24-12-2026")}
+<button class="chip-filter on">Waiting<b>4</b></button><button class="chip-filter">In consultation<b>1</b></button><button class="chip-filter">Done<b>11</b></button></div></section>
+<div class="opd-console">
+<section class="card"><div class="card-head"><h2>Queue</h2><span class="spacer"></span><span class="muted">Priority tokens are called first</span></div>
+{table(["Token", "Patient", "Visit type", "Priority", "Status", "Waiting", "Vitals"], q, sorted_col=-1)}</section>
+<section class="card opd-now" aria-label="Current token"><div class="card-head"><h2>Now calling</h2></div>
+<div class="now-tok"><small>Token</small><b>11</b><span>Meera Joshi &middot; 35 Y / F &middot; New</span>{st("s-info", "Called 2 min ago")}</div>
+<div class="now-act"><button class="btn btn-primary">Call next <kbd>F2</kbd></button><button class="btn btn-secondary">Recall</button><button class="btn btn-secondary">Skip</button><button class="btn btn-secondary">Open vitals</button><button class="btn btn-secondary">Transfer</button><button class="btn btn-danger-quiet">Left without being seen</button></div>
+<p class="muted">A called token must be finished or skipped before the next is called. A token skipped twice is called only by Recall.</p></section>
+</div>"""
+visit_drawer = f"""<div class="scrim"></div><aside class="drawer opd" role="dialog" aria-label="Create OPD visit"><header><h2>Create OPD visit</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body">{pbanner("Imran Shaikh", "UHID 100322 &middot; 58 Y / M &middot; 99XXXXXX43")}<button class="btn btn-quiet">Change patient</button>
+<div class="form-grid">{sel("Department", "General Medicine", True)}{sel("Doctor", "Dr Neha Kulkarni (4 waiting)", True, "Doctors of this department working today")}{sel("Visit type", "Follow-up", True, "Free follow-up: last visit with Dr Kulkarni 5 days ago")}{sel("Payer", "Cash", True, "Insurance and corporate payers come later")}{sel("Priority", "None", hint="Senior citizen needs age 60 or more; VIP and emergency need a reason")}</div>
+<div class="notice" role="status">{ic("alert")}<div><b>Already waiting today</b><small>Imran Shaikh has a waiting visit with Dr Kulkarni (token 13). Enter a reason to create another visit.</small></div></div>
+<div class="field"><label>Reason for another visit <span class=req>*</span></label><textarea class="input" rows="2" aria-label="Reason for another visit"></textarea><div class="hint">5 to 200 characters; kept with the visit</div></div></div>
+<footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-secondary">Save and print token slip</button><button class="btn btn-primary">Create visit</button></footer></aside>"""
+vit = lambda label, value, unit, hint, cls="", note="": f'<div class="field vit {cls}"><label>{label}</label><span class="unit"><input class="input" value="{value}" aria-label="{label}"> {unit}</span><div class="hint">{note or hint}</div></div>'
+vitals_drawer = f"""<div class="scrim"></div><aside class="drawer wide opd" role="dialog" aria-label="Record vitals"><header><h2>Record vitals</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body">{pbanner("Kavita Rao", "UHID 100301 &middot; 67 Y / F &middot; Token 12 &middot; Dr Neha Kulkarni")}
+<div class="form-grid">{vit("Height", "158", "cm", "30 to 250")}{vit("Weight", "71", "kg", "0.5 to 350")}{vit("BMI", "28.4", "kg/m&sup2;", "", "amber", "Overweight (25 to 29.9); calculated")}{vit("Temperature", "98.6", "&deg;F", "Saved in &deg;C (37.0)")}{vit("Pulse", "88", "/min", "Normal 60 to 100")}{vit("Respiratory rate", "18", "/min", "Normal 10 to 20")}{vit("Blood pressure, systolic", "190", "mm Hg", "", "red", "Very high (180 or more)")}{vit("Blood pressure, diastolic", "110", "mm Hg", "", "red", "Very high (110 or more)")}{vit("SpO2", "97", "%", "Normal 95 to 100")}{vit("Pain score", "2", "of 10", "0 to 10")}{vit("Blood glucose", "", "mg/dL", "Choose fasting, random or after food")}{sel("Glucose taken", "Random")}</div>
+<div class="notice err" role="alert">{ic("alert")}<div><b>Blood pressure is very high</b><small>Check the reading again. It is saved only when you confirm it, and the doctor sees a red flag.</small></div></div>
+{chk("I checked the reading again and the value is correct", True)}
+<h3 class="sec">Earlier today</h3>{table(["Recorded", "By", "BP", "Pulse", "SpO2"], [("24-12-2026 10:05", "Nurse Priya Nair", "186 / 108", "90", "96")], sorted_col=0)}
+<div class="hint">Corrections add a new entry; earlier entries are kept and the latest is used.</div></div>
+<footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Save vitals <kbd>Ctrl+S</kbd></button></footer></aside>"""
+
 PAGES = {
     "01-app-shell": shell("Home", home_body, "Home", avatar=True, overlay=avatar_menu),
     "02-administration-panel": shell("Administration", home_body, "Home", gear=True, overlay=mega),
@@ -435,6 +471,9 @@ PAGES = {
     "12c-patient-details": shell("Patient details", detail_body, "Patients"),
     "12d-patient-import": shell("Import patients", patients_body, "Patients", overlay=import_drawer),
     "12e-patient-selector": shell("Select patient", home_body, "Home", overlay=selector),
+    "13-opd-token-console": shell("OPD queue", console_body, "OPD queue"),
+    "13b-opd-create-visit": shell("Create OPD visit", console_body, "OPD queue", overlay=visit_drawer),
+    "13c-opd-vitals": shell("Record vitals", console_body, "OPD queue", overlay=vitals_drawer),
 }
 
 if __name__ == "__main__":
