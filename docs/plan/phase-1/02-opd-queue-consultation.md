@@ -294,5 +294,5 @@ Why four: OPD needs one small change in the platform (doctor search and user lin
 - Q6: printed name, qualification, council and registration number with a wet-signature space; no digital signature.
 - Q7: generic name mandatory and printed first in capitals; brand optional.
 - Q8: the listed priority categories; VIP priority only with `OPD.QUEUE.VIP`; every priority audited.
-- Q9: doctors of the same facility see earlier visits read-only and access-audited; other facilities only with a grant to both.
+- Q9: a doctor sees a patient's earlier visits (read-only, access-audited) only while that doctor has an open visit or consultation with the patient at the facility, or through audited emergency access with a reason; facility membership alone is not enough, and other facilities need a grant to both.
 - Q10: billing re-prices on transfer; any refund goes through the normal refund approval.

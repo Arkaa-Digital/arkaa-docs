@@ -183,6 +183,6 @@ The Phase 0 stories CORE-019 and WEB-007 must be merged first; they carry the re
 - Q1: store only the last 4 Aadhaar digits plus a keyed hash for the duplicate search; the full number is not kept. CORE-019 (arkaa-platform#72) currently stores the full number encrypted, so it is changed to this before PAT-101 starts; until then no screen captures Aadhaar.
 - Q2: caste category is not collected at registration.
 - Q3: CR80 card PDF as the default template; A6 paper card seeded as a second template, chosen per facility.
-- Q4: the public QR page shows genuine or not, facility, issue date, UHID, first name and masked mobile only.
+- Q4: the QR carries an opaque verification reference, not the UHID; the public page answers only genuine or not, the facility and the issue date. Patient details (UHID, name, masked mobile) show only after sign-in with patient view access. AC-PAT1-02 changes accordingly.
 - Q5: gender has no default; the user must choose.
 - Q6: reprints are free in Phase 1 and every reprint is audited with a reason.
