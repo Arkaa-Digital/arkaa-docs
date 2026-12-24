@@ -28,5 +28,6 @@ Static mock-ups of the app shell and the Administration screens, using the appro
 | Cashier desk (BILL-S02), Collect payment (BILL-S01) (BILL-103; drafted for approval) | `14-billing-cashier-desk`, `14b-billing-collect` (full height: `-1440-full.png`) |
 | Billing services and edit (BILL-S10), Tax categories and new version (BILL-S11), Tariff and bulk revise (BILL-S09), Bill search, detail and reprint (BILL-S05), Credit notes and refunds (BILL-S07), Open and close cash session, Day-end (BILL-S13), GST outward register, Request cancel, Request credit note, Request refund, Pay refund (BILL-103 part 2; drafted for approval) | `14c` to `14t` (full height: `14d`, `14n`, `14o` `-1440-full.png`) |
 | Pharmacy dispense counter (PHM-S04), Counter sale (PHM-S05) (PHM-103; drafted for approval) | `15-pharmacy-dispense-counter`, `15b-pharmacy-counter-sale` (full height: `-1440-full.png`) |
+| Medicines and edit (PHM-S01), Stock, batch movements and adjustment request (PHM-S02), Opening stock import (PHM-S03), Returns: approve and request (PHM-S06), Outlet (PHM-S07), Schedule H1 register (PHM-S08) (PHM-103 part 2; drafted for approval; adjustment approval uses the My Tasks drawer `08g`) | `15c` to `15l` (full height: `15d`, `15h`, `15i` `-1440-full.png`) |
 
 Each group in the Administration panel (`02`) links to its page.
