@@ -289,3 +289,33 @@ textarea.input { height: auto; padding: 8px 10px; width: 100%; resize: vertical;
 .imp .body { align-content: start; }
 .imp .body { grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; }
 .imp .body .table-wrap { overflow-x: auto; overflow-y: visible; }
+/* PAT-102: patient banner PAT-S02, print panel, reprint dialog */
+.banner { display: flex; align-items: center; gap: 16px; padding: 12px 16px; margin-bottom: 16px; flex-wrap: wrap; }
+.banner .ph { width: 48px; height: 48px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); display: grid; place-items: center; font-weight: 700; flex: none; }
+.banner .who { display: grid; min-width: 160px; }
+.banner .who b { font-size: 18px; }
+.banner .uhid { display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: 13px; }
+.icon-btn.sm { width: 24px; height: 24px; }
+.icon-btn.sm svg { width: 14px; height: 14px; }
+.banner dl { display: flex; gap: 24px; margin: 0; flex-wrap: wrap; }
+.banner dt { color: var(--text-muted); font-size: 12px; }
+.banner dd { margin: 0; font-weight: 600; }
+.banner .flags { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.banner-demo { padding: 0 0 12px; }
+.banner-demo .banner { margin: 0 16px; }
+.page-head.slim { align-items: end; margin-bottom: 12px; }
+.page-head.slim .tabs { margin: 0; flex: 1; }
+.act-menu { top: 236px; right: 24px; width: 200px; padding: 6px; }
+.done-panel { align-content: start; }
+.done-panel .state { padding: 24px 16px 8px; }
+.done-panel h3 { margin: 12px 0 4px; color: var(--text); }
+.big-uhid { font-size: 24px; font-weight: 700; color: var(--text); margin: 0; }
+.picker.narrow { width: min(520px, calc(100vw - 32px)); }
+.picker .body { padding: 8px 16px 16px; display: grid; gap: 12px; }
+.picker .body .picker-meta { margin: 8px 0 0; }
+.picker fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.picker legend { font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+.radio-row { display: flex; align-items: center; gap: 8px; }
+@media (max-width: 640px) { .banner .flags { margin-left: 0; } .banner dl { gap: 16px; } .act-menu { top: 300px; right: 12px; } }
+.page-head.slim ~ section.card + section.card { margin-top: 16px; }
+@media (max-width: 640px) { .picker.narrow { width: 100vw; } }
