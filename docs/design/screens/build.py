@@ -449,11 +449,11 @@ vitals_drawer = f"""<div class="scrim"></div><aside class="drawer wide opd" role
 # may replace a medicine, with a reason; payment before hand over (Q7); Schedule H and H1 counter lines need the
 # prescriber's name, registration number and prescription date (Q5); Schedule X and NDPS items cannot be sold.
 ptot = lambda k, v, cls="": f'<div class="pt-row {cls}"><span>{k}</span><b>{v}</b></div>'
-waiting_rx = [("Meera Joshi<span class=sub>RX-2026-000812 &middot; 10:31 &middot; 2 items</span>",),
-              ("Kavita Rao<span class=sub>RX-2026-000809 &middot; 10:02 &middot; 3 items</span>",),
-              ("Arjun Desai<span class=sub>RX-2026-000771 &middot; 22-12-2026 &middot; 1 item left</span>",)]
-dl = [("PARACETAMOL 500 mg tablet<span class=sub>Calpol &middot; prescribed 10</span>", "B24817 &middot; exp 08/2027<span class=sub>Earliest expiry, 340 available</span>", "10", "&#8377; 18.40"),
-      ("CETIRIZINE 10 mg tablet<span class=sub>Okacet, replaces prescribed brand &middot; prescribed 5</span>", "C11902 &middot; exp 02/2027 " + st("s-wait", "Near expiry") + "<span class=sub>Earliest expiry, 60 available</span>", "5", "&#8377; 9.50")]
+waiting_rx = [("Meera Joshi<span class=sub>RX-2026-000812 &middot; Dr Neha Kulkarni &middot; 10:31 &middot; 2 items</span>",),
+              ("Kavita Rao<span class=sub>RX-2026-000809 &middot; Dr Neha Kulkarni &middot; 10:02 &middot; 3 items</span>",),
+              ("Arjun Desai " + st("s-wait", "Partly given") + "<span class=sub>RX-2026-000771 &middot; Dr Arun Mehta &middot; 22-12-2026 &middot; 1 item left</span>",)]
+dl = [("PARACETAMOL 500 mg tablet<span class=sub>Prescribed 10, given 0, remaining 10</span>", "B24817 &middot; exp 08/2027<span class=sub>Earliest expiry, 340 available</span>", "10", "&#8377; 18.40"),
+      ("CETIRIZINE 10 mg tablet<span class=sub>Prescribed 5, given 0, remaining 5<br>Other brand of the same generic and strength; reason: prescribed brand out of stock</span>", "C11902 &middot; exp 02/2027 " + st("s-wait", "Near expiry") + "<span class=sub>Earliest expiry, 60 available</span>", "5", "&#8377; 9.50")]
 def counter(tab, banner, lines_html, bar, extra=""):
     return '<div class="crumb"><a href="#">Home</a> / Pharmacy</div><div class="page-head"><div><h1>Dispense counter</h1><p>Main pharmacy, City Care Hospital, Pune &middot; licence valid to 31-03-2028</p></div><div class="actions"><button class="btn btn-secondary">Stock</button><button class="btn btn-secondary">Returns</button></div></div>' + f"""
 <div class="tabs"><a href="#" class="{"on" if tab == "rx" else ""}">Prescriptions</a><a href="#" class="{"on" if tab == "sale" else ""}">Counter sale</a></div>
@@ -462,12 +462,12 @@ def counter(tab, banner, lines_html, bar, extra=""):
 <section class="card"><div class="card-head"><h2>{"Dispensation DS-2026-001245" if tab == "rx" else "Counter sale"}</h2><span class="spacer"></span>{st("s-bill", "Billed") if tab == "rx" else st("s-wait", "Draft")}</div>
 <div class="section">{banner}</div>{lines_html}{extra}
 {bar}</section></div>"""
-rx_lines = table(["Medicine", "Batch", "Qty", "Amount"], dl, sorted_col=-1) + f"""<div class="phm-foot"><div class="hint">Batches are offered earliest expiry first; expired batches are never offered. A different brand of the same generic, strength and form needs a reason. Prices are MRP including GST.</div>
+rx_lines = table(["Medicine", "Batch", "Qty", "Amount"], dl, sorted_col=-1) + f"""<div class="phm-foot"><div class="hint">Batches are offered earliest expiry first; expired batches are never offered. A different brand of the same generic, strength and form needs a reason. Prices are MRP including GST. Confirm reserves the stock and Bill creates the bill; both are done for this dispensation.</div>
 <div class="phm-totals">{ptot("Total (MRP, incl. GST)", "&#8377; 27.90")}{ptot("Round off", "&#8377; 0.10")}{ptot("Net payable", "&#8377; 28.00", "net")}<small>Bill BS/2627/000325 &middot; Rupees Twenty Eight Only</small></div></div>"""
 rx_bar = '<div class="savebar phm-bar"><span>Collect &#8377; 28.00 before hand over</span><button class="btn btn-secondary">Cancel</button><button class="btn btn-secondary" disabled>Hand over</button><button class="btn btn-primary">Collect <kbd>F9</kbd></button></div>'
-sale_lines = table(["Medicine", "Batch", "Qty", "Amount"], [("AZITHROMYCIN 500 mg tablet " + st("s-info", "Schedule H1") + "<span class=sub>Azee</span>", "A55120 &middot; exp 11/2027<span class=sub>Earliest expiry, 42 available</span>", "3", "&#8377; 71.40")], sorted_col=-1) + f"""<div class="section"><input class="input" placeholder="Add medicine by name, generic or barcode" aria-label="Add medicine">
+sale_lines = table(["Medicine", "Batch", "Qty", "Amount"], [("CEFIXIME 200 mg tablet " + st("s-info", "Schedule H1") + "<span class=sub>Strip of 10</span>", "F30418 &middot; exp 11/2027<span class=sub>Earliest expiry, 42 available</span>", "10", "&#8377; 109.00")], sorted_col=-1) + f"""<div class="section"><input class="input" placeholder="Add medicine by name, generic or barcode" aria-label="Add medicine">
 <h3 class="sec">Prescriber (needed for Schedule H and H1 medicines)</h3><div class="form-grid">{field("Prescriber name", "Dr S Deshpande", True)}{field("Registration number", "MMC 2011/04/1234", True)}{field("Prescription date", "23-12-2026", True, "Within the last 30 days")}<div class="field"><label>Prescription scan</label><button class="btn btn-secondary">Attach file</button><div class="hint">Optional; PDF or image up to 5 MB</div></div></div>
-<div class="hint">The sale is entered in the Schedule H1 register at hand over. Schedule X and narcotic items cannot be sold from this counter.</div></div>"""
+<div class="hint">The sale is entered in the Schedule H1 register at hand over. Schedule H1 items cannot be returned. Schedule X and narcotic or psychotropic (NDPS) items cannot be sold from this counter.</div></div>"""
 sale_bar = '<div class="savebar phm-bar"><span>Walk-in sale</span><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Confirm <kbd>Ctrl+Enter</kbd></button></div>'
 dispense_body = counter("rx", pbanner("Meera Joshi", "UHID 100311 &middot; 35 Y / F &middot; 90XXXXXX17 &middot; RX-2026-000812, Dr Neha Kulkarni, 24-12-2026"), rx_lines, rx_bar)
 sale_body = counter("sale", '<div class="form-grid">' + field("Patient or walk-in name", "Rohan Sawant", True, "Pick a registered patient or type a walk-in name") + field("Mobile", "98XXXXXX10", True, "Masked once saved") + '</div>', sale_lines, sale_bar)
