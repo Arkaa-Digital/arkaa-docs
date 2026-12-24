@@ -306,3 +306,14 @@ kbd { font: 600 11px var(--font); padding: 1px 5px; border: 1px solid currentCol
 .opd-console > * { min-width: 0; }
 @media (max-width: 1100px) { .opd-console { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .drawer.opd footer { flex-wrap: wrap; } .drawer.opd footer .btn { flex: 1 1 auto; } .drawer.opd footer .btn-primary { flex-basis: 100%; } }
+
+/* 15-15b Pharmacy counter (PHM-103) */
+.phm-desk { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; align-items: start; }
+.phm-desk > * { min-width: 0; } .phm-desk.single { grid-template-columns: minmax(0, 1fr); }
+.phm-foot { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; padding: 16px; }
+.phm-totals { display: grid; gap: 6px; } .phm-totals small { color: var(--text-muted); text-align: right; }
+.pt-row { display: flex; justify-content: space-between; } .pt-row.net { border-top: 1px solid var(--border); padding-top: 8px; font-size: 18px; }
+.phm-desk .section { display: grid; gap: 8px; }
+.phm-bar { position: static; } .phm-bar .btn[disabled] { opacity: .5; cursor: not-allowed; }
+@media (max-width: 1100px) { .phm-desk, .phm-foot { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .phm-bar { flex-wrap: wrap; height: auto; padding: 8px 16px; } .phm-bar span { flex-basis: 100%; } .phm-bar .btn { flex: 1 1 auto; } }
