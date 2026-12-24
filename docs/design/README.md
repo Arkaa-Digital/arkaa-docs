@@ -20,7 +20,7 @@ Static mock-ups of the app shell and the Administration screens, using the appro
 | Workflow runs, Run detail (retry, skip, cancel; personal details hidden) | `08d-workflow-runs`, `08e-workflow-run-detail` |
 | My tasks, Approve task drawer | `08f-my-tasks`, `08g-my-tasks-approve` |
 | Security and sign-in | `09-security-and-sign-in` |
-| Identity providers list, Add provider (connection test passed and failed), Delete provider (WEB-031; drafted for approval) | `09b-security-identity-providers`, `09c-security-add-provider`, `09d-security-provider-test-failed`, `09e-security-delete-provider` |
+| Identity providers list, Provider drawer (test passed and failed), Delete provider (WEB-031; drafted for approval) | `09b-security-identity-providers`, `09c-security-add-provider`, `09d-security-provider-test-failed`, `09e-security-delete-provider` |
 | Licences | `10-licences` |
 | Audit log | `11-audit-log` |
 | Patients list, Register patient drawer, Patient details (WEB-007; fields from `docs/data-dictionary/csv/registration-screen.csv`) | `12-patients`, `12b-register-patient` (full height: `12b-register-patient-1440-full.png`), `12c-patient-details` |
