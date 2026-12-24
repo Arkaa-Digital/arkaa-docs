@@ -483,7 +483,7 @@ worklist_body = '<div class="crumb"><a href="#">Home</a> / My patients</div><div
 <div class="tabs"><a href="#" class="on">Waiting <b>3</b></a><a href="#">Vitals done <b>2</b></a><a href="#">In consultation <b>1</b></a><a href="#">Completed <b>11</b></a></div>
 <section class="card wl">{table(["Token", "Patient", "Visit type", "Waiting", "Vitals", ""], wl, sorted_col=-1)}
 <div class="pager">The list refreshes by itself. Vitals are recorded without high or low flags until the reference ranges are confirmed.</div></section>"""
-rx = [("PARACETAMOL<span class=sub>Calpol &middot; 500 mg tablet &middot; oral &middot; take with water</span>", "1 tab", "1-0-1<span class=sub>morning, night</span>", "5 days", "10", "After food"),
+rx = [("PARACETAMOL<span class=sub>500 mg tablet &middot; oral &middot; take with water</span>", "1 tab", "1-0-1<span class=sub>morning, night</span>", "5 days", "10", "After food"),
       ("CETIRIZINE<span class=sub>10 mg tablet &middot; oral</span>", "1 tab", "0-0-1<span class=sub>night</span>", "5 days", "5", "Any time")]
 ta = lambda label, value, rows=3, req=False: f'<div class="field"><label>{label}{" <span class=req>*</span>" if req else ""}</label><textarea class="input" rows="{rows}" aria-label="{label}">{value}</textarea></div>'
 consult_body = '<div class="crumb"><a href="#">Home</a> / <a href="#">My patients</a> / Meera Joshi</div>' + f"""
