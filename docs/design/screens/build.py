@@ -471,6 +471,40 @@ sale_lines = table(["Medicine", "Batch", "Qty", "Amount"], [("CEFIXIME 200 mg ta
 sale_bar = '<div class="savebar phm-bar"><span>Walk-in sale</span><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Confirm <kbd>Ctrl+Enter</kbd></button></div>'
 dispense_body = counter("rx", pbanner("Meera Joshi", "UHID 100311 &middot; 35 Y / F &middot; 90XXXXXX17 &middot; RX-2026-000812, Dr Neha Kulkarni, 24-12-2026"), rx_lines, rx_bar)
 sale_body = counter("sale", '<div class="form-grid">' + field("Patient or walk-in name", "Rohan Sawant", True, "Pick a registered patient or type a walk-in name") + field("Mobile", "98XXXXXX10", True, "Masked once saved") + '</div>', sale_lines, sale_bar)
+# 13d-13e. OPD doctor screens (OPD-103): worklist OPD-S02, consultation OPD-S04. Conservative rules (owner-delegated):
+# the worklist lists only the signed-in doctor's visits today at the current facility; earlier visits are shown
+# read-only and access-audited only while this visit is open; free-text provisional diagnosis until the ICD-10
+# licence is confirmed (Q3); no vitals flags until sign-off (Q5); generic name first in capitals (Q7); a signed
+# note never changes, corrections are addenda.
+wl = [("<b class=tok>13</b>", "Imran Shaikh<span class=sub>58 Y / M</span>", "Follow-up", "21 min", "Not yet", rowmenu("Imran Shaikh")),
+      ("<b class=tok>15</b>", "Farah Khan<span class=sub>41 Y / F</span>", "New", "9 min", "Not yet", rowmenu("Farah Khan")),
+      ("<b class=tok>16</b>", "Vijay Patil<span class=sub>63 Y / M</span>", "New", "4 min", "Not yet", rowmenu("Vijay Patil"))]
+worklist_body = '<div class="crumb"><a href="#">Home</a> / My patients</div><div class="page-head"><div><h1>My patients today</h1><p>Dr Neha Kulkarni &middot; General Medicine &middot; City Care Hospital, Pune &middot; 24-12-2026</p></div><div class="actions"><button class="btn btn-primary">Call next <kbd>F2</kbd></button></div></div>' + f"""
+<div class="tabs"><a href="#" class="on">Waiting <b>3</b></a><a href="#">Vitals done <b>2</b></a><a href="#">In consultation <b>1</b></a><a href="#">Completed <b>11</b></a></div>
+<section class="card">{table(["Token", "Patient", "Visit type", "Waiting", "Vitals", ""], wl, sorted_col=-1)}
+<div class="pager">The list refreshes by itself. Vitals are recorded without high or low flags until the reference ranges are confirmed.</div></section>"""
+rx = [("PARACETAMOL<span class=sub>Calpol &middot; 500 mg tablet &middot; oral</span>", "1 tab", "1-0-1<span class=sub>morning, night</span>", "5 days", "10", "After food"),
+      ("CETIRIZINE<span class=sub>10 mg tablet &middot; oral</span>", "1 tab", "0-0-1<span class=sub>night</span>", "5 days", "5", "Any time")]
+ta = lambda label, value, rows=3, req=False: f'<div class="field"><label>{label}{" <span class=req>*</span>" if req else ""}</label><textarea class="input" rows="{rows}" aria-label="{label}">{value}</textarea></div>'
+consult_body = '<div class="crumb"><a href="#">Home</a> / <a href="#">My patients</a> / Meera Joshi</div>' + f"""
+<div class="consult-head">{pbanner("Meera Joshi", "UHID 100311 &middot; 35 Y / F &middot; 90XXXXXX17 &middot; Token 11 &middot; New visit OP-2026-000449")}</div>
+<div class="consult">
+<aside class="consult-side"><section class="card"><div class="card-head"><h2>Vitals</h2><span class="spacer"></span><span class="muted">10:12</span></div>
+<div class="kv-grid one">{kv("Blood pressure", "128 / 84 mm Hg")}{kv("Pulse", "92 /min")}{kv("Temperature", "37.8 &deg;C")}{kv("SpO2", "98 %")}{kv("Weight, BMI", "62 kg, 23.1")}</div>
+<div class="pager">Reference ranges are not yet confirmed: no value is flagged; read every reading.</div></section>
+<section class="card"><div class="card-head"><h2>Earlier visits</h2></div><div class="kv-grid one">{kv("02-11-2026, Dr Arun Mehta", "Acute gastritis (provisional)")}</div>
+<div class="pager">Shown while this visit is open. Every view is recorded in the audit log.</div></section></aside>
+<section class="card consult-note"><div class="card-head"><h2>Consultation</h2><span class="spacer"></span>{st("s-wait", "Draft")}</div><div class="section">
+{ta("Chief complaints", "Fever and sore throat for 3 days", 2, True)}{ta("History", "No known allergies. No chronic illness.", 2)}{ta("Examination", "Throat congested, no exudate. Chest clear.", 2)}
+<h3 class="sec">Diagnosis</h3><div class="dx-row">{field("Diagnosis", "Acute upper respiratory infection", True)}{sel("Certainty", "Provisional")}{chk("Primary", True)}</div>
+<button class="btn btn-quiet">{ic("plus")}Add diagnosis</button><div class="hint">Free text until the ICD-10 code list is licensed; up to 10 diagnoses.</div>
+{ta("Advice", "Warm saline gargles. Plenty of fluids. Return if fever lasts beyond 3 days.", 2)}
+<div class="form-grid">{field("Follow-up after", "7 days", hint="Or pick a date; 31-12-2026")}</div></div></section>
+<section class="card consult-rx"><div class="card-head"><h2>Prescription</h2></div>
+{table(["Medicine", "Dose", "Frequency", "Duration", "Qty", "Food"], rx, sorted_col=-1)}
+<div class="section"><input class="input" placeholder="Add medicine by generic or brand name" aria-label="Add medicine"><div class="hint">Generic name is printed first in capitals. Quantity is calculated for tablets and capsules and can be changed.</div></div></section>
+</div>
+<div class="savebar consult-bar"><span>Draft saved 10:24</span><button class="btn btn-secondary">Print prescription</button><button class="btn btn-primary">Sign and complete <kbd>Ctrl+Enter</kbd></button></div>"""
 
 PAGES = {
     "01-app-shell": shell("Home", home_body, "Home", avatar=True, overlay=avatar_menu),
@@ -504,6 +538,8 @@ PAGES = {
     "13c-opd-vitals": shell("Record vitals", console_body, "OPD queue", overlay=vitals_drawer),
     "15-pharmacy-dispense-counter": shell("Dispense counter", dispense_body, "Pharmacy"),
     "15b-pharmacy-counter-sale": shell("Counter sale", sale_body, "Pharmacy"),
+    "13d-opd-doctor-worklist": shell("My patients", worklist_body, "OPD queue"),
+    "13e-opd-consultation": shell("Consultation", consult_body, "OPD queue"),
 }
 
 if __name__ == "__main__":
