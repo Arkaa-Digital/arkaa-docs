@@ -1,6 +1,6 @@
 # Phase 1 feature 3 - Billing with GST
 
-Status: all sections complete; waiting on the owner's answers to the open questions. Source rules: module spec BILL ([specs-6](../../specs/specs-6-revenue-cycle.md)), HLD section 5 (GST), LLD sections 1, 3, 6 and 7, database standard, CORE-011 number series (invoice series per GST registration per financial year), CORE-006 facility state and GSTIN.
+Status: complete; open questions decided under owner delegation (24 Dec 2026, section 9) for the owner's later review.
 
 ## 1. Problem statement
 - **Who:** cashiers and billing staff, the billing manager who keeps prices, accounts staff who check the day's cash, the hospital's auditor and tax adviser, and patients who pay.
@@ -341,3 +341,15 @@ Why four: the number series change belongs to the platform repository and cannot
 | Q8 | Facilities without a GST registration (a clinic giving only exempt services need not register): bill them on a plain facility series `OP_BILL` with no tax, and block taxable items there? | Yes. |
 | Q9 | Invoice cancellation: allow same-day cancel with approval while the session is open, and credit notes after that? | Yes. |
 | Q10 | Partial payment of OP bills (patient pays part now)? | Off in Phase 1 (setting `bill.allow_partial_payment`); credit to patients belongs with IP and corporate billing. |
+
+### Decisions (owner-delegated, conservative, 24 Dec 2026; for the owner's later review)
+- Q1: the `arkaa-billing` repository is needed; creating it is an owner action. BILL-101 and BILL-102 stay blocked until it exists.
+- Q2: rates live only in the tax category master; seeded defaults are marked unconfirmed and no invoice can be issued until the hospital's tax adviser confirms them in the master (including the registration fee treatment).
+- Q3: separate gap-free `INVOICE`, `BILL_OF_SUPPLY` and `CREDIT_NOTE` series per GST registration and financial year (CFG-101).
+- Q4: cashier limit 10 % or Rs 500, whichever is lower; above needs approval; facility setting.
+- Q5: tax per line to 2 decimals; invoice total to the nearest rupee with a round-off line.
+- Q6: refund in the receipt's mode by default; cash refund of a card or UPI payment, or any cash refund above Rs 5,000, needs supervisor approval.
+- Q7: Phase 1 OP services and counter sales use the facility's state (CGST + SGST); the tax adviser confirms before go-live.
+- Q8: facilities without a GST registration bill on `OP_BILL` with no tax and cannot bill taxable items.
+- Q9: same-day cancel with approval while the session is open; credit note after that.
+- Q10: no partial payment in Phase 1.

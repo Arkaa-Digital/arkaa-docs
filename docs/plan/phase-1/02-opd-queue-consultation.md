@@ -1,6 +1,6 @@
 # Phase 1 feature 2 - OPD queue and consultation
 
-Status: all sections complete; waiting on the owner's answers to the open questions. Source rules: module specs ENC, ORD, APT and OPD ([specs-2](../../specs/specs-2-clinical-core-front-office.md)), HLD sections 4 and 5, LLD sections 1, 3, 6 and 7, database standard.
+Status: complete; open questions decided under owner delegation (24 Dec 2026, section 9) for the owner's later review.
 
 ## 1. Problem statement
 - **Who:** front office (creates the visit, runs the token queue), nurses (vitals), doctors (consultation and prescription), patients waiting outside the doctor's room, and the pharmacist who reads the prescription.
@@ -284,3 +284,15 @@ Why four: OPD needs one small change in the platform (doctor search and user lin
 | Q8 | Priority categories and who may use VIP: is the list Senior citizen (60+), Emergency, Differently abled, Pregnant, VIP acceptable, and is VIP restricted to a role? | Yes; VIP priority only for users with `OPD.QUEUE.VIP`; every priority is audited and reported. |
 | Q9 | Should doctors see the last 5 visits of the patient across all doctors of the facility, or only their own? | All doctors of the same facility, read only, access-audited; across facilities only for doctors with a grant to both. |
 | Q10 | When a waiting patient is transferred to another doctor whose fee differs, who settles the difference? | Billing (feature 3) re-prices on `opd.visit.transferred.v1`: extra amount billed, excess refunded through the normal refund approval. |
+
+### Decisions (owner-delegated, conservative, 24 Dec 2026; for the owner's later review)
+- Q1: the `arkaa-opd` repository is needed; creating it is an owner action. OPD-101 stays blocked until it exists.
+- Q2: walk-in tokens only in Phase 1.
+- Q3: free-text and provisional diagnosis only until the owner confirms the ICD-10 licence; no ICD-10 seed ships before that.
+- Q4: 7 days (`opd.followup_window_days`), counted from the last completed paid visit with the same doctor.
+- Q5: OPD-101 records vitals and flags with the proposed adult table but shows no amber or red flag, and no paediatric limits, until the medical director signs the tables off.
+- Q6: printed name, qualification, council and registration number with a wet-signature space; no digital signature.
+- Q7: generic name mandatory and printed first in capitals; brand optional.
+- Q8: the listed priority categories; VIP priority only with `OPD.QUEUE.VIP`; every priority audited.
+- Q9: doctors of the same facility see earlier visits read-only and access-audited; other facilities only with a grant to both.
+- Q10: billing re-prices on transfer; any refund goes through the normal refund approval.

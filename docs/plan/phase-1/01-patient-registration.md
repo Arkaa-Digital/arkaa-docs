@@ -1,6 +1,6 @@
 # Phase 1 feature 1 - Patient registration
 
-Status: all sections complete; waiting on the owner's answers to the open questions. Source rules: module spec PAT ([specs-2](../../specs/specs-2-clinical-core-front-office.md), section PAT), Registration Screen sheet ([registration-screen.csv](../../data-dictionary/csv/registration-screen.csv)), HLD section 5.
+Status: complete; open questions decided under owner delegation (24 Dec 2026, section 9) for the owner's later review.
 
 ## 1. Problem statement
 - **Who:** front-desk staff at a hospital or clinic, and every later user who needs to know which patient they are looking at (nurse, doctor, cashier, pharmacist).
@@ -178,3 +178,11 @@ The Phase 0 stories CORE-019 and WEB-007 must be merged first; they carry the re
 | Q4 | What may the public QR page show? | Genuine/not genuine, facility, issue date, UHID, first name, masked mobile. No age, address or identifiers. |
 | Q5 | Should the gender default stay empty (spec) or MALE (current app)? | Empty; the user must choose. |
 | Q6 | Is a reprint charged? | No charge in Phase 1; reprint is free and audited. |
+
+### Decisions (owner-delegated, conservative, 24 Dec 2026; for the owner's later review)
+- Q1: store only the last 4 Aadhaar digits plus a keyed hash for the duplicate search; the full number is not kept. CORE-019 (arkaa-platform#72) currently stores the full number encrypted, so it is changed to this before PAT-101 starts; until then no screen captures Aadhaar.
+- Q2: caste category is not collected at registration.
+- Q3: CR80 card PDF as the default template; A6 paper card seeded as a second template, chosen per facility.
+- Q4: the public QR page shows genuine or not, facility, issue date, UHID, first name and masked mobile only.
+- Q5: gender has no default; the user must choose.
+- Q6: reprints are free in Phase 1 and every reprint is audited with a reason.

@@ -1,6 +1,6 @@
 # Phase 1 specification - first patient journey
 
-Status: all four feature files complete (DOC-006); waiting on the owner's answers to the open questions. Development of a feature starts only when its file below is complete, has no unanswered open question and is merged to main.
+Status: all four feature files complete; open questions decided under owner delegation on 24 Dec 2026 (section 9 of each file) for the owner's later review. Stories in new repositories wait until the owner creates `arkaa-opd`, `arkaa-billing` and `arkaa-pharmacy`.
 
 ## Goal
 One patient walks through a hospital end to end on Arkaa: registered at the front desk, seen in OPD, billed with correct GST, and given medicines from the pharmacy. Every step runs on the live services (no sample data) in the local demo and on a single on-prem server.
@@ -9,10 +9,10 @@ One patient walks through a hospital end to end on Arkaa: registered at the fron
 
 | # | Feature | Spec file | Builds on (Phase 0) | Depends on (Phase 1) | New stories | Spec status |
 |---|---|---|---|---|---|---|
-| 1 | Patient registration | [01-patient-registration.md](01-patient-registration.md) | CORE-019 patient master, WEB-007 registration screens, CORE-011 number series, CORE-013 file, CORE-014 document | none | 2 | Complete, awaiting owner answers |
-| 2 | OPD queue and consultation | [02-opd-queue-consultation.md](02-opd-queue-consultation.md) | CORE-018 practitioner registry, CORE-020 encounter, CORE-006 organisation (departments), CORE-011 number series, CORE-014 document | 1 | 4 | Complete, awaiting owner answers |
-| 3 | Billing with GST | [03-billing-gst.md](03-billing-gst.md) | CORE-011 invoice series per GSTIN, CORE-006 facility GSTIN and state, CORE-009 settings, CORE-017 approval tasks, CORE-014 document | 1, 2 (OPD charges) | 4 | Complete, awaiting owner answers |
-| 4 | Pharmacy dispensing | [04-pharmacy-dispensing.md](04-pharmacy-dispensing.md) | CORE-018 pharmacists, CORE-011 number series, CORE-013 file import, CORE-017 approval tasks | 2 (prescriptions), 3 (invoice and collect) | 3 | Complete, awaiting owner answers |
+| 1 | Patient registration | [01-patient-registration.md](01-patient-registration.md) | CORE-019 patient master, WEB-007 registration screens, CORE-011 number series, CORE-013 file, CORE-014 document | none | 2 | Complete, decided (owner review) |
+| 2 | OPD queue and consultation | [02-opd-queue-consultation.md](02-opd-queue-consultation.md) | CORE-018 practitioner registry, CORE-020 encounter, CORE-006 organisation (departments), CORE-011 number series, CORE-014 document | 1 | 4 | Complete, decided (owner review) |
+| 3 | Billing with GST | [03-billing-gst.md](03-billing-gst.md) | CORE-011 invoice series per GSTIN, CORE-006 facility GSTIN and state, CORE-009 settings, CORE-017 approval tasks, CORE-014 document | 1, 2 (OPD charges) | 4 | Complete, decided (owner review) |
+| 4 | Pharmacy dispensing | [04-pharmacy-dispensing.md](04-pharmacy-dispensing.md) | CORE-018 pharmacists, CORE-011 number series, CORE-013 file import, CORE-017 approval tasks | 2 (prescriptions), 3 (invoice and collect) | 3 | Complete, decided (owner review) |
 
 Order: 1 → 2 → 3 → 4. Billing masters (BILL-101) and pharmacy masters and stock (PHM-101) can start in parallel with OPD once their open questions are answered; the billing service needs the OPD events (`opd.visit.started.v1`) and the dispensing service needs both the prescription event and the billing invoice API.
 
