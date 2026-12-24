@@ -527,7 +527,7 @@ services_body = head("Billing services", "What can be billed, its SAC or HSN cod
                      f'<button class="btn btn-secondary">Import</button><button class="btn btn-primary">{ic("plus")}New service</button>') + f"""
 <div class="tabs"><a href="#" class="on">Services</a><a href="#">Tax categories</a><a href="#">Tariff</a></div>
 <section class="card"><div class="toolbar"><input class="input" placeholder="Search by code or name" aria-label="Search services">
-<button class="chip-filter on">All<b>7</b></button><button class="chip-filter">Active<b>6</b></button><button class="chip-filter">Inactive<b>1</b></button></div>
+<button class="chip-filter on">All<b>6</b></button><button class="chip-filter">Active<b>5</b></button><button class="chip-filter">Inactive<b>1</b></button></div>
 {table(["Service", "Department", "SAC / HSN", "Tax category", "Revenue head", "Status", ""], svc_rows, sorted_col=0)}{pager(6)}</section>"""
 svc_drawer = f"""<div class="scrim"></div><aside class="drawer" role="dialog" aria-label="Edit service"><header><h2>Medical certificate</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
 <div class="body">{field("Code", "MED_CERT", True, "Capital letters and underscores; cannot be changed after the first bill")}{field("Name", "Medical certificate", True, "Printed on the bill")}{field("Name in local language", "&#2357;&#2376;&#2342;&#2381;&#2351;&#2325;&#2368;&#2351; &#2346;&#2381;&#2352;&#2350;&#2366;&#2339;&#2346;&#2340;&#2381;&#2352;", hint="Optional, printed below the name")}
@@ -546,7 +546,7 @@ tax_body = head("Tax categories", "GST treatment and rate per category, with the
 <div class="tabs"><a href="#">Services</a><a href="#" class="on">Tax categories</a><a href="#">Tariff</a></div>
 <div class="notice" role="note" style="margin-bottom:16px">{ic("alert")}<div><b>Rates are not yet confirmed by your tax adviser</b><small>No bill can be finalised until each category in use is confirmed. CGST and SGST are each half of the rate; the rate in force on the bill date is used and kept on the bill.</small></div></div>
 <section class="card">{table(["Category", "Treatment", "GST rate", "Notification", "Applies from", "Status", ""], tax_rows, sorted_col=0)}</section>"""
-tax_drawer = f"""<div class="scrim"></div><aside class="drawer" role="dialog" aria-label="New version of Services at 18%"><header><h2>New version: Services at 18%</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+tax_drawer = f"""<div class="scrim"></div><aside class="drawer bill-act" role="dialog" aria-label="New version of Services at 18%"><header><h2>New version: Services at 18%</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
 <div class="body">{sel("Treatment", "Taxable", True)}{field("GST rate", "18", True, "Total rate in %; CGST and SGST are each half")}{field("Notification reference", "11/2017-CT(Rate)")}{field("Applies from", "01-01-2027", True, "Not before the last bill with this category (24-12-2026)")}
 {chk("Confirmed by the tax adviser", False, "Record who confirmed it in the note below")}{field("Note", "", hint="5 to 200 characters; kept in the audit log")}
 <h3 class="sec">History</h3>{table(["Applies from", "Rate", "Confirmed", "By"], [("01-04-2026", "18%", "No", "Seeded")], sorted_col=0)}
@@ -564,7 +564,7 @@ tariff_body = head("Tariff", "Cash prices per service at a facility; a doctor's 
 <section class="card"><div class="toolbar bill-filters">{sel("Facility", "City Care Hospital, Pune")}{field("Prices on", "24-12-2026")}{sel("Payer", "Cash")}<div class="field"><label for="tf-q">Service</label><input class="input" id="tf-q" placeholder="Search service"></div></div>
 {table(["Service", "General price", "Doctor prices", "Next change", ""], tariff_rows, sorted_col=0)}
 <div class="section"><div class="hint">Prices exclude tax. A new price applies from the date you choose (tomorrow by default) and closes the earlier one; past prices never change. A service without a price shows red on the cashier desk and cannot be billed.</div></div></section>"""
-tariff_drawer = f"""<div class="scrim"></div><aside class="drawer" role="dialog" aria-label="Bulk revise prices"><header><h2>Bulk revise prices</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+tariff_drawer = f"""<div class="scrim"></div><aside class="drawer bill-act" role="dialog" aria-label="Bulk revise prices"><header><h2>Bulk revise prices</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
 <div class="body">{sel("Services", "All consultation services (4)", True)}{field("Change by", "10", True, "% up; use a minus sign to lower")}{sel("Rounding", "To the nearest &#8377; 10")}{field("Applies from", "01-01-2027", True, "Tomorrow or later")}
 <h3 class="sec">Preview</h3>{table(["Service", "Now", "From 01-01-2027"], [("Consultation, new visit", inr("500.00"), inr("550.00")), ("Dr Neha Kulkarni", inr("600.00"), inr("660.00")), ("Consultation, follow-up", inr("300.00"), inr("330.00"))], sorted_col=-1)}
 <div class="hint">New price rows are created; current prices stay in force until the date. Recorded in the audit log.</div></div>
@@ -582,7 +582,7 @@ reprint = f"""<div class="scrim"></div><div class="confirm" role="alertdialog" a
 <p id="rp-d">The copy is marked "Duplicate for recipient" and the reprint is recorded with your reason.</p>
 {sel("Reason", "Patient lost the copy", True)}
 <div class="row"><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Reprint</button></div></div>"""
-bill_detail = f"""<div class="scrim"></div><aside class="drawer wide" role="dialog" aria-label="Bill INV/2627/000094"><header><h2>Tax invoice INV/2627/000094</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+bill_detail = f"""<div class="scrim"></div><aside class="drawer wide bill-act" role="dialog" aria-label="Bill INV/2627/000094"><header><h2>Tax invoice INV/2627/000094</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
 <div class="body"><dl class="acct-facts"><dt>Patient</dt><dd>Kavita Rao, UHID 100298, 98XXXXXX56</dd><dt>Date</dt><dd>24-12-2026 10:42</dd><dt>GSTIN</dt><dd>27ABCDE1234F1Z5, place of supply 27-Maharashtra</dd><dt>Status</dt><dd>{st("s-ok", "Paid")} Receipt RC-2026-004512, UPI</dd></dl>
 {table(["Service", "Taxable", "CGST + SGST", "Total"], [("Consultation, Dr Neha Kulkarni<span class=sub>SAC 999312 &middot; exempt</span>", inr("500.00"), "-", inr("500.00")), ("Medical certificate<span class=sub>SAC 999312 &middot; 18%</span>", inr("1,000.00"), inr("90.00") + " + " + inr("90.00") + "<span class=sub>9% + 9%</span>", inr("1,180.00"))], sorted_col=-1)}
 <div class="bill-totals" style="margin-top:12px">{tot("Value of exempt supply", inr("500.00"))}{tot("Taxable value", inr("1,000.00"))}{tot("CGST", inr("90.00"))}{tot("SGST", inr("90.00"))}{tot("Net", inr("1,680.00"), "net")}<small>Rupees One Thousand Six Hundred Eighty Only</small></div>
@@ -626,13 +626,13 @@ dayend_body = '<div class="crumb"><a href="#">Home</a> / <a href="#">Billing</a>
 <section class="card"><div class="card-head"><h2>Discounts, cancellations and refunds</h2></div>
 {table(["Type", "Number", "Amount", "Reason", "Approved by"], [("Discount", "BS/2627/000301", inr("100.00"), "Senior citizen", "Within cashier limit"), ("Refund", "RF-2026-000031", inr("300.00"), "Service not rendered", "Anil Gupta"), ("Variance", "Main reception 1", "- " + inr("500.00"), "Change given twice", "Waiting")], sorted_col=-1)}</section>"""
 
-gst_rows = [("24-12-2026", "INV/2627/000094", "Tax invoice", "Kavita Rao", inr("500.00"), inr("1,000.00"), "18%", inr("90.00"), inr("90.00")),
-            ("24-12-2026", "BS/2627/000318", "Bill of supply", "Imran Shaikh", inr("700.00"), inr("0.00"), "-", "-", "-"),
-            ("23-12-2026", "CN/2627/000004", "Credit note", "Arjun Desai", "- " + inr("300.00"), inr("0.00"), "-", "-", "-")]
+gst_rows = [("24-12-2026", "INV/2627/000094", "Tax invoice", "Unregistered", inr("500.00"), inr("1,000.00"), "18%", inr("90.00"), inr("90.00")),
+            ("24-12-2026", "BS/2627/000318", "Bill of supply", "Unregistered", inr("700.00"), inr("0.00"), "-", "-", "-"),
+            ("23-12-2026", "CN/2627/000004", "Credit note", "Unregistered", "- " + inr("300.00"), inr("0.00"), "-", "-", "-")]
 gst_body = '<div class="crumb"><a href="#">Home</a> / <a href="#">Reports</a> / GST outward register</div><div class="page-head"><div><h1>GST outward register</h1><p>Bills and credit notes with taxable value and tax by rate.</p></div><div class="actions"><button class="btn btn-secondary">Export CSV</button></div></div>' + f"""
 <section class="card"><div class="toolbar bill-filters">{sel("GSTIN", "27ABCDE1234F1Z5 (Maharashtra)")}{field("From", "01-12-2026")}{field("To", "24-12-2026")}</div>
-{table(["Date", "Number", "Type", "Recipient", "Exempt value", "Taxable value", "Rate", "CGST", "SGST"], gst_rows, sorted_col=0)}
-<div class="bill-foot"><div class="hint">Credit notes show as negative entries. The export carries no mobile numbers or addresses.</div><div class="bill-totals">{tot("Exempt value", inr("2,48,600.00"))}{tot("Taxable value", inr("12,000.00"))}{tot("CGST", inr("1,080.00"))}{tot("SGST", inr("1,080.00"))}</div></div></section>"""
+{table(["Date", "Number", "Type", "Recipient GSTIN", "Exempt value", "Taxable value", "Rate", "CGST", "SGST"], gst_rows, sorted_col=0)}
+<div class="bill-foot"><div class="hint">Credit notes show as negative entries. The recipient GSTIN is shown only when a registered business paid; the register and its export carry no patient names, mobile numbers or addresses.</div><div class="bill-totals">{tot("Exempt value", inr("2,48,600.00"))}{tot("Taxable value", inr("12,000.00"))}{tot("CGST", inr("1,080.00"))}{tot("SGST", inr("1,080.00"))}</div></div></section>"""
 
 
 PAGES = {
