@@ -290,7 +290,7 @@ Why four: OPD needs one small change in the platform (doctor search and user lin
 - Q2: walk-in tokens only in Phase 1.
 - Q3: free-text and provisional diagnosis only until the owner confirms the ICD-10 licence; no ICD-10 seed ships before that.
 - Q4: 7 days (`opd.followup_window_days`), counted from the last completed paid visit with the same doctor.
-- Q5: OPD-101 records vitals and flags with the proposed adult table but shows no amber or red flag, and no paediatric limits, until the medical director signs the tables off.
+- Q5: OPD-101 records vitals with the proposed adult table, shows no amber or red flag, and shows a visible note next to the vitals that reference ranges are not yet confirmed, so a missing flag is never read as a normal value; no paediatric limits until the medical director signs the tables off.
 - Q6: printed name, qualification, council and registration number with a wet-signature space; no digital signature.
 - Q7: generic name mandatory and printed first in capitals; brand optional.
 - Q8: the listed priority categories; VIP priority only with `OPD.QUEUE.VIP`; every priority audited.

@@ -1,6 +1,6 @@
 # Phase 1 specification - first patient journey
 
-Status: all four feature files complete; open questions decided under owner delegation on 24 Dec 2026 (section 9 of each file) for the owner's later review. Stories in new repositories wait until the owner creates `arkaa-opd`, `arkaa-billing` and `arkaa-pharmacy`.
+Status: all four feature files complete; open questions decided under owner delegation on 24 Dec 2026 (section 9 of each file) for the owner's later review. Stories in new repositories wait until the owner creates `arkaa-opd`, `arkaa-billing` and `arkaa-pharmacy`. Development of a feature starts only when its file below is complete, has no unanswered open question and is merged to main.
 
 ## Goal
 One patient walks through a hospital end to end on Arkaa: registered at the front desk, seen in OPD, billed with correct GST, and given medicines from the pharmacy. Every step runs on the live services (no sample data) in the local demo and on a single on-prem server.
