@@ -1,6 +1,6 @@
 # Phase 1 feature 2 - OPD queue and consultation
 
-Status: all sections complete; waiting on the owner's answers to the open questions. Source rules: module specs ENC, ORD, APT and OPD ([specs-2](../../specs/specs-2-clinical-core-front-office.md)), HLD sections 4 and 5, LLD sections 1, 3, 6 and 7, database standard.
+Status: complete; open questions decided under owner delegation (24 Dec 2026, section 9) for the owner's later review.
 
 ## 1. Problem statement
 - **Who:** front office (creates the visit, runs the token queue), nurses (vitals), doctors (consultation and prescription), patients waiting outside the doctor's room, and the pharmacist who reads the prescription.
@@ -68,7 +68,7 @@ Only a practitioner of type `DOCTOR` with status `ACTIVE` in the practitioner re
 5. After signing, the doctor can add an **addendum** (text, time-stamped, signed) but cannot change the note or prescription. A wrong prescription is withdrawn with a reason (published as `opd.prescription.withdrawn.v1`) and a new one issued in an addendum, while the pharmacy has not dispensed it.
 
 **E. Verify a prescription**
-1. The QR on the prescription opens the document service public verification page (CORE-014): "Genuine prescription issued by <facility> on <date> by Dr <name>, <council> registration <no>", patient first name and the medicine count. No medicines or diagnoses are shown.
+1. The QR on the prescription opens the document service public verification page (CORE-014): "Genuine prescription issued by <facility> on <date> by Dr <name>, <council> registration <no>" and the medicine count, reached through an opaque verification reference. No patient details, medicines or diagnoses are shown; patient details only after sign-in (same rule as registration Q4).
 
 ### Errors
 | Situation | Code | What the user sees |
@@ -230,7 +230,7 @@ Layout follows the approved theme and component kit (WEB-024, WEB-026), the app 
 | AC-OPD-16 | Given a complete note with 2 prescription lines, when Sign and complete is pressed, then the visit is `COMPLETED`, the encounter is `FINISHED`, the prescription has a number from the `PRESCRIPTION` series, `opd.visit.completed.v1` and `opd.prescription.issued.v1` (with 2 lines) are published, and an A5 PDF opens showing the doctor's council and registration number and a QR. |
 | AC-OPD-17 | Given a signed note, when anyone tries to change it, then `OPD_CONSULTATION_SIGNED` is returned; an addendum is saved with time and signer and shows below the note and on reprints. |
 | AC-OPD-18 | Given an issued prescription not yet dispensed, when the doctor withdraws it with a reason, then its status is `WITHDRAWN` and `opd.prescription.withdrawn.v1` is published; once the pharmacy has reported dispensing, withdrawal returns `OPD_PRESCRIPTION_DISPENSED`. |
-| AC-OPD-19 | Given a printed prescription, when its QR is scanned, then the public page shows genuine, facility, date, doctor name and registration number, patient first name and the number of medicines, and no medicine names or diagnoses. |
+| AC-OPD-19 | Given a printed prescription, when its QR is scanned, then the public page, reached through an opaque verification reference, shows genuine, facility, date, doctor name and registration number and the number of medicines, and no patient details, medicine names or diagnoses. |
 | AC-OPD-20 | Given a visit of tenant A, when a user of tenant B requests it, its queue or its prescription, then the response is 404 (cross-tenant test on every endpoint). |
 | AC-OPD-21 | Given a waiting visit, when front office marks it left without being seen with a reason, then the visit is `LEFT_WITHOUT_SEEN`, the token is `CLOSED`, the encounter is `CANCELLED` and `opd.visit.cancelled.v1` is published. |
 | AC-OPD-22 | Given visits with created, called, consultation start and completion times, when the visit list is exported, then waiting minutes (created to consultation start) and consultation minutes (start to completion) are present for each visit. |
@@ -284,3 +284,15 @@ Why four: OPD needs one small change in the platform (doctor search and user lin
 | Q8 | Priority categories and who may use VIP: is the list Senior citizen (60+), Emergency, Differently abled, Pregnant, VIP acceptable, and is VIP restricted to a role? | Yes; VIP priority only for users with `OPD.QUEUE.VIP`; every priority is audited and reported. |
 | Q9 | Should doctors see the last 5 visits of the patient across all doctors of the facility, or only their own? | All doctors of the same facility, read only, access-audited; across facilities only for doctors with a grant to both. |
 | Q10 | When a waiting patient is transferred to another doctor whose fee differs, who settles the difference? | Billing (feature 3) re-prices on `opd.visit.transferred.v1`: extra amount billed, excess refunded through the normal refund approval. |
+
+### Decisions (owner-delegated, conservative, 24 Dec 2026; for the owner's later review)
+- Q1: the `arkaa-opd` repository is needed; creating it is an owner action. OPD-101 stays blocked until it exists.
+- Q2: walk-in tokens only in Phase 1.
+- Q3: free-text and provisional diagnosis only until the owner confirms the ICD-10 licence; no ICD-10 seed ships before that.
+- Q4: 7 days (`opd.followup_window_days`), counted from the last completed paid visit with the same doctor.
+- Q5: OPD-101 records vitals with the proposed adult table, shows no amber or red flag, and shows a visible note next to the vitals that reference ranges are not yet confirmed, so a missing flag is never read as a normal value; no paediatric limits until the medical director signs the tables off.
+- Q6: printed name, qualification, council and registration number with a wet-signature space; no digital signature.
+- Q7: generic name mandatory and printed first in capitals; brand optional.
+- Q8: the listed priority categories; VIP priority only with `OPD.QUEUE.VIP`; every priority audited.
+- Q9: a doctor sees a patient's earlier visits (read-only, access-audited) only while that doctor has an open visit or consultation with the patient at the facility, or through audited emergency access with a reason; facility membership alone is not enough, and other facilities need a grant to both.
+- Q10: billing re-prices on transfer; any refund goes through the normal refund approval.

@@ -1,6 +1,6 @@
 # Phase 1 feature 1 - Patient registration
 
-Status: all sections complete; waiting on the owner's answers to the open questions. Source rules: module spec PAT ([specs-2](../../specs/specs-2-clinical-core-front-office.md), section PAT), Registration Screen sheet ([registration-screen.csv](../../data-dictionary/csv/registration-screen.csv)), HLD section 5.
+Status: complete; open questions decided under owner delegation (24 Dec 2026, section 9) for the owner's later review.
 
 ## 1. Problem statement
 - **Who:** front-desk staff at a hospital or clinic, and every later user who needs to know which patient they are looking at (nurse, doctor, cashier, pharmacist).
@@ -43,7 +43,7 @@ Status: all sections complete; waiting on the owner's answers to the open questi
 
 **C. Verify a card**
 1. Anyone scans the QR on the card; it opens the document service public verification page (CORE-014).
-2. The page shows: "Genuine card issued by <facility name> on <date>", UHID and the patient's first name and masked mobile only.
+2. The QR carries an opaque verification reference. The page shows only "Genuine card issued by <facility name> on <date>" (or not genuine); UHID, name and masked mobile show only after sign-in with patient view access (decision Q4).
 
 **D. Banner**
 1. Any screen that works on one patient shows the banner at the top: photo, full name, UHID, age/sex, masked mobile, blood group, flags (VIP, MLC, allergy, emergency), and, when supplied by the host screen, encounter number and payer.
@@ -138,7 +138,7 @@ Layout follows the approved registration design (Registration Screen sheet, PAT-
 | ID | Given / When / Then |
 |---|---|
 | AC-PAT1-01 | Given a patient just registered at facility F, when the user presses Print card, then a PDF of 85.6 x 54 mm opens showing F's name, the patient's name, UHID, Code 128 barcode of the UHID, age/sex, masked mobile and a QR. |
-| AC-PAT1-02 | Given a printed card, when its QR is scanned, then the public page shows "Genuine", the facility, the issue date, the UHID, the first name and the masked mobile and nothing else. |
+| AC-PAT1-02 | Given a printed card, when its QR is scanned, then the public page shows "Genuine", the facility and the issue date and nothing else; the QR holds an opaque verification reference, not the UHID; the UHID, name and masked mobile show only after sign-in with patient view access. |
 | AC-PAT1-03 | Given a patient with a valid synthetic Aadhaar ending 0124 and ABHA number 91-1234-5678-9012, when the slip is printed, then it shows `XXXX XXXX 0124` and `XX-XXXX-XXXX-9012` and the PDF text contains no other digits of either number. |
 | AC-PAT1-04 | Given a patient with a card already printed, when the user reprints without a reason, then the request is refused with `REPRINT_REASON_REQUIRED`; with reason `LOST`, the new card shows `REPRINT 1` and an audit entry records user, time and reason. |
 | AC-PAT1-05 | Given a user without `PAT.CARD.PRINT`, when they open the drawer or details, then no print buttons show, and a direct call to the print endpoint returns 403. |
@@ -158,7 +158,7 @@ Layout follows the approved registration design (Registration Screen sheet, PAT-
   - Patient list search type `ABHA_NUMBER` added to the CORE-019 list endpoint (additive, non-breaking).
 - **Events:** consumes none new. Publishes `pat.patient.document-issued.v1` `{patientId, documentType, reprintNo}` for audit and reporting.
 - **Reuse:** UHID from CORE-011; QR verification, rendering and storage from CORE-014 and CORE-013; flags, masking and search hash from CORE-019. No new service.
-- **Risks:** browser print scaling breaks the card size - mitigated by fixed-size PDF and a print-at-100% hint; thermal card printers vary - card template configurable per facility; personal data on a public verification page - limited to first name and masked mobile.
+- **Risks:** browser print scaling breaks the card size - mitigated by fixed-size PDF and a print-at-100% hint; thermal card printers vary - card template configurable per facility; personal data on a public verification page - the page shows no patient identifiers (opaque reference; details only after sign-in).
 - **Alternatives considered:** printing from HTML in the browser (rejected: no verifiable QR, layout drifts between browsers); storing the card as an image per patient (rejected: wasted storage, re-render is cheap).
 
 ## 8. Stories
@@ -175,6 +175,14 @@ The Phase 0 stories CORE-019 and WEB-007 must be merged first; they carry the re
 | Q1 | The Registration Screen sheet stores the full Aadhaar number (encrypted). Under the Aadhaar Act and UIDAI rules a hospital that is not an authorised requesting entity should not store full Aadhaar numbers. Store full number or last 4 only? | Store only the last 4 digits plus a keyed hash for duplicate search; do not keep the full number. Change CORE-019 before it is built. |
 | Q2 | Caste category is in the approved sheet. Keep it? | Remove it from registration; collect only where a government scheme form requires it, in that scheme's module. |
 | Q3 | Card size and printer: CR80 plastic/thermal card or A6 paper card? | CR80 PDF as default, A6 paper as a second seeded template chosen per facility. |
-| Q4 | What may the public QR page show? | Genuine/not genuine, facility, issue date, UHID, first name, masked mobile. No age, address or identifiers. |
+| Q4 | What may the public QR page show? | (Superseded by the decision below.) Genuine/not genuine, facility, issue date, UHID, first name, masked mobile. No age, address or identifiers. |
 | Q5 | Should the gender default stay empty (spec) or MALE (current app)? | Empty; the user must choose. |
 | Q6 | Is a reprint charged? | No charge in Phase 1; reprint is free and audited. |
+
+### Decisions (owner-delegated, conservative, 24 Dec 2026; for the owner's later review)
+- Q1: store only the last 4 Aadhaar digits plus a keyed hash for the duplicate search; the full number is not kept. CORE-019 (arkaa-platform#72) currently stores the full number encrypted, so it is changed to this before PAT-101 starts; until then no screen captures Aadhaar.
+- Q2: caste category is not collected at registration.
+- Q3: CR80 card PDF as the default template; A6 paper card seeded as a second template, chosen per facility.
+- Q4: the QR carries an opaque verification reference, not the UHID; the public page answers only genuine or not, the facility and the issue date. Patient details (UHID, name, masked mobile) show only after sign-in with patient view access. AC-PAT1-02 changes accordingly.
+- Q5: gender has no default; the user must choose.
+- Q6: reprints are free in Phase 1 and every reprint is audited with a reason.

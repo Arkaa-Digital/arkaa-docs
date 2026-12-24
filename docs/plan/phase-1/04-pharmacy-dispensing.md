@@ -1,6 +1,6 @@
 # Phase 1 feature 4 - Pharmacy dispensing
 
-Status: all sections complete; waiting on the owner's answers to the open questions. Source rules: module spec PHR ([specs-5](../../specs/specs-5-pharmacy-supply.md), section PHR), Drugs and Cosmetics Rules (Schedule H, H1, X), Drugs (Prices Control) Order (MRP ceiling), HLD section 5, LLD sections 1, 3, 6 and 7, database standard, feature 2 (prescription event) and feature 3 (invoice API).
+Status: complete; open questions decided under owner delegation (24 Dec 2026, section 9) for the owner's later review.
 
 ## 1. Problem statement
 - **Who:** pharmacists at the hospital pharmacy counter, the pharmacist-in-charge who answers to the drug inspector, doctors whose prescriptions are dispensed, patients and walk-in buyers.
@@ -282,3 +282,14 @@ Why three: the master and stock are needed before any sale and can be built whil
 | Q7 | Payment before hand over: must every sale be paid before the medicines are given? | Yes in Phase 1 (setting on); credit sales come with IP and corporate billing. |
 | Q8 | Discounts at the pharmacy counter: allow them through the billing discount limits, or none in Phase 1? | Allowed through the same billing limits and approval; never above MRP rules (selling price can only go down). |
 | Q9 | Who confirms the GST rate per medicine (most medicines 5 %, some nil) in the seeded tax categories? | The hospital's tax adviser, together with feature 3 Q2. |
+
+### Decisions (owner-delegated, conservative, 24 Dec 2026; for the owner's later review)
+- Q1: the `arkaa-pharmacy` repository is needed; creating it is an owner action. PHM-101 and PHM-102 stay blocked until it exists.
+- Q2: MRP inclusive of GST, tax back-calculated per line.
+- Q3: stock only from opening-stock import and approved adjustments.
+- Q4: 7 days, same batch, unopened whole strips, in-charge approval; Schedule H1 and cold-chain items not returnable.
+- Q5: Schedule H and H1 counter sales need the prescriber name, registration number and prescription date.
+- Q6: 30 days (`phm.prescription_validity_days`); the medical director may shorten it.
+- Q7: payment before hand over in Phase 1.
+- Q8: pharmacy discounts only through the billing limits and approval; price can only go down.
+- Q9: medicine GST rates are confirmed by the tax adviser with billing Q2; no pharmacy sale is billed before that.
