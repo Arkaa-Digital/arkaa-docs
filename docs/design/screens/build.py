@@ -19,7 +19,7 @@ I = {  # simple line icons
     "audit": '<path d="M9 3h6v4H9zM5 5h4M15 5h4v16H5V5"/><path d="m9 14 2 2 4-4"/>', "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>', "keyb": '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
     "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', "out": '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
-    "check": '<path d="m5 12 5 5 9-10"/>', "alert": '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>', "inbox": '<path d="M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z"/>',
+    "check": '<path d="m5 12 5 5 9-10"/>', "copy": '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>', "print": '<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/>', "alert": '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>', "inbox": '<path d="M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z"/>',
 }
 
 
@@ -382,7 +382,7 @@ patients_body = f'<div class="crumb"><a href="#">Home</a> / Patients</div><div c
 <section class="card"><div class="toolbar"><select class="input" aria-label="Search by" style="width:auto"><option>All fields</option><option>UHID</option><option>Mobile</option></select><input class="input" placeholder="Search by name, UHID or mobile" aria-label="Search patients">
 <button class="chip-filter on">All<b>1,248</b></button><button class="chip-filter">Active<b>1,201</b></button><button class="chip-filter">Inactive<b>47</b></button><button class="chip-filter">Registered: last 7 days<b>64</b></button></div>
 {table(["UHID", "Name", "Age / Sex", "Mobile", "Blood group", "Registered", "Status", "Flags", ""], pats, sorted_col=5)}{pager(5)}
-<div class="pager">Mobile numbers are shown masked. Patients marked restricted are not listed; they are found by UHID by staff with the restricted-records permission.</div></section>"""
+<div class="pager">Mobile numbers are shown masked. Patients marked restricted are not listed. They open by the full UHID only for staff with access to that patient (an open visit or care at this facility) or with audited emergency access and a reason; every view is recorded.</div></section>"""
 reg_drawer = f"""<div class="scrim"></div><aside class="drawer wide" role="dialog" aria-label="Register patient"><header><h2>Register patient</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
 <div class="body">
 <div class="notice" role="status">{ic("alert")}<div><b>Possible existing patient</b><small>UHID 100322, Imran Shaikh, 58 Y / M has the same mobile number. <a href="#">Open record</a> or continue to register a new patient.</small></div></div>
@@ -428,7 +428,7 @@ import_drawer = f"""<div class="scrim"></div><aside class="drawer wide imp" role
 <footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-secondary">Download report</button><button class="btn btn-primary">Import 1,180 patients</button></footer></aside>"""
 
 # 12e. Patient selector (PAT-S09): shared lookup used by OPD, billing and pharmacy. Restricted records are not
-# listed (found by exact UHID with the restricted-records permission); mobile numbers masked; dues shown only to
+# listed (opened by exact UHID only with access to that patient or audited emergency access); masked mobile; dues only to
 # users with the billing view permission.
 picks = [(f'<label class="radio"><input type="radio" name="p" checked aria-label="Select Imran Shaikh"></label>', "100322", "Imran Shaikh<span class=sub>S/O Yusuf Shaikh</span>", "58 Y / M", "99XXXXXX43", "19 Dec 2026", "3", "&#8377; 450"),
          (f'<label class="radio"><input type="radio" name="p" aria-label="Select Imran Shaikh"></label>', "100198", "Imran Shaikh<span class=sub>S/O Abdul Shaikh</span>", "24 Y / M", "99XXXXXX43", "02 Nov 2026", "1", "None"),
@@ -437,9 +437,58 @@ selector = f"""<div class="scrim top"></div><div class="picker" role="dialog" ar
 <div class="toolbar"><select class="input" aria-label="Search by" style="width:auto"><option>All fields</option><option>UHID</option><option>Mobile</option><option>Name</option></select><input class="input" value="Shaikh" aria-label="Search patients" placeholder="Search by mobile, UHID or name"></div>
 <p class="picker-meta">3 patients match "Shaikh" at City Care Hospital, Pune. Type the full mobile number or UHID to narrow the list.</p>
 {table(["", "UHID", "Name", "Age / Sex", "Mobile", "Last visit", "Visits", "Dues"], picks, sorted_col=5)}
-<p class="picker-meta">Restricted patients are not listed; staff with the restricted-records permission find them by the full UHID. Dues are shown only to staff who can view bills.</p>
+<p class="picker-meta">Restricted patients are not listed; they open by the full UHID only for staff with access to that patient or with audited emergency access and a reason. Dues are shown only to staff who can view bills.</p>
 <footer><button class="btn btn-quiet">{ic("plus")}Register new patient</button><span class="spacer"></span><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Select Imran Shaikh</button></footer></div>"""
 
+# 12f-12i. PAT-102 (Phase 1 feature 1): patient banner PAT-S02, print after registration, reprint with reason,
+# printed documents, ABHA number search. Conservative rules (owner-delegated): identity numbers only masked; a flag the
+# viewer may not see (VIP, medico-legal) is left out, never greyed; age without a date of birth reads "(est.)"; print and
+# reprint need PAT.CARD.PRINT; a reprint needs a reason, is free and is audited; the banner never shows an address.
+def banner(name, uhid, agesex, mobile, blood, flags, extra=()):
+    initials = "".join(w[0] for w in name.split()[:2])
+    fl = "".join(f'<span class="status {c}">{t}</span>' for c, t in flags) or '<span class="muted">No flags</span>'
+    return f"""<section class="banner card" aria-label="Patient {name}"><div class="ph" aria-hidden="true">{initials}</div>
+<div class="who"><b>{name}</b><span class="uhid">UHID {uhid}<button class="icon-btn sm" aria-label="Copy UHID {uhid}">{ic("copy")}</button></span></div>
+<dl>{"".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in [("Age / Sex", agesex), ("Mobile", mobile), ("Blood group", blood)] + list(extra))}</dl>
+<div class="flags" aria-label="Flags">{fl}</div></section>"""
+
+
+banner_main = banner("Imran Shaikh", "100322", "58 Y / M", "99XXXXXX43", "A negative", [("s-err", "Allergy: penicillin"), ("s-wait", "Emergency")])
+docs_rows = [("24 Dec 2026, 10:42", "Registration card", "Reprint 1", "Rekha Patil", "Lost"),
+             ("19 Dec 2026, 09:31", "Registration slip", "Original", "Rekha Patil", "-"),
+             ("19 Dec 2026, 09:31", "Registration card", "Original", "Rekha Patil", "-")]
+actions_menu = f"""<div class="popover act-menu" role="menu" aria-label="Patient actions">
+<div class="menu-item" role="menuitem">{ic("print")}Reprint card</div><div class="menu-item" role="menuitem">{ic("print")}Reprint slip</div></div>"""
+banner_body = f'<div class="crumb"><a href="#">Home</a> / <a href="#">Patients</a> / Imran Shaikh</div>{banner_main}' + f"""
+<div class="page-head slim"><div class="tabs"><a href="#">Details</a><a href="#">Visits</a><a href="#" class="on">Printed documents</a><a href="#">History</a></div>
+<div class="actions"><button class="btn btn-secondary">Edit</button><button class="btn btn-secondary" aria-expanded="true">More actions{ic("chev")}</button></div></div>
+<section class="card"><div class="card-head"><h2>Printed documents</h2></div>
+{table(["Printed", "Document", "Print", "Printed by", "Reason"], docs_rows)}
+<div class="pager">Every print and reprint is recorded in the audit log. Reprints are free.</div></section>
+<section class="card"><div class="card-head"><h2>The same banner on other screens</h2></div><div class="banner-demo">
+<p class="picker-meta">OPD, billing and pharmacy screens add the encounter number and payer when they have them.</p>
+{banner("Sunita Pawar", "100340", "34 Y (est.) / F", "97XXXXXX08", "Not recorded", [("s-err", "Allergy: sulfa drugs")], [("Encounter", "OP-2026-004512"), ("Payer", "Self pay")])}
+<p class="picker-meta">Seen by a nurse without restricted-records access: the allergy flag shows; a VIP or medico-legal flag is not shown at all. Age is estimated because no date of birth was recorded.</p></div></section>"""
+
+printed_panel = f"""<div class="scrim"></div><aside class="drawer wide" role="dialog" aria-label="Patient registered"><header><h2>Patient registered</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body done-panel"><div class="state"><span class="ic">{ic("check")}</span><h3>Imran Shaikh is registered</h3><p class="big-uhid">UHID 100322</p>
+<p class="picker-meta">Print the registration card (UHID and verification code) and the registration slip for the patient.</p></div>
+<div class="notice" role="status">{ic("alert")}<div><b>Identity numbers are printed masked</b><small>Aadhaar shows as XXXX XXXX 4321 and ABHA as XX-XXXX-XXXX-9012. The verification code on the card shows no patient details.</small></div></div></div>
+<footer><button class="btn btn-secondary">Close</button><button class="btn btn-secondary">Print slip</button><button class="btn btn-primary" autofocus>Print card</button></footer></aside>"""
+
+reprint_dlg = f"""<div class="scrim top"></div><div class="picker narrow" role="dialog" aria-modal="true" aria-labelledby="rp-t"><header><h2 id="rp-t">Reprint registration card</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body"><p class="picker-meta">Imran Shaikh, UHID 100322. The card was last printed on 19 Dec 2026. This will be reprint 1.</p>
+<fieldset class="field"><legend>Reason <span class=req>*</span></legend>
+<label class="radio-row"><input type="radio" name="r"> Lost</label><label class="radio-row"><input type="radio" name="r"> Damaged</label><label class="radio-row"><input type="radio" name="r" checked> Other</label></fieldset>
+<div class="field"><label>Describe the reason <span class=req>*</span></label><input class="input" value="Name corrected after registration"><div class="hint">Required for Other; up to 200 characters</div></div>
+<p class="hint">The reprint is free, marked "REPRINT 1" on the card and recorded in the audit log with your name, the time and the reason.</p></div>
+<footer><span class="spacer"></span><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Reprint card</button></footer></div>"""
+
+abha_rows = [("100322", "Imran Shaikh<span class=sub>S/O Yusuf Shaikh</span>", "58 Y / M", "99XXXXXX43", "A negative", "19 Dec 2026", st("s-ok", "Active"), "", rowmenu("Imran Shaikh"))]
+abha_body = f'<div class="crumb"><a href="#">Home</a> / Patients</div><div class="page-head"><div><h1>Patients</h1><p>Find, register and update patients of City Care Hospital, Pune.</p></div><div class="actions"><button class="btn btn-primary">{ic("plus")}Register patient</button></div></div>' + f"""
+<section class="card"><div class="toolbar"><select class="input" aria-label="Search by" style="width:auto"><option>ABHA number</option><option>All fields</option><option>UHID</option><option>Mobile</option></select><input class="input" value="91-1234-5678-9012" aria-label="ABHA number" placeholder="14 digits, with or without dashes"></div>
+{table(["UHID", "Name", "Age / Sex", "Mobile", "Blood group", "Registered", "Status", "Flags", ""], abha_rows, sorted_col=5)}
+<div class="pager">ABHA number search finds an exact match on all 14 digits only; the number itself is never listed. Restricted patients are not listed.</div></section>"""
 # 13-13c. OPD front desk and nurse (OPD-102): token console OPD-S05, create visit OPD-S01, vitals OPD-S03.
 # Conservative rules (owner-delegated): the console lists only the chosen doctor's queue at the current facility;
 # no identity numbers, address or diagnosis on queue screens; a red vital is saved only after "value confirmed";
@@ -813,6 +862,10 @@ PAGES = {
     "12c-patient-details": shell("Patient details", detail_body, "Patients"),
     "12d-patient-import": shell("Import patients", patients_body, "Patients", overlay=import_drawer),
     "12e-patient-selector": shell("Select patient", home_body, "Home", overlay=selector),
+    "12f-patient-banner": shell("Patient details", banner_body, "Patients", overlay=actions_menu),
+    "12g-registration-print": shell("Patient registered", patients_body, "Patients", overlay=printed_panel),
+    "12h-reprint-card": shell("Reprint card", banner_body, "Patients", overlay=reprint_dlg),
+    "12i-patient-search-abha": shell("Patients", abha_body, "Patients"),
     "13-opd-token-console": shell("OPD queue", console_body, "OPD queue"),
     "13b-opd-create-visit": shell("Create OPD visit", console_body, "OPD queue", overlay=visit_drawer),
     "13c-opd-vitals": shell("Record vitals", console_body, "OPD queue", overlay=vitals_drawer),
