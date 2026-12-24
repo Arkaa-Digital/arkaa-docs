@@ -602,7 +602,7 @@ refund_drawer = f"""<div class="scrim"></div><aside class="drawer" role="dialog"
 
 den = [("&#8377; 500", "29", "14,500.00"), ("&#8377; 200", "12", "2,400.00"), ("&#8377; 100", "20", "2,000.00"), ("&#8377; 50", "11", "550.00"), ("&#8377; 20", "5", "100.00"), ("&#8377; 10", "6", "60.00"), ("Coins", "", "40.00")]
 den_fields = "".join(field(f"{d} {'(amount)' if not n else 'notes'}", n or a, hint=("" if not n else inr(a))) for d, n, a in den)
-close_drawer = f"""<div class="scrim"></div><aside class="drawer wide" role="dialog" aria-label="Close cash session"><header><h2>Close cash session</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+close_drawer = f"""<div class="scrim"></div><aside class="drawer wide bill-act" role="dialog" aria-label="Close cash session"><header><h2>Close cash session</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
 <div class="body"><dl class="acct-facts"><dt>Counter</dt><dd>Main reception 1</dd><dt>Opened</dt><dd>24-12-2026 08:00, float &#8377; 2,000.00</dd><dt>Cashier</dt><dd>Priya Nair</dd></dl>
 <h3 class="sec">Cash count</h3><div class="form-grid">{den_fields}</div>
 <div class="bill-totals" style="margin-top:12px">{tot("Opening float", inr("2,000.00"))}{tot("Cash received", inr("18,450.00"))}{tot("Cash refunds", "- " + inr("300.00"))}{tot("Expected cash", inr("20,150.00"))}{tot("Counted cash", inr("19,650.00"))}{tot("UPI received", inr("9,300.00"))}{tot("Card received", inr("4,150.00"))}{tot("Variance", "- " + inr("500.00"), "net")}</div>
