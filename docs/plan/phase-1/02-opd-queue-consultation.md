@@ -68,7 +68,7 @@ Only a practitioner of type `DOCTOR` with status `ACTIVE` in the practitioner re
 5. After signing, the doctor can add an **addendum** (text, time-stamped, signed) but cannot change the note or prescription. A wrong prescription is withdrawn with a reason (published as `opd.prescription.withdrawn.v1`) and a new one issued in an addendum, while the pharmacy has not dispensed it.
 
 **E. Verify a prescription**
-1. The QR on the prescription opens the document service public verification page (CORE-014): "Genuine prescription issued by <facility> on <date> by Dr <name>, <council> registration <no>", patient first name and the medicine count. No medicines or diagnoses are shown.
+1. The QR on the prescription opens the document service public verification page (CORE-014): "Genuine prescription issued by <facility> on <date> by Dr <name>, <council> registration <no>" and the medicine count, reached through an opaque verification reference. No patient details, medicines or diagnoses are shown; patient details only after sign-in (same rule as registration Q4).
 
 ### Errors
 | Situation | Code | What the user sees |
@@ -230,7 +230,7 @@ Layout follows the approved theme and component kit (WEB-024, WEB-026), the app 
 | AC-OPD-16 | Given a complete note with 2 prescription lines, when Sign and complete is pressed, then the visit is `COMPLETED`, the encounter is `FINISHED`, the prescription has a number from the `PRESCRIPTION` series, `opd.visit.completed.v1` and `opd.prescription.issued.v1` (with 2 lines) are published, and an A5 PDF opens showing the doctor's council and registration number and a QR. |
 | AC-OPD-17 | Given a signed note, when anyone tries to change it, then `OPD_CONSULTATION_SIGNED` is returned; an addendum is saved with time and signer and shows below the note and on reprints. |
 | AC-OPD-18 | Given an issued prescription not yet dispensed, when the doctor withdraws it with a reason, then its status is `WITHDRAWN` and `opd.prescription.withdrawn.v1` is published; once the pharmacy has reported dispensing, withdrawal returns `OPD_PRESCRIPTION_DISPENSED`. |
-| AC-OPD-19 | Given a printed prescription, when its QR is scanned, then the public page shows genuine, facility, date, doctor name and registration number, patient first name and the number of medicines, and no medicine names or diagnoses. |
+| AC-OPD-19 | Given a printed prescription, when its QR is scanned, then the public page, reached through an opaque verification reference, shows genuine, facility, date, doctor name and registration number and the number of medicines, and no patient details, medicine names or diagnoses. |
 | AC-OPD-20 | Given a visit of tenant A, when a user of tenant B requests it, its queue or its prescription, then the response is 404 (cross-tenant test on every endpoint). |
 | AC-OPD-21 | Given a waiting visit, when front office marks it left without being seen with a reason, then the visit is `LEFT_WITHOUT_SEEN`, the token is `CLOSED`, the encounter is `CANCELLED` and `opd.visit.cancelled.v1` is published. |
 | AC-OPD-22 | Given visits with created, called, consultation start and completion times, when the visit list is exported, then waiting minutes (created to consultation start) and consultation minutes (start to completion) are present for each visit. |

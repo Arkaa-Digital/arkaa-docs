@@ -43,7 +43,7 @@ Status: complete; open questions decided under owner delegation (24 Dec 2026, se
 
 **C. Verify a card**
 1. Anyone scans the QR on the card; it opens the document service public verification page (CORE-014).
-2. The page shows: "Genuine card issued by <facility name> on <date>", UHID and the patient's first name and masked mobile only.
+2. The QR carries an opaque verification reference. The page shows only "Genuine card issued by <facility name> on <date>" (or not genuine); UHID, name and masked mobile show only after sign-in with patient view access (decision Q4).
 
 **D. Banner**
 1. Any screen that works on one patient shows the banner at the top: photo, full name, UHID, age/sex, masked mobile, blood group, flags (VIP, MLC, allergy, emergency), and, when supplied by the host screen, encounter number and payer.
@@ -175,7 +175,7 @@ The Phase 0 stories CORE-019 and WEB-007 must be merged first; they carry the re
 | Q1 | The Registration Screen sheet stores the full Aadhaar number (encrypted). Under the Aadhaar Act and UIDAI rules a hospital that is not an authorised requesting entity should not store full Aadhaar numbers. Store full number or last 4 only? | Store only the last 4 digits plus a keyed hash for duplicate search; do not keep the full number. Change CORE-019 before it is built. |
 | Q2 | Caste category is in the approved sheet. Keep it? | Remove it from registration; collect only where a government scheme form requires it, in that scheme's module. |
 | Q3 | Card size and printer: CR80 plastic/thermal card or A6 paper card? | CR80 PDF as default, A6 paper as a second seeded template chosen per facility. |
-| Q4 | What may the public QR page show? | Genuine/not genuine, facility, issue date, UHID, first name, masked mobile. No age, address or identifiers. |
+| Q4 | What may the public QR page show? | (Superseded by the decision below.) Genuine/not genuine, facility, issue date, UHID, first name, masked mobile. No age, address or identifiers. |
 | Q5 | Should the gender default stay empty (spec) or MALE (current app)? | Empty; the user must choose. |
 | Q6 | Is a reprint charged? | No charge in Phase 1; reprint is free and audited. |
 
