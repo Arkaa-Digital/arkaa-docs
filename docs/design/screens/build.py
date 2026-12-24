@@ -540,12 +540,12 @@ stock_body = phm_head("Stock", "Main pharmacy, City Care Hospital, Pune &middot;
 {table(["Batch", "Expiry", "MRP", "On hand", "Reserved", "Available", "Status", ""], batches, sorted_col=1)}
 <div class="section"><div class="hint">Quantities in tablets. Batches expiring within 90 days are marked near expiry. Expired batches are never offered at the counter; the in-charge writes them off by an approved adjustment. Purchase rates are not shown here.</div></div></section>"""
 ledger_drawer = f"""<div class="scrim"></div><aside class="drawer wide" role="dialog" aria-label="Batch B24817"><header><h2>Batch B24817, PARACETAMOL 500 mg tablet</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
-<div class="body"><dl class="acct-facts"><dt>Expiry</dt><dd>08/2027</dd><dt>MRP</dt><dd>&#8377; 18.40 per strip of 10 (&#8377; 1.84 per tablet)</dd><dt>On hand</dt><dd>340, of which 10 reserved</dd></dl>
-<h3 class="sec">Movements</h3>{table(["When", "Movement", "Quantity", "Balance", "Reference"], [("24-12-2026 10:36", "Reserved", "- 10", "340", "DS-2026-001245"), ("23-12-2026 18:10", "Dispensed", "- 20", "340", "DS-2026-001231"), ("22-12-2026 16:02", "Returned", "+ 10", "360", "PR-2026-000051"), ("20-12-2026 09:00", "Opening stock", "+ 350", "350", "Import of 20-12-2026")], sorted_col=0)}
-<div class="hint">Movements are never edited or deleted. A wrong count is corrected by an approved adjustment.</div></div>
+<div class="body" style="align-content:start"><dl class="acct-facts"><dt>Expiry</dt><dd>08/2027</dd><dt>MRP</dt><dd>&#8377; 18.40 per strip of 10 (&#8377; 1.84 per tablet)</dd><dt>On hand</dt><dd>340, of which 10 reserved</dd></dl>
+<h3 class="sec">Movements</h3>{table(["When", "Movement", "Quantity", "Balance", "Reference"], [("23-12-2026 16:02", "Returned", "+ 10", "340", "PR-2026-000051"), ("22-12-2026 18:10", "Dispensed", "- 20", "330", "DS-2026-001231"), ("20-12-2026 09:00", "Opening stock", "+ 350", "350", "Import of 20-12-2026")], sorted_col=0)}
+<div class="hint">10 tablets are reserved for DS-2026-001245 until hand over; a reservation is not a movement. Movements are never edited or deleted. A wrong count is corrected by an approved adjustment.</div></div>
 <footer><button class="btn btn-secondary">Close</button><button class="btn btn-primary">Request adjustment</button></footer></aside>"""
 adjust_drawer = f"""<div class="scrim"></div><aside class="drawer" role="dialog" aria-label="Request stock adjustment"><header><h2>Request stock adjustment</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
-<div class="body">{field("Medicine and batch", "PARACETAMOL 500 mg tablet, B22715 (expired 11/2026)", True)}{sel("Change", "Decrease", True)}{field("Quantity", "20", True, "Tablets; on hand 20")}{sel("Reason", "Expired write-off", True)}{field("Note", "Expired on the shelf, separated for disposal", True, "5 to 200 characters")}
+<div class="body" style="align-content:start">{field("Medicine and batch", "PARACETAMOL 500 mg tablet, B22715 (expired 11/2026)", True)}{sel("Change", "Decrease", True)}{field("Quantity", "20", True, "Tablets; on hand 20")}{sel("Reason", "Expired write-off", True)}{field("Note", "Expired on the shelf, separated for disposal", True, "5 to 200 characters")}
 <div class="hint">Stock changes only when the pharmacist-in-charge approves; you cannot approve your own request. The request and the decision are recorded in the batch movements and the audit log.</div></div>
 <footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Send for approval</button></footer></aside>"""
 
@@ -564,11 +564,11 @@ ret_lines = [("PARACETAMOL 500 mg tablet<span class=sub>B24817 &middot; exp 08/2
              ("CEFIXIME 200 mg tablet " + st("s-info", "Schedule H1") + "<span class=sub>F30418 &middot; exp 11/2027</span>", "10", "0", "Not returnable", "-")]
 returns_body = phm_head("Returns", "Unopened whole strips of the same batch within 7 days of the sale.") + phm_tabs("Returns") + f"""
 <div class="phm-desk">
-<section class="card"><div class="card-head"><h2>Waiting for approval</h2></div>{table(["Return"], [("Meera Joshi<span class=sub>PR-2026-000052 &middot; &#8377; 18.40 &middot; asked by Sanjay Patil</span>",), ("Rohan Sawant<span class=sub>PR-2026-000050 &middot; &#8377; 36.80 &middot; asked by you</span>",)], sorted_col=-1)}</section>
+<section class="card"><div class="card-head"><h2>Waiting for approval</h2></div>{table(["Return"], [("Meera Joshi<span class=sub>PR-2026-000052 &middot; &#8377; 18.40 &middot; asked by Farah Khan</span>",), ("Rohan Sawant<span class=sub>PR-2026-000050 &middot; &#8377; 36.80 &middot; asked by you</span>",)], sorted_col=-1)}</section>
 <section class="card"><div class="card-head"><h2>Return PR-2026-000052</h2><span class="spacer"></span>{st("s-wait", "Needs approval")}</div>
 <div class="section">{pbanner("Meera Joshi", "UHID 100311 &middot; 35 Y / F &middot; 90XXXXXX17 &middot; bill INV/2627/000097, 22-12-2026")}</div>
 {table(["Medicine", "Sold", "Returned before", "Return now", "Amount"], ret_lines, sorted_col=-1)}
-<div class="section"><dl class="acct-facts"><dt>Reason</dt><dd>Doctor changed the medicine</dd><dt>Asked by</dt><dd>Sanjay Patil, pharmacist</dd></dl>{field("Comment", "", hint="Required when you reject")}
+<div class="section"><dl class="acct-facts"><dt>Reason</dt><dd>Doctor changed the medicine</dd><dt>Asked by</dt><dd>Farah Khan, pharmacist</dd></dl>{field("Comment", "", hint="Required when you reject")}
 <div class="hint">On approval the strip goes back to the same batch, billing issues a credit note with CGST and SGST reversed, and a refund is requested in the original payment mode. Schedule H1 and cold-chain items are not returnable. You cannot approve a return you asked for.</div></div>
 <div class="savebar phm-bar"><span>Refund &#8377; 18.40 to UPI</span><button class="btn btn-reject">Reject</button><button class="btn btn-primary">Approve</button></div></section></div>"""
 
@@ -582,8 +582,18 @@ h1_rows = [("24-12-2026", "Rohan Sawant", "Dr S Deshpande<span class=sub>MMC 201
 h1_body = phm_head("Schedule H1 register", "Main pharmacy, City Care Hospital, Pune &middot; read only, kept at least 3 years.", '<button class="btn btn-secondary">Export</button><button class="btn btn-primary">Print</button>') + phm_tabs("H1 register") + f"""
 <section class="card"><div class="toolbar" style="align-items:end">{field("From", "01-12-2026")}{field("To", "24-12-2026")}</div>
 {table(["Date", "Patient", "Prescriber", "Medicine", "Batch", "Quantity", "Bill", "Pharmacist"], h1_rows, sorted_col=0)}
-<div class="section"><div class="hint">Entries are made at hand over and can never be changed or deleted. Prints on A4 landscape.</div></div></section>"""
+<div class="section"><div class="hint">Entries are made at hand over and can never be changed or deleted. Prints on A4 landscape. Each print and export is recorded in the audit log.</div></div></section>"""
 
+
+ret_find = [("PARACETAMOL 500 mg tablet<span class=sub>B24817 &middot; exp 08/2027 &middot; strip of 10</span>", "20", "0", '<input class="input" value="10" aria-label="Return quantity, PARACETAMOL">', "&#8377; 18.40"),
+            ("CEFIXIME 200 mg tablet " + st("s-info", "Schedule H1") + "<span class=sub>F30418 &middot; exp 11/2027</span>", "10", "0", "Not returnable", "-")]
+return_req_body = phm_head("Returns", "Unopened whole strips of the same batch within 7 days of the sale.") + phm_tabs("Returns") + f"""
+<section class="card"><div class="toolbar" style="align-items:end"><div class="field"><label for="rt-q">Find the sale</label><input class="input" id="rt-q" value="INV/2627/000097" placeholder="Bill number, UHID or mobile"></div><button class="btn btn-secondary">Find</button></div>
+<div class="section">{pbanner("Meera Joshi", "UHID 100311 &middot; 35 Y / F &middot; 90XXXXXX17 &middot; bill INV/2627/000097, 22-12-2026 &middot; 2 days ago, returnable until 29-12-2026")}</div>
+{table(["Medicine", "Sold", "Returned before", "Return now", "Amount"], ret_find, sorted_col=-1)}
+<div class="section"><div class="form-grid">{sel("Reason", "Doctor changed the medicine", True, "Not needed, doctor changed the medicine, wrong item, adverse reaction or other")}{field("Note", "", hint="Required for other; 5 to 200 characters")}</div>
+<div class="hint" style="margin-top:12px">Only unopened whole strips of the batch sold, up to the quantity sold less earlier returns. A sale older than 7 days, Schedule H1 and cold-chain items cannot be returned. The pharmacist-in-charge approves; you cannot approve your own request. Stock and money change only on approval.</div></div>
+<div class="savebar phm-bar"><span>Return &#8377; 18.40</span><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Request return</button></div></section>"""
 
 PAGES = {
     "01-app-shell": shell("Home", home_body, "Home", avatar=True, overlay=avatar_menu),
@@ -628,6 +638,7 @@ PAGES = {
     "15i-pharmacy-returns": shell("Returns", returns_body, "Pharmacy"),
     "15j-pharmacy-outlet": shell("Outlet", outlet_body, "Pharmacy"),
     "15k-pharmacy-h1-register": shell("Schedule H1 register", h1_body, "Pharmacy"),
+    "15l-pharmacy-return-request": shell("Request return", return_req_body, "Pharmacy"),
 }
 
 if __name__ == "__main__":
