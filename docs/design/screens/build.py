@@ -236,30 +236,31 @@ security_body = head("Security and sign-in", "How staff sign in and how strong p
 # write-only and never shown; a provider can be enabled only after a successful connection test; automatic account
 # creation stays off and a first sign-in gets no facility or role until an administrator assigns one; a change that
 # would leave nobody able to sign in is refused; without the identity management permission the page is read only.
-idp_rows = [("City Care staff account<span class=sub>OpenID Connect &middot; login.citycare.example</span>", "citycare.example", "Tested 20-12-2026", st("s-ok", "Enabled"), rowmenu("City Care staff account")),
-            ("Clinic partners<span class=sub>SAML &middot; idp.partners.example</span>", "partners.example", "Not tested", st("s-off", "Disabled"), rowmenu("Clinic partners"))]
+sw = lambda on, label, dis=False: f'<span class="switch{" on" if on else ""}" role="switch" aria-checked="{str(on).lower()}" aria-label="Enable {label}"{' aria-disabled="true" style="opacity:.45"' if dis else ""}></span>'
+idp_rows = [("City Care staff account<span class=sub>OpenID Connect &middot; login.citycare.example &middot; secret stored</span>", "citycare.example", st("s-ok", "Test passed 20-12-2026"), sw(True, "City Care staff account"), rowmenu("City Care staff account")),
+            ("Partner clinics<span class=sub>SAML &middot; idp.partners.example/metadata</span>", "partners.example", st("s-wait", "Not tested") + '<span class=sub>Test before enabling</span>', sw(False, "Partner clinics", True), rowmenu("Partner clinics"))]
 idp_body = head("Security and sign-in", "How staff sign in and how strong passwords must be.", '<button class="btn btn-primary">Save</button>') + f"""
 <section class="card" style="margin-bottom:16px"><div class="card-head"><h2>Single sign-on</h2></div>
 {setting("Sign in with your organisation account", "Staff use their existing work account. Shown on the sign-in page for each enabled provider.", '<span class="switch on" role="switch" aria-checked="true" aria-label="Single sign-on"></span>', "Changed by Asha Sharma, 10 Dec 2026 16:02")}
 {setting("Sign in with a password", "Keep on while any administrator has no provider account.", '<span class="switch on" role="switch" aria-checked="true" aria-label="Sign in with a password"></span>', "Default value")}</section>
 <section class="card" style="margin-bottom:16px"><div class="card-head"><h2>Identity providers</h2><span class="spacer"></span><button class="btn btn-secondary">{ic("plus")}Add provider</button></div>
-{table(["Provider", "Allowed email domains", "Connection", "Status", ""], idp_rows, sorted_col=0)}
-<div class="section"><div class="hint">A provider can be enabled only after a successful connection test. Client secrets are stored encrypted and never shown.</div></div></section>
+{table(["Provider", "Allowed email domains", "Connection test", "Enabled", ""], idp_rows, sorted_col=0)}
+<div class="section"><div class="hint">Save a provider first, then test it from its row menu; it can be enabled only after its test passes. Changing the issuer, client ID or secret clears the test and disables it until tested again. Client secrets are stored encrypted and never shown. Without the identity management permission this page is read only.</div></div></section>
 <section class="card"><div class="card-head"><h2>Passwords</h2></div>
 {setting("Minimum length", "Applies to staff who sign in with a password.", '<span class="unit"><input class="input" value="12" aria-label="Minimum length"> characters</span>', "Default value")}
 {setting("Lock after failed attempts", "The account is locked until an administrator unlocks it.", '<span class="unit"><input class="input" value="5" aria-label="Lock after failed attempts"> attempts</span>', "Default value")}
 {setting("Ask for a new password every", "Staff are asked to change their password after this time.", '<span class="unit"><input class="input" value="90" aria-label="Password age"> days</span>', "Changed by Asha Sharma, 10 Dec 2026 16:02")}</section>"""
 def idp_drawer(test):
-    return f"""<div class="scrim"></div><aside class="drawer" role="dialog" aria-label="Add provider"><header><h2>Add provider</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
-<div class="body">{test}{sel("Type", "OpenID Connect", True, "OpenID Connect or SAML, as your IT team uses")}
-{field("Name on the sign-in page", "Clinic partners", True, "Up to 80 characters")}{field("Issuer address", "https://idp.partners.example", True, "HTTPS only; given by your IT team")}{field("Client ID", "arkaa-hms", True)}
-<div class="field"><label>Client secret <span class=req>*</span></label><input class="input" type="password" value="" placeholder="Enter the secret" aria-label="Client secret"><div class="hint">Stored encrypted and never shown again. To change it, enter a new one.</div></div>
+    return f"""<div class="scrim"></div><aside class="drawer" role="dialog" aria-label="Partner clinics"><header><h2>Partner clinics</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body">{test}{sel("Type", "SAML", True, "OpenID Connect or SAML, as your IT team uses")}
+{field("Name on the sign-in page", "Partner clinics", True, "Up to 80 characters")}{field("Metadata address", "https://idp.partners.example/metadata", True, "Issuer or SAML metadata address; HTTPS only; given by your IT team")}{field("Client or entity ID", "arkaa-hms", True)}
+<div class="field"><label>Client secret</label><input class="input" type="password" value="" placeholder="Enter to set or replace" aria-label="Client secret"><div class="hint">Stored encrypted and never shown. Not used by SAML providers.</div></div>
 {field("Allowed email domains", "partners.example", True, "Only staff with these email domains can sign in with this provider; up to 20, separated by commas")}
 {chk("Create an account at first sign-in", False, "Off: an administrator adds each user first. Even when on, a new account gets no facility or role until an administrator assigns one.")}</div>
-<footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-secondary">Test connection</button><button class="btn btn-primary">Save</button></footer></aside>"""
-idp_ok = f'<div class="notice" role="status">{ic("check")}<div><b>Connection works</b><small>Tested now. Save, then enable the provider from the list.</small></div></div>'
-idp_fail = f'<div class="notice" role="alert" style="border-left-color:var(--err)">{ic("alert")}<div><b>Connection failed</b><small>The issuer address did not answer over HTTPS. Check the address with your IT team and test again. The provider stays disabled until a test succeeds.</small></div></div>'
-idp_delete = f"""<div class="scrim"></div><div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="idp-t" aria-describedby="idp-d"><h2 id="idp-t">Delete Clinic partners?</h2>
+<footer><button class="btn btn-secondary">Close</button><button class="btn btn-secondary">Save</button><button class="btn btn-primary">Test connection</button></footer></aside>"""
+idp_ok = f'<div class="notice" role="status" style="border-left-color:var(--ok);background:var(--ok-bg)">{ic("check")}<div><b>Test passed</b><small>The saved provider answered. You can now enable it from the list.</small></div></div>'
+idp_fail = f'<div class="notice" role="alert" style="border-left-color:var(--err)">{ic("alert")}<div><b>Connection failed</b><small>The issuer address did not answer over HTTPS. Check the address with your IT team, save and test again. The Enable switch stays off until a test passes.</small></div></div>'
+idp_delete = f"""<div class="scrim"></div><div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="idp-t" aria-describedby="idp-d"><h2 id="idp-t">Delete Partner clinics?</h2>
 <p id="idp-d">Staff can no longer sign in with this provider. Their accounts and history are kept. A provider that is the only way anyone can sign in cannot be deleted.</p>
 <div class="row"><button class="btn btn-secondary">Cancel</button><button class="btn btn-danger">Delete provider</button></div></div>"""
 
@@ -561,7 +562,7 @@ PAGES = {
     "08g-my-tasks-approve": shell("Approve task", tasks_body, overlay=task_drawer),
     "09-security-and-sign-in": shell("Security and sign-in", security_body),
     "09b-security-identity-providers": shell("Identity providers", idp_body),
-    "09c-security-add-provider": shell("Add provider", idp_body, overlay=idp_drawer(idp_ok)),
+    "09c-security-add-provider": shell("Provider test passed", idp_body, overlay=idp_drawer(idp_ok)),
     "09d-security-provider-test-failed": shell("Provider test failed", idp_body, overlay=idp_drawer(idp_fail)),
     "09e-security-delete-provider": shell("Delete provider", idp_body, overlay=idp_delete),
     "10-licences": shell("Licences", licences_body),
