@@ -328,3 +328,7 @@ kbd { font: 600 11px var(--font); padding: 1px 5px; border: 1px solid currentCol
 .tabs a b { margin-left: 4px; font-weight: 600; }
 @media (max-width: 1100px) { .consult { grid-template-columns: 1fr; } .consult-side { grid-row: auto; } .consult-rx { grid-column: auto; } .dx-row { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .consult-bar { flex-wrap: wrap; height: auto; padding: 8px 16px; } .consult-bar span { flex-basis: 100%; } .consult-bar .btn { flex: 1 1 auto; } }
+.consult-add { grid-column: 2; } .consult-add .section { display: grid; gap: 8px; }
+.confirm .field { margin-top: 12px; }
+@media (max-width: 1100px) { .consult-add { grid-column: auto; } }
+@media (max-width: 640px) { .wl th:nth-child(3), .wl td:nth-child(3), .wl th:nth-child(4), .wl td:nth-child(4) { display: none; } }

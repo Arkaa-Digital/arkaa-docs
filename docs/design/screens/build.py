@@ -481,9 +481,9 @@ wl = [("<b class=tok>13</b>", "Imran Shaikh<span class=sub>58 Y / M</span>", "Fo
       ("<b class=tok>16</b>", "Vijay Patil<span class=sub>63 Y / M</span>", "New", "4 min", "Not yet", rowmenu("Vijay Patil"))]
 worklist_body = '<div class="crumb"><a href="#">Home</a> / My patients</div><div class="page-head"><div><h1>My patients today</h1><p>Dr Neha Kulkarni &middot; General Medicine &middot; City Care Hospital, Pune &middot; 24-12-2026</p></div><div class="actions"><button class="btn btn-primary">Call next <kbd>F2</kbd></button></div></div>' + f"""
 <div class="tabs"><a href="#" class="on">Waiting <b>3</b></a><a href="#">Vitals done <b>2</b></a><a href="#">In consultation <b>1</b></a><a href="#">Completed <b>11</b></a></div>
-<section class="card">{table(["Token", "Patient", "Visit type", "Waiting", "Vitals", ""], wl, sorted_col=-1)}
+<section class="card wl">{table(["Token", "Patient", "Visit type", "Waiting", "Vitals", ""], wl, sorted_col=-1)}
 <div class="pager">The list refreshes by itself. Vitals are recorded without high or low flags until the reference ranges are confirmed.</div></section>"""
-rx = [("PARACETAMOL<span class=sub>Calpol &middot; 500 mg tablet &middot; oral</span>", "1 tab", "1-0-1<span class=sub>morning, night</span>", "5 days", "10", "After food"),
+rx = [("PARACETAMOL<span class=sub>Calpol &middot; 500 mg tablet &middot; oral &middot; take with water</span>", "1 tab", "1-0-1<span class=sub>morning, night</span>", "5 days", "10", "After food"),
       ("CETIRIZINE<span class=sub>10 mg tablet &middot; oral</span>", "1 tab", "0-0-1<span class=sub>night</span>", "5 days", "5", "Any time")]
 ta = lambda label, value, rows=3, req=False: f'<div class="field"><label>{label}{" <span class=req>*</span>" if req else ""}</label><textarea class="input" rows="{rows}" aria-label="{label}">{value}</textarea></div>'
 consult_body = '<div class="crumb"><a href="#">Home</a> / <a href="#">My patients</a> / Meera Joshi</div>' + f"""
@@ -499,12 +499,25 @@ consult_body = '<div class="crumb"><a href="#">Home</a> / <a href="#">My patient
 <h3 class="sec">Diagnosis</h3><div class="dx-row">{field("Diagnosis", "Acute upper respiratory infection", True)}{sel("Certainty", "Provisional")}{chk("Primary", True)}</div>
 <button class="btn btn-quiet">{ic("plus")}Add diagnosis</button><div class="hint">Free text until the ICD-10 code list is licensed; up to 10 diagnoses.</div>
 {ta("Advice", "Warm saline gargles. Plenty of fluids. Return if fever lasts beyond 3 days.", 2)}
-<div class="form-grid">{field("Follow-up after", "7 days", hint="Or pick a date; 31-12-2026")}</div></div></section>
+<div class="form-grid">{field("Follow-up after", "7 days", hint="Or pick a date (31-12-2026)")}</div></div></section>
 <section class="card consult-rx"><div class="card-head"><h2>Prescription</h2></div>
 {table(["Medicine", "Dose", "Frequency", "Duration", "Qty", "Food"], rx, sorted_col=-1)}
 <div class="section"><input class="input" placeholder="Add medicine by generic or brand name" aria-label="Add medicine"><div class="hint">Generic name is printed first in capitals. Quantity is calculated for tablets and capsules and can be changed.</div></div></section>
 </div>
-<div class="savebar consult-bar"><span>Draft saved 10:24</span><button class="btn btn-secondary">Print prescription</button><button class="btn btn-primary">Sign and complete <kbd>Ctrl+Enter</kbd></button></div>"""
+<div class="savebar consult-bar"><span>Draft saved 10:24. The prescription is numbered and printed once the note is signed.</span><button class="btn btn-primary">Sign and complete <kbd>Ctrl+Enter</kbd></button></div>"""
+note_ro = '<section class="card consult-note"><div class="card-head"><h2>Consultation</h2><span class="spacer"></span>' + st("s-ok", "Signed 10:31, Dr Neha Kulkarni") + '</div><div class="kv-grid one">' + kv("Chief complaints", "Fever and sore throat for 3 days") + kv("History", "No known allergies. No chronic illness.") + kv("Examination", "Throat congested, no exudate. Chest clear.") + kv("Diagnosis", "Acute upper respiratory infection (provisional, primary)") + kv("Advice", "Warm saline gargles. Plenty of fluids. Return if fever lasts beyond 3 days.") + kv("Follow-up", "31-12-2026 (after 7 days)") + '</div><div class="pager">The signed note cannot be changed. Corrections are added as signed addenda and printed below the note.</div></section>'
+addenda = '<section class="card consult-add"><div class="card-head"><h2>Addenda</h2></div><div class="section">' + kv("24-12-2026 11:05, Dr Neha Kulkarni", "Throat swab sent; review the report at follow-up.") + ta("Add addendum", "", 2) + '<div><button class="btn btn-secondary">Sign addendum</button></div></div></section>'
+cs, ce = consult_body.index('<section class="card consult-note">'), consult_body.index('<section class="card consult-rx">')
+signed_body = (consult_body[:cs] + note_ro + consult_body[ce:]).replace(
+    '<input class="input" placeholder="Add medicine by generic or brand name" aria-label="Add medicine"><div class="hint">Generic name is printed first in capitals. Quantity is calculated for tablets and capsules and can be changed.</div>',
+    '<div class="hint">Prescription RX-2026-000812, issued 24-12-2026 10:31. Read only after signing.</div>').replace(
+    '</div>\n<div class="savebar consult-bar">', addenda + '</div>\n<div class="savebar consult-bar">').replace(
+    '<div class="savebar consult-bar"><span>Draft saved 10:24. The prescription is numbered and printed once the note is signed.</span><button class="btn btn-primary">Sign and complete <kbd>Ctrl+Enter</kbd></button></div>',
+    '<div class="savebar consult-bar"><span>Completed 10:31 &middot; Prescription RX-2026-000812 issued</span><button class="btn btn-danger-quiet">Withdraw prescription</button><button class="btn btn-primary">Print prescription</button></div>')
+withdraw = f"""<div class="scrim top"></div><div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="wd-t" aria-describedby="wd-d"><h2 id="wd-t">Withdraw prescription RX-2026-000812?</h2>
+<p id="wd-d">The pharmacy can no longer dispense it. A prescription the pharmacy has already dispensed cannot be withdrawn.</p>
+<div class="field"><label>Reason <span class=req>*</span></label><textarea class="input" rows="2" aria-label="Reason for withdrawal">Wrong medicine strength; new prescription to follow.</textarea><div class="hint">5 to 200 characters; kept with the prescription</div></div>
+<div class="row"><button class="btn btn-secondary">Cancel</button><button class="btn btn-danger">Withdraw prescription</button></div></div>"""
 
 PAGES = {
     "01-app-shell": shell("Home", home_body, "Home", avatar=True, overlay=avatar_menu),
@@ -540,6 +553,8 @@ PAGES = {
     "15b-pharmacy-counter-sale": shell("Counter sale", sale_body, "Pharmacy"),
     "13d-opd-doctor-worklist": shell("My patients", worklist_body, "OPD queue"),
     "13e-opd-consultation": shell("Consultation", consult_body, "OPD queue"),
+    "13f-opd-consultation-signed": shell("Consultation", signed_body, "OPD queue"),
+    "13g-opd-withdraw-prescription": shell("Withdraw prescription", signed_body, "OPD queue", overlay=withdraw),
 }
 
 if __name__ == "__main__":
