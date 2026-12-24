@@ -557,6 +557,162 @@ withdraw = f"""<div class="scrim top"></div><div class="confirm" role="alertdial
 <div class="field"><label>Reason <span class=req>*</span></label><textarea class="input" rows="2" aria-label="Reason for withdrawal">Wrong medicine strength; new prescription to follow.</textarea><div class="hint">5 to 200 characters; kept with the prescription</div></div>
 <div class="row"><button class="btn btn-secondary">Cancel</button><button class="btn btn-danger">Withdraw prescription</button></div></div>"""
 
+# 14c-14i. Billing masters, tariff, bill search, credit notes and refunds, cash session and day-end, GST register
+# (BILL-103, part 2). Conservative rules (owner-delegated): rates live only in the tax category master and are
+# marked unconfirmed until the tax adviser confirms them; a rate change is a new effective-dated version, never an
+# edit of the rate billed; prices take an effective date and past prices never change; a finalised bill is never
+# edited (cancel the same day with approval, otherwise a credit note); a requester never approves their own request;
+# mobile numbers masked; card numbers never beyond the last 4 digits; variances need a reason and a supervisor.
+inr = lambda v: f"&#8377; {v}"
+svc_rows = [("REG_FEE", "Registration fee", "Front office", "999312", "Healthcare, exempt", "Registration", st("s-ok", "Active"), rowmenu("Registration fee")),
+            ("OPD_CONSULT_NEW", "Consultation, new visit", "All OPD", "999312", "Healthcare, exempt", "Consultation", st("s-ok", "Active"), rowmenu("Consultation, new visit")),
+            ("OPD_CONSULT_FOLLOWUP", "Consultation, follow-up", "All OPD", "999312", "Healthcare, exempt", "Consultation", st("s-ok", "Active"), rowmenu("Consultation, follow-up")),
+            ("OPD_AFTER_HOURS", "After-hours charge", "All OPD", "999312", "Healthcare, exempt", "Consultation", st("s-ok", "Active"), rowmenu("After-hours charge")),
+            ("MED_CERT", "Medical certificate", "All OPD", "998399", "Taxable 18%", "Other income", st("s-ok", "Active"), rowmenu("Medical certificate")),
+            ("CARD_REPRINT", "Card reprint", "Front office", "999312", "Healthcare, exempt", "Registration", st("s-off", "Inactive"), rowmenu("Card reprint"))]
+svc_rows = [(f"{r[1]}<span class=sub>{r[0]}</span>",) + r[2:] for r in svc_rows]
+services_body = head("Billing services", "What can be billed, its SAC or HSN code and tax category.",
+                     f'<button class="btn btn-secondary">Import</button><button class="btn btn-primary">{ic("plus")}New service</button>') + f"""
+<div class="tabs"><a href="#" class="on">Services</a><a href="#">Tax categories</a><a href="#">Tariff</a></div>
+<section class="card"><div class="toolbar"><input class="input" placeholder="Search by code or name" aria-label="Search services">
+<button class="chip-filter on">All<b>6</b></button><button class="chip-filter">Active<b>5</b></button><button class="chip-filter">Inactive<b>1</b></button></div>
+{table(["Service", "Department", "SAC / HSN", "Tax category", "Revenue head", "Status", ""], svc_rows, sorted_col=0)}{pager(6)}</section>"""
+svc_drawer = f"""<div class="scrim"></div><aside class="drawer" role="dialog" aria-label="Edit service"><header><h2>Medical certificate</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body">{field("Code", "MED_CERT", True, "Capital letters and underscores; cannot be changed after the first bill")}{field("Name", "Medical certificate", True, "Printed on the bill")}{field("Name in local language", "&#2357;&#2376;&#2342;&#2381;&#2351;&#2325;&#2368;&#2351; &#2346;&#2381;&#2352;&#2350;&#2366;&#2339;&#2346;&#2340;&#2381;&#2352;", hint="Optional, printed below the name")}
+{sel("Department", "All OPD")}{field("SAC or HSN code", "998399", True, "SAC: 6 digits starting 99. HSN: 4, 6 or 8 digits")}{sel("Tax category", "Taxable 18%", True, "Rates come from the tax category; the rate in force on the bill date is used")}{sel("Revenue head", "Other income", True)}
+{chk("Cashier can add it to a bill", True)}{chk("Quantity can be changed", False)}
+<div class="hint">Changes apply to bills finalised from now on. Finalised bills keep the code, name and rate they were billed with.</div></div>
+<footer><button class="btn btn-danger-quiet">Deactivate</button><span class="spacer"></span><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Save</button></footer></aside>"""
+
+tax_rows = [("Healthcare services, exempt<span class=sub>EXEMPT_HEALTHCARE</span>", "Exempt", "0%", "12/2017-CT(Rate) entry 74", "01-04-2026", st("s-wait", "Not confirmed"), rowmenu("Healthcare services, exempt")),
+            ("Nil rated<span class=sub>NIL</span>", "Nil", "0%", "-", "01-04-2026", st("s-wait", "Not confirmed"), rowmenu("Nil rated")),
+            ("Goods at 5%<span class=sub>GST_5</span>", "Taxable", "5%", "1/2017-CT(Rate)", "01-04-2026", st("s-wait", "Not confirmed"), rowmenu("Goods at 5%")),
+            ("Services at 18%<span class=sub>GST_18</span>", "Taxable", "18%", "11/2017-CT(Rate)", "01-04-2026", st("s-wait", "Not confirmed"), rowmenu("Services at 18%")),
+            ("Goods at 40%<span class=sub>GST_40</span>", "Taxable", "40%", "1/2017-CT(Rate)", "01-04-2026", st("s-wait", "Not confirmed"), rowmenu("Goods at 40%"))]
+tax_body = head("Tax categories", "GST treatment and rate per category, with the date each rate applies from.",
+                f'<button class="btn btn-primary">{ic("plus")}New category</button>') + f"""
+<div class="tabs"><a href="#">Services</a><a href="#" class="on">Tax categories</a><a href="#">Tariff</a></div>
+<div class="notice" role="note" style="margin-bottom:16px">{ic("alert")}<div><b>Rates are not yet confirmed by your tax adviser</b><small>No bill can be finalised until each category in use is confirmed. CGST and SGST are each half of the rate; the rate in force on the bill date is used and kept on the bill.</small></div></div>
+<section class="card">{table(["Category", "Treatment", "GST rate", "Notification", "Applies from", "Status", ""], tax_rows, sorted_col=0)}</section>"""
+tax_drawer = f"""<div class="scrim"></div><aside class="drawer bill-act" role="dialog" aria-label="New version of Services at 18%"><header><h2>New version: Services at 18%</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body">{sel("Treatment", "Taxable", True)}{field("GST rate", "18", True, "Total rate in %; CGST and SGST are each half")}{field("Notification reference", "11/2017-CT(Rate)")}{field("Applies from", "01-01-2027", True, "Not before the last bill with this category (24-12-2026)")}
+{chk("Confirmed by the tax adviser", False, "Record who confirmed it in the note below")}{field("Note", "", hint="5 to 200 characters; kept in the audit log")}
+<h3 class="sec">History</h3>{table(["Applies from", "Rate", "Confirmed", "By"], [("01-04-2026", "18%", "No", "Seeded")], sorted_col=0)}
+<div class="hint">A rate is never edited in place: each change is a new version from a date. Bills already finalised keep the rate they were billed with.</div></div>
+<footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Save version</button></footer></aside>"""
+
+tariff_rows = [("Consultation, new visit<span class=sub>OPD_CONSULT_NEW</span>", inr("500.00"), "Dr Neha Kulkarni " + inr("600.00") + "<span class=sub>Dr Arun Mehta " + inr("700.00") + "</span>", inr("550.00") + " from 01-01-2027", rowmenu("Consultation, new visit")),
+               ("Consultation, follow-up<span class=sub>OPD_CONSULT_FOLLOWUP</span>", inr("300.00"), "-", "-", rowmenu("Consultation, follow-up")),
+               ("After-hours charge<span class=sub>OPD_AFTER_HOURS</span>", inr("200.00"), "-", "-", rowmenu("After-hours charge")),
+               ("Registration fee<span class=sub>REG_FEE</span>", inr("200.00"), "-", "-", rowmenu("Registration fee")),
+               ("Medical certificate<span class=sub>MED_CERT</span>", inr("1,000.00"), "-", "-", rowmenu("Medical certificate"))]
+tariff_body = head("Tariff", "Cash prices per service at a facility; a doctor's own price wins over the general price.",
+                   '<button class="btn btn-secondary">Export</button><button class="btn btn-secondary">Bulk revise %</button>') + f"""
+<div class="tabs"><a href="#">Services</a><a href="#">Tax categories</a><a href="#" class="on">Tariff</a></div>
+<section class="card"><div class="toolbar bill-filters">{sel("Facility", "City Care Hospital, Pune")}{field("Prices on", "24-12-2026")}{sel("Payer", "Cash")}<div class="field"><label for="tf-q">Service</label><input class="input" id="tf-q" placeholder="Search service"></div></div>
+{table(["Service", "General price", "Doctor prices", "Next change", ""], tariff_rows, sorted_col=0)}
+<div class="section"><div class="hint">Prices exclude tax. A new price applies from the date you choose (tomorrow by default) and closes the earlier one; past prices never change. A service without a price shows red on the cashier desk and cannot be billed.</div></div></section>"""
+tariff_drawer = f"""<div class="scrim"></div><aside class="drawer bill-act" role="dialog" aria-label="Bulk revise prices"><header><h2>Bulk revise prices</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body">{sel("Services", "All consultation services (4)", True)}{field("Change by", "10", True, "% up; use a minus sign to lower")}{sel("Rounding", "To the nearest &#8377; 10")}{field("Applies from", "01-01-2027", True, "Tomorrow or later")}
+<h3 class="sec">Preview</h3>{table(["Service", "Now", "From 01-01-2027"], [("Consultation, new visit", inr("500.00"), inr("550.00")), ("Dr Neha Kulkarni", inr("600.00"), inr("660.00")), ("Consultation, follow-up", inr("300.00"), inr("330.00"))], sorted_col=-1)}
+<div class="hint">New price rows are created; current prices stay in force until the date. Recorded in the audit log.</div></div>
+<footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Create 6 new prices</button></footer></aside>"""
+
+bills = [("BS/2627/000318<span class=sub>Bill of supply</span>", "24-12-2026", "Imran Shaikh<span class=sub>UHID 100322</span>", inr("700.00"), "Priya Nair", st("s-ok", "Paid"), rowmenu("BS/2627/000318")),
+         ("INV/2627/000094<span class=sub>Tax invoice</span>", "24-12-2026", "Kavita Rao<span class=sub>UHID 100298</span>", inr("1,680.00"), "Priya Nair", st("s-ok", "Paid"), rowmenu("INV/2627/000094")),
+         ("BS/2627/000317<span class=sub>Bill of supply</span>", "24-12-2026", "Sunita Pawar<span class=sub>UHID 100340</span>", inr("200.00"), "Rahul Verma", st("s-wait", "Due"), rowmenu("BS/2627/000317")),
+         ("BS/2627/000312<span class=sub>Bill of supply</span>", "23-12-2026", "Ravi Kulkarni<span class=sub>UHID 100245</span>", inr("500.00"), "Rahul Verma", st("s-off", "Cancelled"), rowmenu("BS/2627/000312")),
+         ("CN/2627/000004<span class=sub>Credit note</span>", "23-12-2026", "Arjun Desai<span class=sub>UHID 100356</span>", "- " + inr("300.00"), "Priya Nair", st("s-bill", "Issued"), rowmenu("CN/2627/000004"))]
+search_body = '<div class="crumb"><a href="#">Home</a> / <a href="#">Billing</a> / Bill search</div><div class="page-head"><div><h1>Bill search</h1><p>Find bills, receipts and credit notes; reprint, cancel or correct.</p></div><div class="actions"><button class="btn btn-secondary">Cashier desk</button></div></div>' + f"""
+<section class="card"><div class="toolbar bill-filters"><div class="field"><label for="bs-q">Search</label><input class="input" id="bs-q" placeholder="Bill number, UHID or mobile"></div>{field("From", "23-12-2026")}{field("To", "24-12-2026")}{sel("Type", "All types")}{sel("Status", "All")}{sel("Cashier", "All cashiers")}</div>
+{table(["Number", "Date", "Patient", "Amount", "Cashier", "Status", ""], bills, sorted_col=1)}{pager(5)}</section>"""
+reprint = f"""<div class="scrim"></div><div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="rp-t" aria-describedby="rp-d"><h2 id="rp-t">Reprint INV/2627/000094?</h2>
+<p id="rp-d">The copy is marked "Duplicate for recipient" and the reprint is recorded with your reason.</p>
+{sel("Reason", "Patient lost the copy", True)}
+<div class="row"><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Reprint</button></div></div>"""
+bill_detail = f"""<div class="scrim"></div><aside class="drawer wide bill-act" role="dialog" aria-label="Bill INV/2627/000094"><header><h2>Tax invoice INV/2627/000094</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body"><dl class="acct-facts"><dt>Patient</dt><dd>Kavita Rao, UHID 100298, 98XXXXXX56</dd><dt>Date</dt><dd>24-12-2026 10:42</dd><dt>GSTIN</dt><dd>27ABCDE1234F1Z5, place of supply 27-Maharashtra</dd><dt>Status</dt><dd>{st("s-ok", "Paid")} Receipt RC-2026-004512, UPI</dd></dl>
+{table(["Service", "Taxable", "CGST + SGST", "Total"], [("Consultation, Dr Neha Kulkarni<span class=sub>SAC 999312 &middot; exempt</span>", inr("500.00"), "-", inr("500.00")), ("Medical certificate<span class=sub>SAC 998399 &middot; 18%</span>", inr("1,000.00"), inr("90.00") + " + " + inr("90.00") + "<span class=sub>9% + 9%</span>", inr("1,180.00"))], sorted_col=-1)}
+<div class="bill-totals" style="margin-top:12px">{tot("Value of exempt supply", inr("500.00"))}{tot("Taxable value", inr("1,000.00"))}{tot("CGST", inr("90.00"))}{tot("SGST", inr("90.00"))}{tot("Net", inr("1,680.00"), "net")}<small>Rupees One Thousand Six Hundred Eighty Only</small></div>
+<div class="hint">A finalised bill is never edited. It can be cancelled with a supervisor's approval only on the bill date while the session that finalised it is open; after that, issue a credit note.</div></div>
+<footer><button class="btn btn-secondary">Request cancel</button><button class="btn btn-secondary">Credit note</button><button class="btn btn-secondary">Request refund</button><button class="btn btn-primary">Reprint</button></footer></aside>"""
+
+refunds = [("Refund request &middot; RC-2026-004498<span class=sub>Against BS/2627/000312</span>", "Ravi Kulkarni<span class=sub>UHID 100245</span>", inr("500.00"), "UPI paid, refund in cash", "Rahul Verma", st("s-wait", "Needs approval"), rowmenu("Refund for Ravi Kulkarni"))]
+refund_body = '<div class="crumb"><a href="#">Home</a> / <a href="#">Billing</a> / Credit notes and refunds</div><div class="page-head"><div><h1>Credit notes and refunds</h1><p>Requests wait for a supervisor; approved refunds are paid from an open cash session.</p></div></div>' + f"""
+<div class="tabs"><a href="#" class="on">Requests <b>1</b></a><a href="#">Approved <b>1</b></a><a href="#">Paid <b>1</b></a></div>
+<section class="card">{table(["Request", "Patient", "Amount", "Mode", "Requested by", "Status", ""], refunds, sorted_col=-1)}</section>"""
+refund_drawer = f"""<div class="scrim"></div><aside class="drawer" role="dialog" aria-label="Refund request"><header><h2>Refund &#8377; 500.00 to Ravi Kulkarni</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body"><dl class="wf-facts"><dt>Bill</dt><dd>BS/2627/000312, 23-12-2026, cancelled</dd><dt>Receipt</dt><dd>RC-2026-004498, UPI, UTR ending 8901</dd><dt>Refundable</dt><dd>&#8377; 500.00</dd><dt>Refund mode</dt><dd>Cash (paid by UPI)</dd><dt>Reason</dt><dd>Visit cancelled before consultation</dd><dt>Asked by</dt><dd>Rahul Verma, cashier</dd></dl>
+<div class="notice" role="note">{ic("alert")}<div><b>Needs approval</b><small>A cash refund of a UPI or card payment, or any cash refund above &#8377; 5,000, needs a supervisor. You cannot approve a request you made.</small></div></div>
+{field("Comment", "", hint="Required when you reject")}</div>
+<footer><button class="btn btn-reject">Reject</button><button class="btn btn-primary">Approve</button></footer></aside>"""
+
+den = [("&#8377; 500", "29", "14,500.00"), ("&#8377; 200", "12", "2,400.00"), ("&#8377; 100", "20", "2,000.00"), ("&#8377; 50", "11", "550.00"), ("&#8377; 20", "5", "100.00"), ("&#8377; 10", "6", "60.00"), ("Coins", "", "40.00")]
+den_fields = "".join(field(f"{d} {'(amount)' if not n else 'notes'}", n or a, hint=("" if not n else inr(a))) for d, n, a in den)
+close_drawer = f"""<div class="scrim"></div><aside class="drawer wide bill-act" role="dialog" aria-label="Close cash session"><header><h2>Close cash session</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body"><dl class="acct-facts"><dt>Counter</dt><dd>Main reception 1</dd><dt>Opened</dt><dd>24-12-2026 08:00, float &#8377; 2,000.00</dd><dt>Cashier</dt><dd>Priya Nair</dd></dl>
+<h3 class="sec">Cash count</h3><div class="form-grid">{den_fields}</div>
+<div class="bill-totals" style="margin-top:12px">{tot("Opening float", inr("2,000.00"))}{tot("Cash received", inr("18,450.00"))}{tot("Cash refunds", "- " + inr("300.00"))}{tot("Expected cash", inr("20,150.00"))}{tot("Counted cash", inr("19,650.00"))}{tot("UPI received", inr("9,300.00"))}{tot("Card received", inr("4,150.00"))}{tot("Variance", "- " + inr("500.00"), "net")}</div>
+{field("Reason for the variance", "Change given twice at 11:20, patient to return", True, "Required when counted cash differs; 5 to 200 characters")}
+<div class="hint">With a variance the session waits for a supervisor's approval (not yours) and then closes. A closed session cannot be changed.</div></div>
+<footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Close and send for approval</button></footer></aside>"""
+open_body = '<div class="crumb"><a href="#">Home</a> / Billing</div><div class="page-head"><div><h1>Cashier desk</h1><p>Bills and payments at City Care Hospital, Pune.</p></div></div>' + f"""
+<section class="card" style="max-width:560px"><div class="card-head"><h2>Open your cash session</h2></div><div class="section">
+<div class="form-grid">{field("Counter name", "Main reception 1", True, "Last used counter")}{field("Opening float", inr("2,000.00"), True, "Cash in the drawer now; 0 or more")}</div>
+<div class="hint">Bills, receipts and refunds need an open session. You can have one open session at this facility.</div></div>
+<div class="savebar" style="position:static"><span></span><button class="btn btn-primary">Open session</button></div></section>"""
+
+day_kpis = "".join(f'<div class="card kpi"><small>{a}</small><b>{b}</b><em class="muted">{c}</em></div>' for a, b, c in
+                   [("Collected", inr("36,100"), "2 sessions closed, 1 open"), ("Cash", inr("22,650"), "Less refunds: " + inr("22,350")), ("UPI", inr("9,300"), "28 receipts"), ("Card", inr("4,150"), "6 receipts")])
+dayend_body = '<div class="crumb"><a href="#">Home</a> / <a href="#">Billing</a> / Day-end</div><div class="page-head"><div><h1>Day-end summary</h1><p>City Care Hospital, Pune &middot; 24-12-2026</p></div><div class="actions"><button class="btn btn-secondary">Print day-end</button></div></div>' + f"""
+<div class="kpis">{day_kpis}</div>
+<section class="card" style="margin-bottom:16px"><div class="card-head"><h2>Cash sessions</h2></div>
+{table(["Cashier", "Counter", "Opened", "Closed", "Expected", "Counted", "Variance", "Status", ""], [("Priya Nair", "Main reception 1", "08:00", "17:05", inr("20,150.00"), inr("19,650.00"), "- " + inr("500.00"), st("s-wait", "Needs approval"), rowmenu("Session of Priya Nair")), ("Rahul Verma", "Main reception 2", "09:00", "17:10", inr("4,200.00"), inr("4,200.00"), inr("0.00"), st("s-ok", "Closed"), rowmenu("Session of Rahul Verma")), ("Pharmacy counter", "Main pharmacy", "08:30", "-", "-", "-", "-", st("s-info", "Open"), rowmenu("Pharmacy session"))], sorted_col=-1)}</section>
+<section class="card" style="margin-bottom:16px"><div class="card-head"><h2>Numbers issued</h2></div>
+{table(["Series", "First", "Last", "Count", "Cancelled"], [("Bill of supply", "BS/2627/000281", "BS/2627/000318", "38", "-"), ("Tax invoice", "INV/2627/000091", "INV/2627/000094", "4", "-"), ("Credit note", "-", "-", "0", "-"), ("Receipt", "RC-2026-004475", "RC-2026-004512", "38", "-")], sorted_col=-1)}</section>
+<section class="card"><div class="card-head"><h2>Discounts, cancellations and refunds</h2></div>
+{table(["Type", "Number", "Amount", "Reason", "Approved by"], [("Discount", "BS/2627/000301", inr("100.00"), "Senior citizen", "Within cashier limit"), ("Refund", "RF-2026-000031", inr("300.00"), "Service not rendered", "Anil Gupta"), ("Variance", "Main reception 1", "- " + inr("500.00"), "Change given twice", "Waiting")], sorted_col=-1)}</section>"""
+
+gst_rows = [("24-12-2026", "INV/2627/000094", "Tax invoice", "Unregistered", inr("500.00"), inr("1,000.00"), "18%", inr("90.00"), inr("90.00")),
+            ("24-12-2026", "BS/2627/000318", "Bill of supply", "Unregistered", inr("700.00"), inr("0.00"), "-", "-", "-"),
+            ("23-12-2026", "CN/2627/000004", "Credit note", "Unregistered", "- " + inr("300.00"), inr("0.00"), "-", "-", "-")]
+gst_body = '<div class="crumb"><a href="#">Home</a> / <a href="#">Reports</a> / GST outward register</div><div class="page-head"><div><h1>GST outward register</h1><p>Bills and credit notes with taxable value and tax by rate.</p></div><div class="actions"><button class="btn btn-secondary">Export CSV</button></div></div>' + f"""
+<section class="card"><div class="toolbar bill-filters">{sel("GSTIN", "27ABCDE1234F1Z5 (Maharashtra)")}{field("From", "01-12-2026")}{field("To", "24-12-2026")}</div>
+{table(["Date", "Number", "Type", "Recipient GSTIN", "Exempt value", "Taxable value", "Rate", "CGST", "SGST"], gst_rows, sorted_col=0)}
+<div class="bill-foot"><div class="hint">Credit notes show as negative entries. The recipient GSTIN is shown only when a registered business paid; the register and its export carry no patient names, mobile numbers or addresses.</div><div class="bill-totals">{tot("Exempt value", inr("2,48,600.00"))}{tot("Taxable value", inr("12,000.00"))}{tot("CGST", inr("1,080.00"))}{tot("SGST", inr("1,080.00"))}</div></div></section>"""
+
+
+# 14q-14t. Money-moving requests from the bill (BILL-103). Conservative rules (owner-delegated): cancel only on the bill
+# date while the finalising session is open, with a supervisor's approval; a credit note and a refund are requests that
+# a supervisor approves (never the requester); a refund is paid only from the payer's open cash session.
+cancel_req = f"""<div class="scrim"></div><div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="cx-t" aria-describedby="cx-d"><h2 id="cx-t">Request cancel of INV/2627/000094?</h2>
+<p id="cx-d">A supervisor approves it. The number is kept and shown as cancelled in the day-end; the paid amount becomes refundable. Allowed only today while the session that finalised it is open; after that, request a credit note.</p>
+{sel("Charges after cancel", "Keep for a new bill", True, "Or cancel the charges as well")}{field("Reason", "", True, "5 to 200 characters")}
+<div class="row"><button class="btn btn-secondary">Back</button><button class="btn btn-primary">Send for approval</button></div></div>"""
+cn_lines = [(chk("Medical certificate", True, "Billed 1 &middot; &#8377; 1,000.00 + 18% GST"), '<input class="input" value="1" aria-label="Quantity to credit, Medical certificate">', inr("1,180.00")),
+            (chk("Consultation, Dr Neha Kulkarni", False, "Billed 1 &middot; exempt"), "-", "-")]
+credit_drawer = f"""<div class="scrim"></div><aside class="drawer wide bill-act" role="dialog" aria-label="Request credit note"><header><h2>Request credit note against INV/2627/000094</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body"><dl class="acct-facts"><dt>Patient</dt><dd>Kavita Rao, UHID 100298</dd><dt>Bill</dt><dd>Tax invoice, 24-12-2026, paid</dd></dl>
+{table(["Line", "Quantity to credit", "Total with tax"], cn_lines, sorted_col=-1)}
+{sel("Reason", "Service not rendered", True)}{field("Note", "Certificate not issued, patient left", True, "5 to 200 characters")}
+<div class="bill-totals">{tot("Taxable value reversed", inr("1,000.00"))}{tot("CGST reversed", inr("90.00"))}{tot("SGST reversed", inr("90.00"))}{tot("Credit note total", inr("1,180.00"), "net")}</div>
+<div class="notice" role="note">{ic("alert")}<div><b>Needs a supervisor's approval</b><small>The credit note number is taken from the credit note series of the same GSTIN only when it is approved. Tax is reversed at the rate billed. You cannot approve a request you made. A refund is requested separately.</small></div></div></div>
+<footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Send for approval</button></footer></aside>"""
+refund_req = f"""<div class="scrim"></div><aside class="drawer bill-act" role="dialog" aria-label="Request refund"><header><h2>Request refund</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body"><dl class="wf-facts"><dt>Receipt</dt><dd>RC-2026-004512, UPI, UTR ending 2210</dd><dt>Paid</dt><dd>&#8377; 1,680.00</dd><dt>Refundable</dt><dd>&#8377; 1,180.00 (credit note CN/2627/000005)</dd></dl>
+{field("Amount", inr("1,180.00"), True, "Up to the refundable amount")}{sel("Refund mode", "UPI, same as paid", True, "Cash for a UPI or card payment, or any cash refund above &#8377; 5,000, needs a supervisor")}{field("Reason", "Certificate not issued, patient left", True, "5 to 200 characters")}
+<div class="hint">Every refund is approved by a supervisor other than you before it is paid. Nothing is paid from this screen.</div></div>
+<footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Send for approval</button></footer></aside>"""
+pay_drawer = f"""<div class="scrim"></div><aside class="drawer bill-act" role="dialog" aria-label="Pay refund"><header><h2>Pay refund &#8377; 300.00 to Arjun Desai</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body"><dl class="wf-facts"><dt>Request</dt><dd>Against CN/2627/000004, service not rendered</dd><dt>Approved by</dt><dd>Anil Gupta, 24-12-2026 12:10</dd><dt>Mode</dt><dd>Cash, same as paid</dd><dt>Paid from</dt><dd>Your session, Main reception 1 (open)</dd></dl>
+{field("Amount", inr("300.00"), hint="The approved amount; cannot be changed")}{field("Received by", "Arjun Desai", True, "Printed on the refund voucher")}
+<div class="hint">A refund voucher number is taken when you pay, and the cash leaves your session's expected cash. For a UPI or card refund, enter the reversal reference. With no open session, pay is refused: open your cash session first.</div></div>
+<footer><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Pay and print voucher</button></footer></aside>"""
+approved_rows = [("CN/2627/000004 &middot; RC-2026-004470<span class=sub>Service not rendered</span>", "Arjun Desai<span class=sub>UHID 100356</span>", inr("300.00"), "Cash, same mode", "Priya Nair", st("s-ok", "Approved"), rowmenu("Refund for Arjun Desai"))]
+approved_body = '<div class="crumb"><a href="#">Home</a> / <a href="#">Billing</a> / Credit notes and refunds</div><div class="page-head"><div><h1>Credit notes and refunds</h1><p>Requests wait for a supervisor; approved refunds are paid from an open cash session.</p></div></div>' + f"""
+<div class="tabs"><a href="#">Requests <b>1</b></a><a href="#" class="on">Approved <b>1</b></a><a href="#">Paid <b>1</b></a></div>
+<section class="card">{table(["Request", "Patient", "Amount", "Mode", "Requested by", "Status", ""], approved_rows, sorted_col=-1)}</section>"""
+
 PAGES = {
     "01-app-shell": shell("Home", home_body, "Home", avatar=True, overlay=avatar_menu),
     "02-administration-panel": shell("Administration", home_body, "Home", gear=True, overlay=mega),
@@ -589,6 +745,24 @@ PAGES = {
     "13c-opd-vitals": shell("Record vitals", console_body, "OPD queue", overlay=vitals_drawer),
     "14-billing-cashier-desk": shell("Cashier desk", desk_body, "Billing"),
     "14b-billing-collect": shell("Collect payment", desk_final, "Billing", overlay=collect_drawer),
+    "14c-billing-services": shell("Billing services", services_body),
+    "14d-billing-service-edit": shell("Edit service", services_body, overlay=svc_drawer),
+    "14e-billing-tax-categories": shell("Tax categories", tax_body),
+    "14f-billing-tax-version": shell("New tax category version", tax_body, overlay=tax_drawer),
+    "14g-billing-tariff": shell("Tariff", tariff_body),
+    "14h-billing-tariff-revise": shell("Bulk revise prices", tariff_body, overlay=tariff_drawer),
+    "14i-billing-bill-search": shell("Bill search", search_body, "Billing"),
+    "14j-billing-bill-detail": shell("Bill detail", search_body, "Billing", overlay=bill_detail),
+    "14k-billing-reprint": shell("Reprint bill", search_body, "Billing", overlay=reprint),
+    "14l-billing-refunds": shell("Credit notes and refunds", refund_body, "Billing", overlay=refund_drawer),
+    "14m-billing-open-session": shell("Open cash session", open_body, "Billing"),
+    "14n-billing-close-session": shell("Close cash session", desk_final, "Billing", overlay=close_drawer),
+    "14o-billing-day-end": shell("Day-end summary", dayend_body, "Billing"),
+    "14p-billing-gst-register": shell("GST outward register", gst_body, "Reports"),
+    "14q-billing-request-cancel": shell("Request cancel", search_body, "Billing", overlay=cancel_req),
+    "14r-billing-credit-note": shell("Request credit note", search_body, "Billing", overlay=credit_drawer),
+    "14s-billing-request-refund": shell("Request refund", search_body, "Billing", overlay=refund_req),
+    "14t-billing-pay-refund": shell("Pay refund", approved_body, "Billing", overlay=pay_drawer),
     "15-pharmacy-dispense-counter": shell("Dispense counter", dispense_body, "Pharmacy"),
     "15b-pharmacy-counter-sale": shell("Counter sale", sale_body, "Pharmacy"),
     "13d-opd-doctor-worklist": shell("My patients", worklist_body, "OPD queue"),
