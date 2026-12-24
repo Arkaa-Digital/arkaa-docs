@@ -335,3 +335,8 @@ kbd { font: 600 11px var(--font); padding: 1px 5px; border: 1px solid currentCol
 @media (max-width: 1100px) { .phm-desk, .phm-foot { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .phm-bar { flex-wrap: wrap; height: auto; padding: 8px 16px; } .phm-bar span { flex-basis: 100%; } .phm-bar .btn { flex: 1 1 auto; } }
 .phm-desk .grid td, .phm-desk .grid td .sub { white-space: normal; }
+/* 14c-14p billing back office (BILL-103) */
+.drawer .body:has(.bill-totals) { align-content: start; }
+.toolbar.bill-filters { align-items: end; flex-wrap: wrap; }
+.toolbar.bill-filters .field { min-width: 150px; }
+@media (max-width: 640px) { .drawer.wide footer { flex-wrap: wrap; } .drawer.wide footer .btn { flex: 1 1 auto; } }

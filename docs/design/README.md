@@ -26,6 +26,7 @@ Static mock-ups of the app shell and the Administration screens, using the appro
 | Patient import (PAT-S07), Patient selector (PAT-S09) (WEB-007; drafted for approval) | `12d-patient-import`, `12e-patient-selector` |
 | OPD token console (OPD-S05), Create OPD visit (OPD-S01), Record vitals (OPD-S03) (OPD-102; drafted for approval) | `13-opd-token-console`, `13b-opd-create-visit`, `13c-opd-vitals` (full height: `13b-opd-create-visit-1440-full.png`, `13c-opd-vitals-1440-full.png`) |
 | Cashier desk (BILL-S02), Collect payment (BILL-S01) (BILL-103; drafted for approval) | `14-billing-cashier-desk`, `14b-billing-collect` (full height: `-1440-full.png`) |
+| Billing services and edit (BILL-S10), Tax categories and new version (BILL-S11), Tariff and bulk revise (BILL-S09), Bill search, detail and reprint (BILL-S05), Credit notes and refunds (BILL-S07), Open and close cash session, Day-end (BILL-S13), GST outward register (BILL-103 part 2; drafted for approval) | `14c` to `14p` (full height: `14d`, `14n`, `14o` `-1440-full.png`) |
 | Pharmacy dispense counter (PHM-S04), Counter sale (PHM-S05) (PHM-103; drafted for approval) | `15-pharmacy-dispense-counter`, `15b-pharmacy-counter-sale` (full height: `-1440-full.png`) |
 
 Each group in the Administration panel (`02`) links to its page.
