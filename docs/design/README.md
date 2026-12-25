@@ -8,6 +8,7 @@ Static mock-ups of the app shell and the Administration screens, using the appro
 | Screen | File |
 |---|---|
 | App shell, avatar menu | `01-app-shell` |
+| Preferences dialog: density, text size, reduce motion (WEB-032; drafted for approval) | `01b-preferences` |
 | Administration panel (gear) | `02-administration-panel` |
 | Organisation, Add facility drawer | `03-organisation`, `03b-organisation-add-facility` |
 | Users and roles, Invite user drawer | `04-users-and-roles`, `04b-invite-user` |

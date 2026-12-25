@@ -98,10 +98,24 @@ avatar_menu = f"""<div class="popover avatar-menu" role="menu" aria-label="Accou
 <div class="menu-item" role="menuitem">{ic("user")}My profile</div>
 <div class="menu-item" role="menuitem">{ic("sun")}Theme</div>
 <div class="seg"><span class="on">Light</span><span>Dark</span><span>High contrast</span></div>
+<div class="menu-item" role="menuitem">{ic("sliders")}Preferences<span class="val">Compact</span></div>
 <div class="menu-item" role="menuitem">{ic("keyb")}Keyboard shortcuts<span class="val"><kbd>?</kbd></span></div>
 <div class="menu-item" role="menuitem">{ic("globe")}Language<span class="val">English</span></div>
 <div class="divider"></div>
 <div class="menu-item" role="menuitem">{ic("out")}Sign out</div></div>"""
+
+def pref(label, options, on, hint):
+    segs = "".join(f'<span class="on" aria-checked="true" role="radio">{o}</span>' if o == on else f'<span role="radio" aria-checked="false">{o}</span>' for o in options)
+    return f'<div class="field" role="radiogroup" aria-label="{label}"><label>{label}</label><div class="seg">{segs}</div><div class="hint">{hint}</div></div>'
+
+
+# 1b. Preferences dialog (avatar menu > Preferences; WEB-032, kept on this device per user)
+preferences = f"""<div class="scrim"></div><div class="confirm prefs" role="dialog" aria-modal="true" aria-labelledby="pref-t" aria-describedby="pref-d"><h2 id="pref-t">Preferences</h2>
+<p id="pref-d">How screens look for you on this device. Other people using this device keep their own.</p>
+{pref("Density", ["Compact", "Comfortable"], "Compact", "Compact shows more rows on a laptop. Comfortable gives larger targets for touch.")}
+{pref("Text size", ["Small", "Default", "Large"], "Default", "Applies to every screen. Grids also keep their own text size.")}
+{pref("Reduce motion", ["Follow device", "On", "Off"], "Follow device", "On removes movement from drawers, menus and messages.")}
+<div class="row"><button class="btn btn-secondary">Reset to defaults</button><button class="btn btn-secondary">Cancel</button><button class="btn btn-primary">Save</button></div></div>"""
 
 # 2. Administration panel
 groups = [("building", "Organisation", "Hospital profile, facilities, departments, wards and beds"),
@@ -881,6 +895,7 @@ approved_body = '<div class="crumb"><a href="#">Home</a> / <a href="#">Billing</
 
 PAGES = {
     "01-app-shell": shell("Home", home_body, "Home", avatar=True, overlay=avatar_menu),
+    "01b-preferences": shell("Preferences", home_body, "Home", overlay=preferences),
     "02-administration-panel": shell("Administration", home_body, "Home", gear=True, overlay=mega),
     "03-organisation": shell("Organisation", org_body),
     "03b-organisation-add-facility": shell("Add facility", org_body, overlay=fac_drawer),
