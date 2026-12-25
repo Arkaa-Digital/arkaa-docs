@@ -56,7 +56,8 @@ Status: complete; decisions in section 9 recommended for the owner's approval in
 3. **Deactivate:** row menu → Deactivate → confirmation naming the record → toast with Undo (8 s).
 4. **Export:**
    - Export → All matching rows → Excel. A progress bar shows the rows fetched, with Cancel; at 50,000 rows the user is asked to narrow the filters.
-   - When it finishes, the file downloads and an audit event is written.
+   - Before any row is fetched, the export is registered with the audit service, which answers an export id. If that call fails, nothing is fetched or built and the user sees "Export could not start. Try again."
+   - Every page request carries the export id; the serving service records the ids of the records it returned under that export (no row data). The file downloads when all rows are in.
    - If the user lacks the permission, Export is not shown.
 5. **History:** view drawer → History tab → entries newest first; "Load more" past 50.
 6. **Audit log:** gear → Audit log → filter by date, module, user, action or record → open an entry to see its before and after fields.
@@ -106,8 +107,10 @@ Status: complete; decisions in section 9 recommended for the owner's approval in
 | moduleCode, entityType | string | required |
 | scope | enum | PAGE, SELECTED, ALL_MATCHING |
 | filters | json, max 4 KB | no free-text patient identifiers |
-| rowCount | integer | 0-50,000 |
+| expectedRowCount | integer | 0-50,000 (list total when the export starts) |
 | format | enum | CSV, XLSX |
+
+Called before the first row is fetched. Answers 201 with `exportId` (UUID); 403 without the screen's `.EXPORT` permission; nothing is fetched when it fails. List requests carrying `X-Export-Id` are served only if the export id belongs to the calling user and tenant, names the same entity type and is less than 15 minutes old (otherwise 403); the serving service then writes one access audit entry per page with the export id and the ids of the records returned (standard 02 §11).
 
 ## 5. Screens
 Layout, sizes and states are defined in [standards/04-ui-design-system.md](../../standards/04-ui-design-system.md):
@@ -134,8 +137,10 @@ New screens:
    - the file has 1,234 data rows, in the visible columns and order
    - dates are in DD-MM-YYYY
    - Aadhaar is shown masked
-   - one EXPORT audit event records the screen, the filters and 1,234
-6. **Given** a user without the screen's export permission, **then** no Export control is shown, and the export audit API answers 403.
+   - one EXPORT audit event, written before the first row was fetched, records the screen, the filters and 1,234 expected rows
+   - the serving service has recorded the ids of the 1,234 records returned under that export id
+6. **Given** a user without the screen's export permission, **then** no Export control is shown, the export audit API answers 403, and a list request with an export id that is not theirs answers 403.
+6a. **Given** the export audit call fails, **when** the user starts an export, **then** no list request is sent, no file is built, and an error toast says the export could not start.
 7. **Given** a department created by user A and renamed by user B, **when** anyone allowed to view it opens its History tab, **then** they see:
    - "Created by A"
    - "Changed by B", with Name old → new
@@ -159,10 +164,10 @@ New screens:
 - **Ports:**
   - The `RecordHistoryApi` port has an HTTP adapter and an in-memory adapter, so screens can ship before CORE-047.
   - The `AuditLogApi` port does the same for the Audit log screen.
-  - The `ExportAuditApi` port is called after each export.
+  - The `ExportAuditApi` port is called before each export starts and returns the export id; the worker sends it as `X-Export-Id` on every page request.
 - **Platform:**
   - The audit module (`services/audit`) already holds the append-only, hash-chained `audit_service.audit_log` table and the `AuditWriteListener` / `AuditSubject` capture. Today only encounter and order use it.
-  - CORE-047 adds the read side: history by record, search, and the export event endpoint. Contract first in `services/audit/contracts/openapi.yaml`.
+  - CORE-047 adds the read side: history by record, search, the export registration endpoint and the shared `X-Export-Id` check that records the ids served under an export. Contract first in `services/audit/contracts/openapi.yaml`.
   - CORE-048 adopts capture in organisation, configuration, workflow, patient and practitioner. Auth already writes its own identity audit table; it adds a bridge that forwards those rows to the central log, so the History tab and the Audit log see one stream.
   - Masked fields are declared once per entity (`AuditSubject.maskedFields()`); values are masked when written, not when read.
   - Display names come from the CORE-042 user directory, cached for 5 minutes.
@@ -170,7 +175,7 @@ New screens:
   - `AUD.LOG.VIEW` and `AUD.LOG.EXPORT`
   - `.EXPORT` per screen, beside the existing VIEW code: `TEN.ORG.EXPORT`, `IAM.USER.EXPORT`, `CFG.SETTINGS.EXPORT`, `CFG.NUM.EXPORT`, `MDM.MASTER.EXPORT`, `HUB.S03.EXPORT`, `PAT.PATIENT.EXPORT`
 
-  The demo realm and seed grant them in DEP-018.
+  None of them is granted to any role by default; only the demo realm and seed grant them (DEP-018). Reading the Audit log or a record's History is itself access-audited.
 - **Performance:**
   - History and search use the existing `(tenant_id, id)` index plus a new index on `(tenant_id, entity_type, entity_id, occurred_at DESC)`, on each monthly partition.
   - The search range is capped at 92 days.
@@ -202,6 +207,6 @@ Build order: DOC-008 → WEB-032 (owner checks the `/kit` screenshots) → WEB-0
 1. **Default density:** Compact on desktop and laptop, Comfortable on touch. *Recommended: yes*, as SAP Fiori recommends for mouse and keyboard use.
 2. **Body text 13 px** (grid 13 px, labels 12 px, page title 18 px). *Recommended: yes*. Users who need larger text pick Large in Preferences.
 3. **Preferences on the device only in Phase 1.** *Recommended: yes*. Server sync comes with the user profile service later.
-4. **Export limit 50,000 rows in the browser.** *Recommended: yes*. Larger exports wait for the report service.
+4. **Export limit 50,000 rows in the browser.** *Recommended: yes*. Larger exports wait for the report service. This deviates from backend standard 02 §5 (async job above 2 s): the browser pages the list API in a worker, with progress and Cancel, and every page is audited under the export id.
 5. **Masters are deactivated, not deleted.** Hard delete is only for drafts that were never used. *Recommended: yes*, so history and references stay intact.
 6. **Undo window 8 s** for reversible actions. *Recommended: yes*.

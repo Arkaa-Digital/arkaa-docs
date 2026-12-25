@@ -54,7 +54,7 @@ Comfortable density uses the same scale +1 px for `body` and `dense` (14 px). Th
 ## 4. Form controls
 | Control | Rule |
 |---|---|
-| Text input, textarea, select, date | 1 px `--color-border` border, `--color-surface` background, 6 px radius. Hover: `--color-border-strong`. **Focus: border `--color-primary` plus a 3 px ring `rgb(primary / 0.18)` drawn with `box-shadow`, animated 120 ms; never the browser outline, never a thicker border that shifts the layout.** |
+| Text input, textarea, select, date | 1 px `--color-border` border, `--color-surface` background, 6 px radius. Hover: `--color-border-strong`. **Focus: border `--color-primary` plus a 3 px ring `rgb(primary / 0.18)` drawn with `box-shadow`, animated 120 ms; never the browser outline, never a thicker border that shifts the layout. The primary border is the focus indicator and must reach 3:1 against the surface and against the unfocused border in both themes; the soft ring is supplementary.** |
 | Error | Border `--color-error`, ring `rgb(error / 0.16)`, message under the field: 12 px, error colour, with an icon, linked by `aria-describedby`. Validation on blur and on save, not on every keystroke. |
 | Disabled | Muted background, subtle text, no ring, `not-allowed` cursor. Use rarely: prefer hiding or explaining. |
 | Read-only (view mode) | No border, plain value text; the same layout as edit mode so nothing jumps when switching. |
@@ -104,8 +104,8 @@ Title  (count)                                   [Primary: + Add <thing>]
 ## 7. Export
 - Menu: **Current page**, **Selected rows** (when any), **All matching rows** - each as CSV or Excel (.xlsx).
 - "All matching" fetches through the list API page by page in a Web Worker, with progress and Cancel, up to 50,000 rows. Above that, the user is asked to narrow the filters.
-- Exports use the visible columns in their current order and the user's formatting (DD-MM-YYYY, INR grouping). Masked values (Aadhaar, partial mobile) stay masked. Text starting with `= + - @` is neutralised.
-- Exports need the screen's export permission (`<MODULE>.<THING>.EXPORT`). Patient exports skip restricted patients. Every export writes an audit event (action EXPORT, screen, filters, row count; no row data).
+- Exports use the visible columns in their current order and the user's formatting (DD-MM-YYYY, INR grouping). Masked values (Aadhaar, partial mobile) stay masked. Text starting with `=`, `+`, `-`, `@`, a tab or a carriage return is neutralised.
+- Exports need the screen's export permission (`<MODULE>.<THING>.EXPORT`). Patient exports skip restricted patients. The export is registered with the audit service before any row is fetched (action EXPORT, screen, filters, expected row count; no row data); if that fails, nothing is fetched. Every page request carries the export id, and the serving service records the ids of the records it returned under it.
 
 ## 8. Record history and audit log
 - **History tab** (view drawer): newest first; each entry shows when, who, the action (Created, Changed, Deactivated, Reactivated, Deleted, Printed, Exported) and for changes the fields as "old -> new". Sensitive fields show "changed" without values. Entries from imports and the system are labelled as such.
@@ -134,7 +134,7 @@ Motion only explains a change of state. Productive timing throughout.
 - Nothing on a page scrolls horizontally except the inside of a grid.
 
 ## 11. Accessibility and quality gates
-- WCAG 2.2 AA: contrast 4.5:1 for text, 3:1 for control borders and the focus ring; every control labelled; focus always visible for keyboard users; colour never the only signal.
-- Each kit component has a gallery entry (`/kit`, available in development and demo builds only) showing every state in both densities and both themes.
+- WCAG 2.2 AA: contrast 4.5:1 for text, 3:1 for control borders and the focus indicator (the primary border; the soft ring is supplementary); every control labelled; focus always visible for keyboard users; colour never the only signal.
+- Each kit component has a gallery entry (`/kit`, available in development and demo builds only) showing every state in both densities and both themes. The high-contrast theme (frontend standard §11) follows after Phase 1; Phase 1 gates cover light and dark.
 - Playwright visual baselines for the gallery and for each template-based screen at the four widths; a visible difference from the approved baseline fails the build until the baseline is approved in the pull request.
 - Review rejects: hard-coded sizes or colours outside tokens, a second grid or drawer implementation, browser default focus outlines on inputs, motion outside section 9, raw HTML tables for data, buttons styled as plain text links.
