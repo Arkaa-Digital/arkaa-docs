@@ -140,7 +140,7 @@ New screens:
    - one EXPORT audit event, written before the first row was fetched, records the screen, the filters and 1,234 expected rows
    - the serving service has recorded the ids of the 1,234 records returned under that export id
 6. **Given** a user without the screen's export permission, **then** no Export control is shown, the export audit API answers 403, and a list request with an export id that is not theirs answers 403.
-6a. **Given** the export audit call fails, **when** the user starts an export, **then** no list request is sent, no file is built, and an error toast says the export could not start.
+   - **Given** the export audit call fails, **when** the user starts an export, **then** no list request is sent, no file is built, and an error toast says the export could not start.
 7. **Given** a department created by user A and renamed by user B, **when** anyone allowed to view it opens its History tab, **then** they see:
    - "Created by A"
    - "Changed by B", with Name old → new
