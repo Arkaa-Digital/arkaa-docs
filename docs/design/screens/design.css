@@ -385,3 +385,6 @@ kbd { font: 600 11px var(--font); padding: 1px 5px; border: 1px solid currentCol
 .toolbar.bill-filters { align-items: end; flex-wrap: wrap; }
 .toolbar.bill-filters .field { min-width: 150px; }
 @media (max-width: 640px) { .drawer.bill-act footer { flex-wrap: wrap; } .drawer.bill-act footer .btn { flex: 1 1 auto; } }
+.confirm.prefs { width: min(480px, calc(100vw - 32px)); }
+.confirm.prefs .seg { padding: 0; }
+.confirm.prefs .seg span { padding: 4px 10px; font-size: 13px; }
