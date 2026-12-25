@@ -18,3 +18,5 @@ Next: Merged so far: DOC-001/002, OPS-001, WEB-001, WEB-002, DEP-001, CORE-001/0
 - DEP-015: docs/plan/local-demo.md lists only Docker Desktop and Git, the clone layout, demo.ps1 / demo.sh commands, first-run time and a "What you can demo" table.
 - DOC-007: screen designs for approval in docs/design (app shell, Administration panel, Organisation, Users and roles, Settings, Masters, table states).
 - OPS-002: docs/plan/phase-0-exit-review.md holds the Phase 0 exit checklist, the Phase 1 backlog (the 13 stories of docs/plan/phase-1 with their issues), open risks, the exit demo and the go / no-go recommendation.
+
+- DOC-008: `docs/standards/04-ui-design-system.md` (binding UI standard v2: compact density, 13 px body, 32 px controls and grid rows, focus ring, grid, list and edit template, export, record history, motion) and Phase 1 feature 0 `docs/plan/phase-1/00-ui-foundation.md` with its 12 stories, built before the journey features.

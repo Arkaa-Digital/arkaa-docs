@@ -9,17 +9,18 @@ One patient walks through a hospital end to end on Arkaa: registered at the fron
 
 | # | Feature | Spec file | Builds on (Phase 0) | Depends on (Phase 1) | New stories | Spec status |
 |---|---|---|---|---|---|---|
+| 0 | UI foundation: standard screens, grid, forms, history | [00-ui-foundation.md](00-ui-foundation.md) | WEB kit (libs/ui), audit module, CORE-042 user directory | none | 12 | Complete, decisions for owner approval (DOC-008) |
 | 1 | Patient registration | [01-patient-registration.md](01-patient-registration.md) | CORE-019 patient master, WEB-007 registration screens, CORE-011 number series, CORE-013 file, CORE-014 document | none | 2 | Complete, decided (owner review) |
 | 2 | OPD queue and consultation | [02-opd-queue-consultation.md](02-opd-queue-consultation.md) | CORE-018 practitioner registry, CORE-020 encounter, CORE-006 organisation (departments), CORE-011 number series, CORE-014 document | 1 | 4 | Complete, decided (owner review) |
 | 3 | Billing with GST | [03-billing-gst.md](03-billing-gst.md) | CORE-011 invoice series per GSTIN, CORE-006 facility GSTIN and state, CORE-009 settings, CORE-017 approval tasks, CORE-014 document | 1, 2 (OPD charges) | 4 | Complete, decided (owner review) |
 | 4 | Pharmacy dispensing | [04-pharmacy-dispensing.md](04-pharmacy-dispensing.md) | CORE-018 pharmacists, CORE-011 number series, CORE-013 file import, CORE-017 approval tasks | 2 (prescriptions), 3 (invoice and collect) | 3 | Complete, decided (owner review) |
 
-Order: 1 → 2 → 3 → 4. Billing masters (BILL-101) and pharmacy masters and stock (PHM-101) can start in parallel with OPD once their open questions are answered; the billing service needs the OPD events (`opd.visit.started.v1`) and the dispensing service needs both the prescription event and the billing invoice API.
+Order: 0 → 1 → 2 → 3 → 4. Feature 0 comes first: every Phase 1 screen is built on its template, and the OPD, billing and pharmacy screen stories depend on WEB-036. Billing masters (BILL-101) and pharmacy masters and stock (PHM-101) can start in parallel with OPD once their open questions are answered; the billing service needs the OPD events (`opd.visit.started.v1`) and the dispensing service needs both the prescription event and the billing invoice API.
 
-Build order of the 13 stories: PAT-101, PRC-101, CFG-101 (platform, small) → PAT-102, BILL-101, PHM-101 → OPD-101 → OPD-102, BILL-102 → OPD-103, BILL-103, PHM-102 → PHM-103.
+Build order: feature 0 first (DOC-008 → WEB-032 → WEB-033, WEB-034, CORE-047, CORE-048 → WEB-035 → WEB-036 → WEB-037, WEB-038, WEB-039, DEP-018), then the 13 journey stories: PAT-101, PRC-101, CFG-101 (platform, small) → PAT-102, BILL-101, PHM-101 → OPD-101 → OPD-102, BILL-102 → OPD-103, BILL-103, PHM-102 → PHM-103.
 
 ## How many stories and why
-Total planned: **13 new stories** (HLD section 8 target: 10-15). Counted by need: one story per repository and squad where a feature needs both a service and screens, plus a separate story only where the work is large or has a different reviewer risk.
+Total planned: **12 foundation stories (feature 0) and 13 journey stories** (HLD section 8 target: 10-15). Counted by need: one story per repository and squad where a feature needs both a service and screens, plus a separate story only where the work is large or has a different reviewer risk.
 
 - **Patient registration - 2.** The patient service, duplicate check, list, import and the registration screens are already Phase 0 stories (CORE-019, WEB-007) and are not repeated. Phase 1 adds only what the first journey still lacks: the printed registration card and slip (service side) and the patient banner plus print actions (web side).
 - **OPD queue and consultation - 4.** A small platform change (doctor search by department and the link from a doctor to a sign-in user, missing from the Phase 0 practitioner registry), a new OPD service (visit, token queue, vitals, consultation note, prescription), the front-desk and nurse screens (visit creation, token console, vitals), and the doctor screens (worklist, consultation, prescription print). Doctor screens are split from front-desk screens because each is medium sized and they are used by different roles.
