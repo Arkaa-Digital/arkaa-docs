@@ -226,6 +226,7 @@ Some operations **MUST** be disabled offline with a clear explanation: payment c
 - Web Vitals (LCP, INP, CLS) reported to the same telemetry endpoint — no third-party analytics.
 
 ## 11. Design system & accessibility
+- Sizes, type scale, controls, grid, list and edit template, export, record history and motion are defined in [04-ui-design-system.md](04-ui-design-system.md), which wins where it is more specific than this section.
 - One design system in `shared/ui` built on Angular CDK (and Angular Material only where themed through tokens). No second component library.
 - Design tokens (CSS custom properties) for colour, spacing, typography, elevation, density. **Compact density** available for data-heavy screens.
 - Light/dark and high-contrast themes.
