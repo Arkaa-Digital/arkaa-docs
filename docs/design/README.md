@@ -33,5 +33,6 @@ Static mock-ups of the app shell and the Administration screens, using the appro
 | Pharmacy dispense counter (PHM-S04), Counter sale (PHM-S05) (PHM-103; drafted for approval) | `15-pharmacy-dispense-counter`, `15b-pharmacy-counter-sale` (full height: `-1440-full.png`) |
 | Doctor worklist (OPD-S02), Consultation with prescription (OPD-S04), signed note with addenda, Withdraw prescription (OPD-103; drafted for approval) | `13d-opd-doctor-worklist`, `13e-opd-consultation`, `13f-opd-consultation-signed`, `13g-opd-withdraw-prescription` (full height: `13e-...-1440-full.png`, `13f-...-1440-full.png`) |
 | Medicines and edit (PHM-S01), Stock, batch movements and adjustment request (PHM-S02), Opening stock import (PHM-S03), Returns: approve and request (PHM-S06), Outlet (PHM-S07), Schedule H1 register (PHM-S08) (PHM-103 part 2; drafted for approval; adjustment approval uses the My Tasks drawer `08g`) | `15c` to `15l` (full height: `15d`, `15h`, `15i` `-1440-full.png`) |
+| CRUD page template (Departments as the example), view drawer with History tab and record footer, Export menu, export progress (WEB-036, WEB-037; standard 04 sections 5 to 8; drafted for approval) | `16-crud-template`, `16b-crud-history`, `16c-export-menu`, `16d-export-progress` |
 
 Each group in the Administration panel (`02`) links to its page.
