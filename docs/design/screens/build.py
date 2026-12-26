@@ -939,6 +939,32 @@ export_progress = f"""<div class="scrim"></div><div class="confirm" role="dialog
 <div class="row"><button class="btn btn-secondary">Cancel</button></div></div>"""
 
 
+
+# 16e-16f. Audit log on the CRUD template (WEB-037): filters, view drawer with before and after
+aud2 = [("26-12-2026 14:20", "Asha Sharma", "Changed", "Setting", "Maximum counter discount<span class=sub>5% -> 10%</span>"),
+        ("26-12-2026 11:02", "Asha Sharma", "Created", "User", "Rahul Verma<span class=sub>Billing officer</span>"),
+        ("25-12-2026 17:45", "Neel Rao", "Changed", "Department", "Cardiology<span class=sub>Name, Head</span>"),
+        ("25-12-2026 16:10", "Priya Nair", "Exported", "Patient", "Patients<span class=sub>1,234 rows, Excel</span>"),
+        ("24-12-2026 18:10", "Asha Sharma", "Deactivated", "Facility", "City Care Nashik"),
+        ("24-12-2026 09:30", "System", "Changed", "Patient", "UHID 100245<span class=sub>Mobile changed</span>")]
+aud_filters = ('<div class="field compact"><label>From</label><input class="input" value="20-12-2026" aria-label="From"></div>'
+               '<div class="field compact"><label>To</label><input class="input" value="26-12-2026" aria-label="To"></div>'
+               '<div class="field compact"><label>Module</label><select class="input" aria-label="Module"><option>All modules</option></select></div>'
+               '<div class="field compact"><label>User</label><select class="input" aria-label="User"><option>Anyone</option></select></div>'
+               '<div class="field compact"><label>Action</label><select class="input" aria-label="Action"><option>All actions</option></select></div>'
+               '<div class="field compact"><label>Record</label><input class="input" placeholder="Record id" aria-label="Record"></div>')
+audit2_body = ('<div class="crumb"><a href="#">Administration</a> / Audit log</div>'
+               '<div class="page-head"><div><h1>Audit log <span class="count-badge">128</span></h1><p>Who changed what, and when. Entries cannot be edited or deleted. Up to 92 days at a time.</p></div></div>'
+               f"""<section class="card"><div class="toolbar filters">{aud_filters}<span class="spacer"></span><button class="btn btn-secondary">Export{ic("chev")}</button><button class="btn btn-quiet">Columns</button><button class="icon-btn" aria-label="Refresh">{ic("refresh")}</button></div>
+{table(["When", "Who", "Action", "Record type", "Record"], aud2)}
+<div class="pager"><span>1-50 of 128</span><span class="spacer"></span><button class="btn btn-quiet">Load more</button></div></section>""")
+audit_view = f"""<div class="scrim"></div><aside class="drawer" role="dialog" aria-label="Audit entry"><header><h2>Changed Cardiology</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body"><dl class="acct-facts"><dt>When</dt><dd>25-12-2026 17:45</dd><dt>Who</dt><dd>Neel Rao</dd><dt>Source</dt><dd>Screen</dd><dt>Module</dt><dd>Organisation</dd><dt>Record</dt><dd>Department, Cardiology</dd></dl>
+<h3 class="sec">Changes</h3><dl class="chg-list"><dt>Name</dt><dd>Cardiology unit <span aria-label="changed to">-&gt;</span> Cardiology</dd><dt>Head</dt><dd>Dr Neel Rao <span aria-label="changed to">-&gt;</span> Dr Asha Sharma</dd><dt>Contact mobile</dt><dd><i>Changed, values not shown</i></dd></dl>
+<div class="hint">Sensitive fields show only that they changed.</div></div>
+<footer><button class="btn btn-secondary">Close</button></footer></aside>"""
+
+
 PAGES = {
     "01-app-shell": shell("Home", home_body, "Home", avatar=True, overlay=avatar_menu),
     "01b-preferences": shell("Preferences", home_body, "Home", overlay=preferences),
@@ -1018,6 +1044,8 @@ PAGES = {
     "16b-crud-history": shell("Cardiology history", crud_body, overlay=crud_view),
     "16c-export-menu": shell("Export", crud_body_menu),
     "16d-export-progress": shell("Exporting", crud_body, overlay=export_progress),
+    "16e-audit-log": shell("Audit log", audit2_body),
+    "16f-audit-entry": shell("Audit entry", audit2_body, overlay=audit_view),
 }
 
 if __name__ == "__main__":

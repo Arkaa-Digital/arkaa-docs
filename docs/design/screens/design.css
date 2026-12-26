@@ -410,4 +410,12 @@ kbd { font: 600 11px var(--font); padding: 1px 5px; border: 1px solid currentCol
 .progress i { display: block; height: 100%; background: var(--primary); }
 .confirm .hint { margin-top: 4px; font-size: 12px; }
 @media (max-width: 760px) { .export-menu { right: auto; left: 0; } }
+.toolbar.filters { align-items: flex-end; }
+.toolbar .field.compact { display: grid; gap: 4px; margin: 0; }
+.toolbar .field.compact label { font-size: 12px; color: var(--text-muted); }
+.toolbar .field.compact .input { width: 124px; }
+.chg-list { display: grid; grid-template-columns: 120px 1fr; gap: 8px 12px; margin: 0; }
+.chg-list dt { color: var(--text-muted); }
+.chg-list dd { margin: 0; overflow-wrap: anywhere; }
+.drawer .body:has(.chg-list) { align-content: start; }
 
