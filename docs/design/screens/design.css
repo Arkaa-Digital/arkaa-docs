@@ -388,3 +388,34 @@ kbd { font: 600 11px var(--font); padding: 1px 5px; border: 1px solid currentCol
 .confirm.prefs { width: min(480px, calc(100vw - 32px)); }
 .confirm.prefs .seg { padding: 0; }
 .confirm.prefs .seg span { padding: 4px 10px; font-size: 13px; }
+
+/* 16. CRUD template (WEB-036): title count, History tab, record footer, export menu and progress */
+.count-badge { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 11px; background: var(--beige); color: var(--text-muted); font-size: 13px; font-weight: 600; vertical-align: middle; }
+.hist { list-style: none; margin: 0; padding: 0; display: grid; }
+.hist li { padding: 10px 0; border-bottom: 1px solid var(--border); display: grid; gap: 4px; }
+.hist-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.hist-head span { color: var(--text-muted); }
+.hist-head time { margin-left: auto; color: var(--text-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.hist .src { font-style: normal; font-size: 12px; padding: 0 6px; border-radius: 4px; background: var(--info-bg); color: var(--info); }
+.hist .chg { font-size: 13px; overflow-wrap: anywhere; }
+.drawer .load-more { justify-self: start; }
+.drawer .body:has(.hist) { align-content: start; }
+.drawer .body:has(.hist) .tabs { margin-bottom: 0; }
+.record-foot { padding: 10px 16px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; }
+.menu-anchor { position: relative; display: inline-flex; }
+.export-menu { top: calc(100% + 4px); right: 0; width: max-content; max-width: 320px; padding: 4px; white-space: nowrap; }
+.export-menu .menu-item { padding: 8px 12px; border-radius: 6px; }
+.export-menu .menu-item:first-child { background: var(--hover); }
+.progress { height: 8px; border-radius: 4px; background: var(--beige); overflow: hidden; margin: 12px 0 8px; }
+.progress i { display: block; height: 100%; background: var(--primary); }
+.confirm .hint { margin-top: 4px; font-size: 12px; }
+@media (max-width: 760px) { .export-menu { right: auto; left: 0; } }
+.toolbar.filters { align-items: flex-end; }
+.toolbar .field.compact { display: grid; gap: 4px; margin: 0; }
+.toolbar .field.compact label { font-size: 12px; color: var(--text-muted); }
+.toolbar .field.compact .input { width: 124px; }
+.chg-list { display: grid; grid-template-columns: 120px 1fr; gap: 8px 12px; margin: 0; }
+.chg-list dt { color: var(--text-muted); }
+.chg-list dd { margin: 0; overflow-wrap: anywhere; }
+.drawer .body:has(.chg-list) { align-content: start; }
+

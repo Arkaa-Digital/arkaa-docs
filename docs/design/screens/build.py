@@ -20,6 +20,7 @@ I = {  # simple line icons
     "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>', "keyb": '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
     "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', "out": '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
     "check": '<path d="m5 12 5 5 9-10"/>', "copy": '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>', "print": '<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/>', "alert": '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>', "inbox": '<path d="M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z"/>',
+    "refresh": '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
 }
 
 
@@ -893,6 +894,77 @@ approved_body = '<div class="crumb"><a href="#">Home</a> / <a href="#">Billing</
 <div class="tabs"><a href="#">Requests <b>1</b></a><a href="#" class="on">Approved <b>1</b></a><a href="#">Paid <b>1</b></a></div>
 <section class="card">{table(["Request", "Patient", "Amount", "Mode", "Requested by", "Status", ""], approved_rows, sorted_col=-1)}</section>"""
 
+
+# 16. CRUD template (WEB-036, standard 04 sections 5 to 8): list, view drawer with History, export progress
+depts = [("Cardiology<span class=sub>CARD</span>", "City Care Hospital, Pune", "Dr Asha Sharma", "18", st("s-ok", "Active"), rowmenu("Cardiology")),
+         ("Dermatology<span class=sub>DERM</span>", "City Care Hospital, Pune", "Dr Neel Rao", "6", st("s-ok", "Active"), rowmenu("Dermatology")),
+         ("Emergency medicine<span class=sub>EMER</span>", "City Care Hospital, Pune", "Dr Kavya Iyer", "24", st("s-ok", "Active"), rowmenu("Emergency medicine")),
+         ("General medicine<span class=sub>GENM</span>", "City Care Clinic, Baner", "Dr Asha Sharma", "12", st("s-ok", "Active"), rowmenu("General medicine")),
+         ("Neurology<span class=sub>NEUR</span>", "City Care Hospital, Pune", "-", "0", st("s-off", "Inactive"), rowmenu("Neurology")),
+         ("Orthopaedics<span class=sub>ORTH</span>", "City Care Hospital, Pune", "Dr Neel Rao", "9", st("s-ok", "Active"), rowmenu("Orthopaedics"))]
+crud_tools = (f'<button class="btn btn-secondary">Export{ic("chev")}</button><button class="btn btn-quiet">Columns</button>'
+              '<button class="btn btn-quiet" aria-label="Smaller text">A-</button><button class="btn btn-quiet" aria-label="Larger text">A+</button>'
+              f'<button class="icon-btn" aria-label="Refresh">{ic("refresh")}</button>')
+crud_body = ('<div class="crumb"><a href="#">Administration</a> / <a href="#">Organisation</a> / Departments</div>'
+             f'<div class="page-head"><div><h1>Departments <span class="count-badge">64</span></h1><p>Clinical and support departments of each facility.</p></div>'
+             f'<div class="actions"><button class="btn btn-primary">{ic("plus")}Add department</button></div></div>'
+             f"""<section class="card"><div class="toolbar"><input class="input" placeholder="Search by name or code" aria-label="Search departments">
+<button class="chip-filter on">Active<b>58</b></button><button class="chip-filter">Inactive<b>6</b></button><button class="chip-filter">Facility</button><span class="spacer"></span>{crud_tools}</div>
+{table(["Department", "Facility", "Head", "Staff", "Status", ""], depts)}
+<div class="pager"><span>1-50 of 64</span><span class="spacer"></span><label>Rows per page <select class="input" style="width:auto"><option>50</option></select></label><button class="btn btn-quiet">Previous</button><button class="btn btn-quiet">Next</button></div></section>""")
+hist = [("06-12-2026 15:45", "Ravi Kumar", "Changed", ["Name: Cardiology unit -> Cardiology", "Head: Dr Neel Rao -> Dr Asha Sharma"], ""),
+        ("02-12-2026 10:12", "Ravi Kumar", "Changed", ["Contact mobile changed"], ""),
+        ("28-11-2026 18:30", "", "Reactivated", [], "System"),
+        ("27-11-2026 09:05", "Asha Sharma", "Deactivated", [], ""),
+        ("14-11-2026 11:20", "Priya Nair", "Exported", ["64 rows, Excel"], ""),
+        ("01-11-2026 09:30", "Priya Nair", "Created", [], "Import")]
+hist_html = "".join(
+    f'<li><div class="hist-head"><b>{a}</b>{f"<span>{w}</span>" if w else ""}{f"<em class=src>{src}</em>" if src else ""}<time>{t}</time></div>'
+    + "".join(f'<div class="chg">{c}</div>' for c in ch) + "</li>" for t, w, a, ch, src in hist)
+crud_view = f"""<div class="scrim"></div><aside class="drawer wide" role="dialog" aria-label="Cardiology"><header><h2>Cardiology</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body"><div class="tabs"><a href="#">Details</a><a href="#" class="on">History</a></div>
+<ol class="hist" aria-label="History of Cardiology">{hist_html}</ol>
+<button class="btn btn-quiet load-more">Load more</button>
+<div class="hint">Sensitive fields show only that they changed. Views are recorded in the audit log, not here.</div></div>
+<div class="record-foot">Created by Priya Nair on 01-11-2026 09:30 &middot; Last changed by Ravi Kumar on 06-12-2026 15:45</div>
+<footer><button class="btn btn-secondary">Deactivate</button><button class="btn btn-primary">Edit</button></footer></aside>"""
+export_menu = """<div class="popover export-menu" role="menu" aria-label="Export">
+<div class="menu-item" role="menuitem">Current page as CSV</div><div class="menu-item" role="menuitem">Current page as Excel (.xlsx)</div>
+<div class="menu-item" role="menuitem">All matching rows (64) as CSV</div><div class="menu-item" role="menuitem">All matching rows (64) as Excel (.xlsx)</div></div>"""
+export_btn = f'<button class="btn btn-secondary">Export{ic("chev")}</button>'
+crud_body_menu = crud_body.replace(export_btn, f'<span class="menu-anchor">{export_btn.replace("btn-secondary", "btn-secondary open")}{export_menu}</span>', 1)
+export_progress = f"""<div class="scrim"></div><div class="confirm" role="dialog" aria-modal="true" aria-labelledby="exp-t"><h2 id="exp-t">Exporting</h2>
+<p>500 of 1,234 rows</p><div class="progress" role="progressbar" aria-label="Export progress" aria-valuemin="0" aria-valuemax="1234" aria-valuenow="500"><i style="width:41%"></i></div>
+<p class="hint">The file downloads when every row has arrived. Cancel downloads nothing.</p>
+<div class="row"><button class="btn btn-secondary">Cancel</button></div></div>"""
+
+
+
+# 16e-16f. Audit log on the CRUD template (WEB-037): filters, view drawer with before and after
+aud2 = [("26-12-2026 14:20", "Asha Sharma", "Changed", "Setting", "Maximum counter discount<span class=sub>5% -> 10%</span>"),
+        ("26-12-2026 11:02", "Asha Sharma", "Created", "User", "Rahul Verma<span class=sub>Billing officer</span>"),
+        ("25-12-2026 17:45", "Neel Rao", "Changed", "Department", "Cardiology<span class=sub>Name, Head</span>"),
+        ("25-12-2026 16:10", "Priya Nair", "Exported", "Patient", "Patients<span class=sub>1,234 rows, Excel</span>"),
+        ("24-12-2026 18:10", "Asha Sharma", "Deactivated", "Facility", "City Care Nashik"),
+        ("24-12-2026 09:30", "System", "Changed", "Patient", "UHID 100245<span class=sub>Mobile changed</span>")]
+aud_filters = ('<div class="field compact"><label>From</label><input class="input" value="20-12-2026" aria-label="From"></div>'
+               '<div class="field compact"><label>To</label><input class="input" value="26-12-2026" aria-label="To"></div>'
+               '<div class="field compact"><label>Module</label><select class="input" aria-label="Module"><option>All modules</option></select></div>'
+               '<div class="field compact"><label>User</label><select class="input" aria-label="User"><option>Anyone</option></select></div>'
+               '<div class="field compact"><label>Action</label><select class="input" aria-label="Action"><option>All actions</option></select></div>'
+               '<div class="field compact"><label>Record</label><input class="input" placeholder="Record id" aria-label="Record"></div>')
+audit2_body = ('<div class="crumb"><a href="#">Administration</a> / Audit log</div>'
+               '<div class="page-head"><div><h1>Audit log <span class="count-badge">128</span></h1><p>Who changed what, and when. Entries cannot be edited or deleted. Up to 92 days at a time.</p></div></div>'
+               f"""<section class="card"><div class="toolbar filters">{aud_filters}<span class="spacer"></span><button class="btn btn-secondary">Export{ic("chev")}</button><button class="btn btn-quiet">Columns</button><button class="icon-btn" aria-label="Refresh">{ic("refresh")}</button></div>
+{table(["When", "Who", "Action", "Record type", "Record"], aud2)}
+<div class="pager"><span>1-50 of 128</span><span class="spacer"></span><button class="btn btn-quiet">Load more</button></div></section>""")
+audit_view = f"""<div class="scrim"></div><aside class="drawer" role="dialog" aria-label="Audit entry"><header><h2>Changed Cardiology</h2><button class="icon-btn" aria-label="Close">{ic("x")}</button></header>
+<div class="body"><dl class="acct-facts"><dt>When</dt><dd>25-12-2026 17:45</dd><dt>Who</dt><dd>Neel Rao</dd><dt>Source</dt><dd>Screen</dd><dt>Module</dt><dd>Organisation</dd><dt>Record</dt><dd>Department, Cardiology</dd></dl>
+<h3 class="sec">Changes</h3><dl class="chg-list"><dt>Name</dt><dd>Cardiology unit <span aria-label="changed to">-&gt;</span> Cardiology</dd><dt>Head</dt><dd>Dr Neel Rao <span aria-label="changed to">-&gt;</span> Dr Asha Sharma</dd><dt>Contact mobile</dt><dd><i>Changed, values not shown</i></dd></dl>
+<div class="hint">Sensitive fields show only that they changed.</div></div>
+<footer><button class="btn btn-secondary">Close</button></footer></aside>"""
+
+
 PAGES = {
     "01-app-shell": shell("Home", home_body, "Home", avatar=True, overlay=avatar_menu),
     "01b-preferences": shell("Preferences", home_body, "Home", overlay=preferences),
@@ -968,6 +1040,12 @@ PAGES = {
     "15j-pharmacy-outlet": shell("Outlet", outlet_body, "Pharmacy"),
     "15k-pharmacy-h1-register": shell("Schedule H1 register", h1_body, "Pharmacy"),
     "15l-pharmacy-return-request": shell("Request return", return_req_body, "Pharmacy"),
+    "16-crud-template": shell("Departments", crud_body),
+    "16b-crud-history": shell("Cardiology history", crud_body, overlay=crud_view),
+    "16c-export-menu": shell("Export", crud_body_menu),
+    "16d-export-progress": shell("Exporting", crud_body, overlay=export_progress),
+    "16e-audit-log": shell("Audit log", audit2_body),
+    "16f-audit-entry": shell("Audit entry", audit2_body, overlay=audit_view),
 }
 
 if __name__ == "__main__":
